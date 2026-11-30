@@ -9,6 +9,12 @@ import Mathlib.Data.Complex.Basic
 import Mathlib.Data.Rat.Cast.Defs
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
+/-!
+# GrothendieckPeriod.GPC
+
+Lean 4 module. Kernel status: see the Kernel certificate CI run for this commit.
+-/
+
 namespace GrothendieckPeriod
 
 universe u
