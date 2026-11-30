@@ -11,3 +11,9 @@ import GrothendieckPeriod.TensorProduct
 import GrothendieckPeriod.PeriodTorsor
 import GrothendieckPeriod.Tannakian
 import GrothendieckPeriod.ClassicalBounds
+
+/-!
+# GrothendieckPeriod
+
+Lean 4 module. Kernel status: see the Kernel certificate CI run for this commit.
+-/
