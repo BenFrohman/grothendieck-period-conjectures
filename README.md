@@ -33,6 +33,9 @@ Only the modules below exist. Modules named `TensorProduct`, `PeriodTorsor` and 
 | `GrothendieckPeriod/DirectSum.lean` | Model `SpecQBar_H0 : VarietyCohomology 0` with algebraic subspace `⊤`, `GPC_SpecQBar_H0`, direct sums `X.directSum Y`, `GPC.directSum`. | **No sorry.** `GPC_SpecQBar_H0` is trivial (subspace `⊤`); `GPC.directSum` is componentwise |
 | `GrothendieckPeriod/ClassicalBounds.lean` | Elliptic period quadruples, `ChudnovskyBound E`, the faithful `ChudnovskyTheorem` statement, `MotivicPeriodData`, `CMEllipticMotiveData`, `GPC_CM_elliptic_curve`. | **No sorry.** `ChudnovskyTheorem` is stated, **not proved**. `GPC_CM_elliptic_curve` is **conditional** on the structure fields `trdeg_le_galoisDim`, `cm_galois_dim`, `chudnovsky_lower_bound` and is ℕ arithmetic |
 | `GrothendieckPeriod/Semantics.lean` | Truth Gate: an independent transcription `paper_claim_<id>` of each Lean-named theorem of the paper, `intended_correspondence_<id> : formal_claim_<id> ↔ paper_claim_<id>` (never `Iff.rfl`), and `<name>_locked`. | **No sorry** |
+| `GrothendieckPeriod/EllipticZeta.lean` | Weierstrass ζ of a period lattice (Mathlib's `PeriodPair`): the Mittag-Leffler series converges locally uniformly, ζ is holomorphic off the lattice, ζ is odd. | **No sorry.** Stage 1 of the path toward `ChudnovskyTheorem`; does not prove it |
+| `GrothendieckPeriod/EllipticQuasiPeriod.lean` | ζ′ = −℘, quasi-periods `η₁ = 2ζ(ω₁/2)`, `η₂ = 2ζ(ω₂/2)` and ζ(z + ωᵢ) = ζ(z) + ηᵢ. | **No sorry.** Stage 1; does not prove `ChudnovskyTheorem` |
+| `GrothendieckPeriod/EllipticLegendre.lean` | Legendre's relation `η₁ω₂ − η₂ω₁ = 2πi` for `Im(ω₂/ω₁) > 0` (classical sign, opposite to `EllipticPeriodQuadruple`), via Cauchy's theorem on a rectangle and the cotangent Mittag-Leffler series. | **No sorry.** Stage 1; does not prove `ChudnovskyTheorem` |
 | `GrothendieckPeriod/AxiomCheck.lean` | `#print axioms` audit target. | No `sorry` in this file |
 
 ## How to reproduce
