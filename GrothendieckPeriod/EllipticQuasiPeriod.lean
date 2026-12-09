@@ -137,7 +137,7 @@ theorem zeta_add_coe_of_half_notMem (l : L.lattice) (hl : (l : ℂ) / 2 ∉ L.la
     (fun w hw => (hderiv w hw).differentiableAt.differentiableWithinAt)
     (fun w hw => (hderiv w hw).deriv) hz hhalf
   have e1 : -((l : ℂ) / 2) + l = (l : ℂ) / 2 := by ring
-  dsimp only at key
+  try dsimp only at key
   rw [e1, L.zeta_neg] at key
   linear_combination key
 
