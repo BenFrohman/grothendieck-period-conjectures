@@ -76,8 +76,7 @@ rational is a rational multiple of the fundamental class. -/
 theorem GPC_SpecQBar_H0 : GPC SpecQBar_H0 := by
   intro α hα
   obtain ⟨q, hq⟩ := hα (1 : ℚ)
-  have e : α = (q : ℂ) := point_eq_of_rational_period α q hq
-  exact Submodule.mem_span_singleton.mpr ⟨q, by rw [rat_smul_one_complex, e]⟩
+  exact mem_rat_span_one_of_eq α q (point_eq_of_rational_period α q hq)
 
 /-- The period pairing of a direct sum: (γ, α) ↦ ∫_{γ₁} α₁ + ∫_{γ₂} α₂. -/
 noncomputable def directSumPairing {k : ℕ} (X Y : VarietyCohomology k) :

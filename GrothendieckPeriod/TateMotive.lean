@@ -83,8 +83,7 @@ periods are rational multiples of `2πi` is a rational multiple of the hyperplan
 theorem GPC_P1_H2 : GPC P1_H2 := by
   intro α hα
   obtain ⟨q, hq⟩ := hα (1 : ℚ)
-  have e : α = (q : ℂ) := tate_eq_of_rational_period α q hq
-  exact Submodule.mem_span_singleton.mpr ⟨q, by rw [rat_smul_one_complex, e]⟩
+  exact mem_rat_span_one_of_eq α q (tate_eq_of_rational_period α q hq)
 
 /-- Consequently, a class in H²_{dR}(ℙ¹) is algebraic if and only if
 its normalized periods are rational (no hypothesis). -/

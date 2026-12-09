@@ -141,6 +141,11 @@ theorem rat_smul_one_complex (a : ℚ) : a • (1 : ℂ) = (a : ℂ) := by
   | simp [Rat.smul_def]
   | simp [Algebra.smul_def]
 
+/-- A complex number equal to a rational `q` lies in the `ℚ`-span of `1`. -/
+theorem mem_rat_span_one_of_eq (α : ℂ) (q : ℚ) (e : α = q) :
+    α ∈ Submodule.span ℚ ({(1 : ℂ)} : Set ℂ) :=
+  Submodule.mem_span_singleton.mpr ⟨q, by rw [rat_smul_one_complex, e]⟩
+
 /-- `i` is not a rational multiple of `1`: the `ℚ`-span of `1` in `ℂ` is a proper subspace. Used to
 show that the algebraic subspaces of the concrete models are not `⊤`. -/
 theorem complex_I_notMem_rat_span_one : Complex.I ∉ Submodule.span ℚ ({(1 : ℂ)} : Set ℂ) := by

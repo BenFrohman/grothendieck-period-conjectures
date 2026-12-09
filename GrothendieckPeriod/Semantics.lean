@@ -211,7 +211,7 @@ theorem intended_correspondence_gpcp1 : formal_claim_gpcp1 ↔ paper_claim_gpcp1
     exact ⟨a, by rw [← ha, rat_smul_one_complex]⟩
   · intro h α hα
     obtain ⟨q, hq⟩ := h α hα
-    exact Submodule.mem_span_singleton.mpr ⟨q, by rw [rat_smul_one_complex, hq]⟩
+    exact mem_rat_span_one_of_eq α q hq
 
 theorem intended_correspondence_gpcpt : formal_claim_gpcpt ↔ paper_claim_gpcpt := by
   unfold formal_claim_gpcpt paper_claim_gpcpt
@@ -222,7 +222,7 @@ theorem intended_correspondence_gpcpt : formal_claim_gpcpt ↔ paper_claim_gpcpt
     exact ⟨a, by rw [← ha, rat_smul_one_complex]⟩
   · intro h α hα
     obtain ⟨q, hq⟩ := h α hα
-    exact Submodule.mem_span_singleton.mpr ⟨q, by rw [rat_smul_one_complex, hq]⟩
+    exact mem_rat_span_one_of_eq α q hq
 
 theorem intended_correspondence_dsum : formal_claim_dsum ↔ paper_claim_dsum := by
   unfold formal_claim_dsum paper_claim_dsum

@@ -3,7 +3,7 @@
   "repo": "BenFrohman/grothendieck-period-conjectures",
   "toolchain": "leanprover/lean4:v4.36.0",
   "semantics": "GrothendieckPeriod/Semantics.lean",
-  "generatedAtCommit": "c06828813a9495e60ddf6e2ed13adfec8491c635",
+  "generatedAtCommit": "016d79792b1e0a3d492a67163fbc561c80cc4517",
   "approval": {
     "status": "PENDING AUTHOR APPROVAL",
     "approver": "Benjamin Stanley Frohman (ORCID 0009-0006-7068-3718)",
@@ -71,7 +71,7 @@
       ],
       "paperClaimSha256": "f17a9331df65495cd347e1a2886ecd19504dd55ba6166e1d79e8224f31146034",
       "formalClaimSha256": "5b394ee5c0d89dc6d18e9b7a5e09ecaa4101f874d7d5665f608901639dda6b11",
-      "correspondenceSha256": "a836614c77cbb741121dde21d85ac0ac6fec8d4ad4a06fb750ee0d0e4d28ca6c",
+      "correspondenceSha256": "97a99c6fdb91f376b9126fa873bfa50b7bc5322e7f799793e064744c8835e6d7",
       "publicTheoremSha256": "cdfa033a0e73b2d0102f309e85ef06655a1cbead79cf165378203f6d2cad7bd5"
     },
     {
@@ -86,7 +86,7 @@
       ],
       "paperClaimSha256": "fe034b4c76e08203c0ec54b3da99f29d642980427095d1657b830398ef3a7cf0",
       "formalClaimSha256": "7fad618df6302a00165d98360ac34ecf1a144e904cd9b883a8a42a760415d104",
-      "correspondenceSha256": "b1ca70950c156f82d2c6a07f982fe0c8d72c25b7eb172710475f247abc527005",
+      "correspondenceSha256": "26604cfb6aad1f3dda12ce8301d7846a638ea17dd279dfc73910f1d015d20a18",
       "publicTheoremSha256": "2a804ab673e8900003d3d7954e2165586658490265fda14967575677cd4d67e1"
     },
     {
