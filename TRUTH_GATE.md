@@ -49,8 +49,8 @@ premises algebraic `g₂`, algebraic `g₃`, complex multiplication, (H1) Chudno
 CM upper bound, each written out in Mathlib vocabulary, exactly as in the paper.
 
 `truth-gate.lock.json` records the paper sha256, the template sha256, the sha256 of every statement and proof
-block, the transcription region and the quotes, and the paper's facts that are not theorems (123 audited
-declarations at merge `cb91f28`, of which 91 are hand-written `theorem`s or `lemma`s; the package's Legendre sign `ω₁η₂ − ω₂η₁ = 2πi` is the
+block, the transcription region and the quotes, and the paper's facts that are not theorems (143 audited
+declarations at merge `be33fb3`, run 48360777246, of which 103 are hand-written `theorem`s or `lemma`s; the package's Legendre sign `ω₁η₂ − ω₂η₁ = 2πi` is the
 opposite of the classical `η₁ω₂ − η₂ω₁ = 2πi`, `Im(ω₂/ω₁) > 0`, used by Waldschmidt). Changing a locked
 statement needs the author's explicit approval and a new lock. Never edit `Semantics.lean` or the lock to make
 the gate pass: a mismatch stays red and is reported.

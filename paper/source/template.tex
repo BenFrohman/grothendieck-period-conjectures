@@ -242,15 +242,16 @@ Lean's kernel has accepted every proof in the package, an external checker has r
 \begin{tabularx}{\textwidth}{@{}lX@{}}
 \toprule
 Repository & \url{https://github.com/BenFrohman/grothendieck-period-conjectures} (\texttt{main})\\
-Merge commit & \texttt{cb91f28d65f67eacb1f713dfbb4fd7dcb8fffd6b} (pull request \#7, merged 9 December 2026, 10:35~CST), built on \texttt{main} at \texttt{100c240}\\
+Merge commit & \texttt{be33fb336fa7a23d6705218fb6faf86b4b52c402} (pull request \#9, merged 9 December 2026), which contains the same Lean library source as this note's commit\\
 Toolchain & \texttt{leanprover/lean4:v4.36.0} (Lean 4.36.0, commit \texttt{611c117}, as printed by the CI run)\\
 Mathlib & tag \texttt{v4.36.0}, revision \texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}\\
 \texttt{lake-manifest.json} sha256 & {\footnotesize\texttt{2e9e06cc66762269f55c14e5ba967c6f9c1c430b5378428f88317f46f6ba45b2}}\\
-Kernel certificate (CI) & GitHub Actions run 48350877984, success, push to \texttt{main}\\
-Truth Gate (CI) & run 48350877697, success\\
-Lean CI (build and \texttt{AxiomCheck}) & run 48350877930, success\\
-Lean header & run 48350877923, success\\
-Layout and headers & run 48350877913, success\\
+Kernel certificate (CI) & GitHub Actions run 48360777246, success, push to \texttt{main} at \texttt{be33fb3}\\
+Truth Gate (CI) & run 48360777452, success\\
+Lean CI (build and \texttt{AxiomCheck}) & run 48360777435, success\\
+Paper PDF (Tectonic) & run 48360777626, success\\
+Lean header & run 48360777440, success\\
+Layout and headers & run 48360777659, success\\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -260,11 +261,11 @@ lake exe cache get && lake build
 \end{Verbatim}
 \noindent The CI certificate also scans every tracked \texttt{.lean} file and the build log for \texttt{sorry}, \texttt{admit}, \texttt{native\_decide} and \texttt{axiom} declarations, prints the axioms of every declaration, and replays each module with Lean's external checker.
 
-\noindent\textbf{What the record covers.} The table and the figures below refer to merge commit \texttt{cb91f28}, which contains the Lean source of every theorem displayed in this note. The Truth Gate of the repository locks the numbered statements of this note that carry a Lean name, and it rebuilds this note from \texttt{paper/source/template.tex} and the Lean source and requires the result to be byte-identical to the committed \texttt{.tex}. The commit that adds this version of the note also adds lock entries for Propositions~\ref{prop:p1top}, \ref{prop:pttop}, \ref{prop:tateperiod}, \ref{prop:natstep} and~\ref{prop:legendre}; the Kernel certificate and Truth Gate runs of that commit, not those listed above, are the record for those five entries.
+\noindent\textbf{What the record covers.} The table and the figures below refer to merge commit \texttt{be33fb3} and its kernel certificate run 48360777246. The Lean library source at that commit is the same as at the commit of this note (only the \texttt{@sha256} pins in the doc comments of \lean{Semantics} differ), so the audited set is the same. The Truth Gate of the repository locks the numbered statements of this note that carry a Lean name, and it rebuilds this note from \texttt{paper/source/template.tex} and the Lean source and requires the result to be byte-identical to the committed \texttt{.tex}. The five lock entries for Propositions~\ref{prop:p1top}, \ref{prop:pttop}, \ref{prop:tateperiod}, \ref{prop:natstep} and~\ref{prop:legendre} were added by pull request \#8 (merge \texttt{01cb157}) and are contained in \texttt{be33fb3}.
 
-\paragraph{Figures, and how each was confirmed.} Each figure below was read from the certificate artifact of run 48350877984 (downloaded with \texttt{gh run download}) and the run logs, and, where noted, recounted from the source.
+\paragraph{Figures, and how each was confirmed.} Each figure below was read from the certificate artifact of run 48360777246 (downloaded with \texttt{gh run download}) and the run logs, and, where noted, recounted from the source.
 \begin{itemize}
-\item \textbf{123 audited declarations in 9 modules.} The line \texttt{AUDIT PASS: 123 theorems in 9 modules depend only on propext, Classical.choice, Quot.sound (or on no axioms)} appears in \texttt{axioms.txt}. Of the 123 audited declarations, 91 are written \texttt{theorem} (46) or \texttt{lemma} (45) in the source (recounted from the source), 6 are the proof-valued fields of structures, and the other 26 are declarations that Lean generates (constructor injectivity and \texttt{sizeOf} lemmas and equation lemmas). The audited set contains all the named theorems of this note.
+\item \textbf{143 audited declarations in 9 modules.} The line \texttt{AUDIT PASS: 143 theorems in 9 modules depend only on propext, Classical.choice, Quot.sound (or on no axioms)} appears in \texttt{axioms.txt}. Of the 143 audited declarations, 103 are written \texttt{theorem} (58) or \texttt{lemma} (45) in the source (recounted from the source), 6 are the proof-valued fields of structures, and the other 34 are declarations that Lean generates (constructor injectivity and \texttt{sizeOf} lemmas and equation lemmas). The audited set contains all the named theorems of this note. An earlier certificate, run 48350877984 at merge \texttt{cb91f28}, reported 123. The difference of 20 consists of the 12 theorems added to \lean{Semantics} by pull request \#8 (two helper lemmas, five intended correspondences and five locked theorems) and 8 equation lemmas \texttt{.eq\_1} that Lean generated in \lean{Semantics} because its new correspondence proofs unfold the definitions \lean{periodTuple}, \lean{quasiPeriod}$_1$, \lean{quasiPeriod}$_2$, \lean{ChudnovskyTheorem}, \lean{CMPeriodUpperBound}, \lean{EllipticPeriodConjecture}, \lean{HasAlgebraicallyIndependentSubset} and \lean{paperIndep}. No audited declaration was removed. The CI kernel certificate compares the number quoted here with the number it audits and fails if they differ.
 \item \textbf{0 \texttt{sorry}.} The scan reports \texttt{Scanned 12 tracked .lean files \dots RESULT: 0 hits}, and the build log has no sorry warnings. The coverage line reads \texttt{12 tracked .lean files: 10 BUILT, 2 CI-RUN, 0 EXCERPT, 0 uncovered}.
 \item \textbf{Axioms.} Every audited declaration depends on a subset of \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}; this was taken from the CI output and not computed locally.
 \item \textbf{Replay.} \texttt{RESULT: 10 of 10 modules replayed through the kernel, 0 failures} (the checker shipped with Lean 4.36.0).
