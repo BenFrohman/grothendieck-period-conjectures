@@ -8,6 +8,7 @@ import GrothendieckPeriod.GPC
 import GrothendieckPeriod.TateMotive
 import GrothendieckPeriod.DirectSum
 import GrothendieckPeriod.ClassicalBounds
+import GrothendieckPeriod.Semantics
 
 /-!
 # GrothendieckPeriod

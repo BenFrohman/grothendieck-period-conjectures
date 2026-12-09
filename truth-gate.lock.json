@@ -1,0 +1,123 @@
+{
+  "schema": 2,
+  "repo": "BenFrohman/grothendieck-period-conjectures",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "semantics": "GrothendieckPeriod/Semantics.lean",
+  "generatedAtCommit": "4cb10f2e2271ffc8caeb00d91f4472929fabd7c2",
+  "approval": {
+    "status": "PENDING AUTHOR APPROVAL",
+    "approver": "Benjamin Stanley Frohman (ORCID 0009-0006-7068-3718)",
+    "note": "Every paper_claim transcription awaits the author's sign-off (TRUTH_GATE.md). The kernel certifies only that the Lean development inhabits the locked, independently transcribed statements."
+  },
+  "standard_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "paper": {
+    "path": "paper/gpc-lean-note.tex",
+    "sha256": "5cea7c96186444bb8edac411c8924475251cb64bd7d970253897b752f21c8c9b",
+    "generatedFrom": "paper/source/template.tex",
+    "templateSha256": "dd80d3debee2b65d3e031ec05e265056411c1299c5631d13a638f94d44df92e7",
+    "generator": "paper/source/build_tex.py"
+  },
+  "paperFacts": {
+    "auditedDeclarations": 37,
+    "handWrittenTheorems": 14,
+    "note": "The paper's 37 counts declarations audited by the kernel-certificate run 48276236809 at merge 4cb10f2 (theorems written in the source plus declarations Lean generates); only 14 are hand-written `theorem`s. The Legendre relation in the package, ω₁η₂ − ω₂η₁ = 2πi, is the opposite sign of the classical η₁ω₂ − η₂ω₁ = 2πi (Im(ω₂/ω₁) > 0) used by Waldschmidt."
+  },
+  "transcriptionRegionSha256": "a1348965be86c0444f17132e39428981923c6a4180bd7460f257ef80f1155bb0",
+  "entries": [
+    {
+      "id": "lindemann",
+      "leanTheorem": "GrothendieckPeriod.PiTranscendence.transcendental_pi",
+      "publicTheorem": "GrothendieckPeriod.Semantics.transcendental_pi_locked",
+      "paperLabel": "thm:lindemann",
+      "status": "Proved outright, no hypotheses.",
+      "quotes": [
+        "$\\pi$ is transcendental over $\\mathbb{Q}$. In Lean, in the namespace",
+        "This is a complete proof with no hypothesis"
+      ],
+      "paperClaimSha256": "d7392e866ec6c974551408df046a3ecbee5778bf7de10b851ef9f7c04e821370",
+      "formalClaimSha256": "6f1a705870bf2f63d705aafa14c8b9e441bb239a6142ae35801f4ec3324f7d2f",
+      "correspondenceSha256": "64a7992bd1c87b4cf6d50ee06441a30ac6f92338e9a8181c76199de20df175fd",
+      "publicTheoremSha256": "5ef2594509507cdee74b1e241a8b9f590325ebc650d77fde4f750ca66ea7b34f"
+    },
+    {
+      "id": "p1",
+      "leanTheorem": "GrothendieckPeriod.grothendieck_period_projective_line",
+      "publicTheorem": "GrothendieckPeriod.Semantics.grothendieck_period_projective_line_locked",
+      "paperLabel": "cor:p1",
+      "status": "The Lean statement is literally Transcendental ℚ Real.pi. Its identification with the period conjecture for the Tate motive ℚ(−1) is classical and is NOT formalized.",
+      "quotes": [
+        "The Lean statement is the transcendence of $\\pi$.",
+        "Its identification with the period conjecture for $\\mathbb{Q}(-1)$ is the argument of Section~\\ref{sec:background}, which is classical and is not formalized"
+      ],
+      "paperClaimSha256": "990cd880852d9c153108f6b6cd4d2ac60d8814f9ef09cf0e9904072f1b41dd5b",
+      "formalClaimSha256": "fc471dacdc946159b09f9e78095f9c5f8273443cf3899057cca56d8f1d243187",
+      "correspondenceSha256": "a4bd59af0084e0cd684780183705102d722a8e533b3cb8607e4fbc4329a952dc",
+      "publicTheoremSha256": "3080beefabeb1f4b594fb2b4827ab3708e9568fecedbf1af5402e37eee6d3c80"
+    },
+    {
+      "id": "gpcp1",
+      "leanTheorem": "GrothendieckPeriod.GPC_P1_H2",
+      "publicTheorem": "GrothendieckPeriod.Semantics.GPC_P1_H2_locked",
+      "paperLabel": "thm:gpcp1",
+      "status": "Trivial: the model's algebraic subspace is ⊤.",
+      "quotes": [
+        "Thus \\lean{GPC} $X$ says that every class with rational normalized periods lies in the given subspace \\lean{algebraicCycleSubspace}.",
+        "with pairing $(\\gamma,\\alpha)\\mapsto\\gamma\\alpha\\cdot 2\\pi i$ and \\lean{algebraicCycleSubspace} equal to the whole space $\\top$",
+        "the first two hold because the algebraic subspace was chosen to be $\\top$"
+      ],
+      "paperClaimSha256": "35a7fdf6deeff66cf5335273b28fba524581b3a5460efa9ef2f3bd5eccec951f",
+      "formalClaimSha256": "5b394ee5c0d89dc6d18e9b7a5e09ecaa4101f874d7d5665f608901639dda6b11",
+      "correspondenceSha256": "c616b4c73080be1804d637939ed0ae0b9b0f93fb7cba27e9b13a41a5ddfb6dfc",
+      "publicTheoremSha256": "cdfa033a0e73b2d0102f309e85ef06655a1cbead79cf165378203f6d2cad7bd5"
+    },
+    {
+      "id": "gpcpt",
+      "leanTheorem": "GrothendieckPeriod.GPC_SpecQBar_H0",
+      "publicTheorem": "GrothendieckPeriod.Semantics.GPC_SpecQBar_H0_locked",
+      "paperLabel": "thm:gpcpt",
+      "status": "Trivial: the model's algebraic subspace is ⊤.",
+      "quotes": [
+        "(pairing $(\\gamma,\\alpha)\\mapsto\\gamma\\alpha$, again with $\\top$ as the subspace of algebraic classes)",
+        "the first two hold because the algebraic subspace was chosen to be $\\top$"
+      ],
+      "paperClaimSha256": "fee8bdd0a5274f4d9677a15f44f1c6bba3f23ae9e9aa2079079d2e31785041d7",
+      "formalClaimSha256": "7fad618df6302a00165d98360ac34ecf1a144e904cd9b883a8a42a760415d104",
+      "correspondenceSha256": "d40e9aea9186b777dfcbc07e168a461c3a780d078450c5ec2186f9b28415ecce",
+      "publicTheoremSha256": "2a804ab673e8900003d3d7954e2165586658490265fda14967575677cd4d67e1"
+    },
+    {
+      "id": "dsum",
+      "leanTheorem": "GrothendieckPeriod.GPC.directSum",
+      "publicTheorem": "GrothendieckPeriod.Semantics.directSum_locked",
+      "paperLabel": "thm:directsum",
+      "status": "Componentwise.",
+      "quotes": [
+        "For the direct sum \\lean{VarietyCohomology.directSum} of two models in the same degree, in Lean:",
+        "and the third is componentwise"
+      ],
+      "paperClaimSha256": "c6244c0985687fcd9dcbda2bdde8bef42968d423be7a46283cf2ad960c1aaaed",
+      "formalClaimSha256": "655ebd57a62021b7aac2a0102f7aacf98cc1b14609bd97a3c4608134946e132f",
+      "correspondenceSha256": "75be542e9933bd84195f6303fee84a9427cb15a816eb3b94ca6cb4d0f2a488a3",
+      "publicTheoremSha256": "9bcd7ad628c2e8c25c152ce4ef296a32aca379c1f628d72404fa0f23c74b6f63"
+    },
+    {
+      "id": "cm",
+      "leanTheorem": "GrothendieckPeriod.GPC_CM_elliptic_curve",
+      "publicTheorem": "GrothendieckPeriod.Semantics.GPC_CM_elliptic_curve_locked",
+      "paperLabel": "thm:cm",
+      "status": "Arithmetic in ℕ from three input fields (H1 torsor bound, H2 dim G_mot = 2, H3 Chudnovsky lower bound). Nothing in Lean ties trdegOverQ or galoisDim to periods; ChudnovskyTheorem is stated, not proved, and not used.",
+      "quotes": [
+        "The Lean proof is arithmetic in $\\mathbb{N}$: from $a\\le b$, $b=2$ and $2\\le a$ it concludes $a=b$.",
+        "nothing in Lean connects them to the periods of any elliptic curve"
+      ],
+      "paperClaimSha256": "a343f93200866a6dd55d9b5f18a953d4a82ba2106a131e747f35dd487bfc7a72",
+      "formalClaimSha256": "19cb2ccb25410a276fc7e7a30ee9fcbf5833b34e28ebbfa8b95de19e3d20b3f2",
+      "correspondenceSha256": "de10287fddd2ca90fc5cbcbb12f99c5ea185aa06db5d6888626ab0f71c2c3d5f",
+      "publicTheoremSha256": "a83314b31c82650df07c5807a1cb8bd9260cf8055c71c6b3bfb296e48516ee50"
+    }
+  ]
+}
