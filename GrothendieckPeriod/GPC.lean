@@ -61,12 +61,17 @@ theorem cycle_iff_rational_periods {k : ℕ} (X : VarietyCohomology k) (hGPC : G
   · intro hper
     exact hGPC α hper
 
+/-- Lindemann's theorem (1882): π is transcendental over ℚ. It follows from the
+Lindemann–Weierstrass theorem (e^(iπ) = -1, while e^α is transcendental for nonzero
+algebraic α). Mathlib (v4.36.0) has only the analytic part of Lindemann–Weierstrass, not this
+statement, so it is recorded here as a named hypothesis, not proved. -/
+def LindemannPiTranscendental : Prop := Transcendental ℚ Real.pi
+
 /-- The Grothendieck period conjecture for the Tate motive Q(-1) (or H^2(P^1))
-reduces to the transcendence of π over ℚ. -/
-theorem grothendieck_period_projective_line :
-    Transcendental ℚ Real.pi := by
-  -- Follows from the Lindemann–Weierstrass theorem (e^(iπ) = -1, while e^α is
-  -- transcendental for nonzero algebraic α). Lindemann-Weierstrass is not yet in Mathlib.
-  sorry
+reduces to the transcendence of π over ℚ. **Conditional** on Lindemann's theorem,
+taken as the explicit hypothesis `hL` (not proved in this repository). -/
+theorem grothendieck_period_projective_line (hL : LindemannPiTranscendental) :
+    Transcendental ℚ Real.pi :=
+  hL
 
 end GrothendieckPeriod

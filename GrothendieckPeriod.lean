@@ -7,13 +7,13 @@ Authors: Benjamin Stanley Frohman
 import GrothendieckPeriod.GPC
 import GrothendieckPeriod.TateMotive
 import GrothendieckPeriod.DirectSum
-import GrothendieckPeriod.TensorProduct
-import GrothendieckPeriod.PeriodTorsor
-import GrothendieckPeriod.Tannakian
 import GrothendieckPeriod.ClassicalBounds
 
 /-!
 # GrothendieckPeriod
 
 Lean 4 module. Kernel status: see the Kernel certificate CI run for this commit.
+
+The modules `TensorProduct`, `PeriodTorsor` and `Tannakian` were named in an earlier commit
+message but never committed, so they are not imported here.
 -/

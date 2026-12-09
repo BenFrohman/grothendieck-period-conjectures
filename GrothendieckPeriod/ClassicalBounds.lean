@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Benjamin Stanley Frohman
 -/
 
-import GrothendieckPeriod.Tannakian
+import GrothendieckPeriod.GPC
 import Mathlib.RingTheory.AlgebraicIndependent.Basic
 import Mathlib.Data.Complex.Basic
 
@@ -15,14 +15,17 @@ This module records:
 1. EllipticPeriodQuadruple: The periods (ω₁, ω₂) and quasi-periods (η₁, η₂)
    of an elliptic curve E defined over ℚ̄ (satisfying Legendre's relation
    ω₁ η₂ - ω₂ η₁ = 2πi).
-2. chudnovsky_elliptic_periods: Formal statement of Chudnovsky's theorem (1976)
-   that trdeg_ℚ ℚ(ω₁, ω₂, η₁, η₂) ≥ 2 (depends on Schneider–Lang / Gelfond–Schneider
-   methods not yet in Mathlib).
+2. ChudnovskyBound / chudnovsky_elliptic_periods: Chudnovsky's theorem (1976) that
+   trdeg_ℚ ℚ(ω₁, ω₂, η₁, η₂) ≥ 2, recorded as a named hypothesis (it depends on
+   Schneider–Lang / Gelfond–Schneider methods not in Mathlib) and NOT proved here.
+   `EllipticPeriodQuadruple` does not encode "E is defined over ℚ̄", so the bound cannot be
+   stated for every quadruple: it is a hypothesis on the quadruple at hand.
 3. CMEllipticMotiveData: Tannakian period data for a complex-multiplication
    elliptic curve E over ℚ̄, where dim G_mot(E) = 2 and Chudnovsky's bound
    supplies 2 ≤ trdegOverQ.
-4. GPC_CM_elliptic_curve: **Unconditional, sorry-free** deduction that
-   GrothendieckPeriodConjecture M.toMotivicPeriodData holds trdegOverQ = 2).
+4. GPC_CM_elliptic_curve: sorry-free deduction that
+   GrothendieckPeriodConjecture M.toMotivicPeriodData holds (trdegOverQ = 2), from the
+   structure fields: the torsor bound and Chudnovsky's lower bound are inputs, not proved here.
 -/
 
 namespace GrothendieckPeriod
@@ -49,22 +52,39 @@ def EllipticPeriodQuadruple.toTuple (E : EllipticPeriodQuadruple) : Fin 4 → �
   | 2 => E.η₁
   | 3 => E.η₂
 
-/-- **Chudnovsky's Theorem (1976)**:
-For any elliptic curve E defined over ℚ̄, the field ℚ(ω₁, ω₂, η₁, η₂)
-has transcendence degree at least 2 over ℚ.
-(Proof relies on Schneider–Lang methods not yet in Mathlib.) -/
-theorem chudnovsky_elliptic_periods (E : EllipticPeriodQuadruple) :
-    HasAlgebraicallyIndependentSubset E.toTuple 2 := by
-  sorry
+/-- **Chudnovsky's Theorem (1976)**, as a named hypothesis on one quadruple:
+for an elliptic curve E defined over ℚ̄, the field ℚ(ω₁, ω₂, η₁, η₂) has transcendence
+degree at least 2 over ℚ. Not proved here (Schneider–Lang methods are not in Mathlib). -/
+def ChudnovskyBound (E : EllipticPeriodQuadruple) : Prop :=
+  HasAlgebraicallyIndependentSubset E.toTuple 2
+
+/-- Chudnovsky's bound, **conditional** on the explicit hypothesis `hE`. -/
+theorem chudnovsky_elliptic_periods (E : EllipticPeriodQuadruple) (hE : ChudnovskyBound E) :
+    HasAlgebraicallyIndependentSubset E.toTuple 2 :=
+  hE
+
+/-- Period-torsor data of a motive: the transcendence degree of its period field over ℚ, the
+dimension of its motivic Galois group, and the torsor upper bound trdeg ≤ dim G_mot
+(André), taken as a field of the structure. The `Tannakian` module that originally held this
+interface was never committed; this records only what `GPC_CM_elliptic_curve` uses. -/
+structure MotivicPeriodData where
+  trdegOverQ : ℕ
+  galoisDim : ℕ
+  trdeg_le_galoisDim : trdegOverQ ≤ galoisDim
+
+/-- Grothendieck's period conjecture for the motive: trdeg_ℚ(periods) = dim G_mot. -/
+def GrothendieckPeriodConjecture (M : MotivicPeriodData) : Prop :=
+  M.trdegOverQ = M.galoisDim
 
 /-- Tannakian period package for a CM elliptic curve E over ℚ̄:
 its motivic Galois group is a 2-dimensional torus galoisDim = 2),
 and Chudnovsky's theorem guarantees 2 ≤ trdegOverQ. -/
-structure CMEllipticMotiveData extends MotivicPeriodData ⊥ where
+structure CMEllipticMotiveData extends MotivicPeriodData where
   cm_galois_dim : galoisDim = 2
   chudnovsky_lower_bound : 2 ≤ trdegOverQ
 
-/-- **Unconditional theorem (CM Elliptic Curve Case)**:
+/-- **CM Elliptic Curve Case** (conditional on the structure fields `trdeg_le_galoisDim` and
+`chudnovsky_lower_bound`, which are inputs):
 Combining the torsor upper bound trdegOverQ ≤ dim G_mot(E) = 2 with
 Chudnovsky's lower bound 2 ≤ trdegOverQ settles the Grothendieck Period
 Conjecture trdeg_ℚ ℚ(periods of E) = dim G_mot(E)) for CM elliptic curves. -/
