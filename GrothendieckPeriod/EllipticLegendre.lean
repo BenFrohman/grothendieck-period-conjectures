@@ -197,7 +197,7 @@ lemma cotP_neg (w : ℂ) : cotP (-w) = -cotP w := by
 
 lemma norm_exp_lt_one (w : ℂ) (hw : 0 < w.im) :
     ‖Complex.exp (2 * Real.pi * Complex.I * w)‖ < 1 := by
-  rw [Complex.norm_exp, Real.exp_lt_one]
+  rw [Complex.norm_exp, Real.exp_lt_one_iff]
   have : (2 * (Real.pi : ℂ) * Complex.I * w).re = -(2 * Real.pi * w.im) := by
     first | (simp [Complex.mul_re, Complex.mul_im]; ring) | simp [Complex.mul_re, Complex.mul_im]
   rw [this]
@@ -244,9 +244,16 @@ lemma cotP_eq_upper (w : ℂ) (hw : 0 < w.im) : cotP w = -((Real.pi : ℂ) * Com
 
 lemma continuous_cotD_line (y : ℝ) (hy : 0 < y) :
     Continuous (fun x : ℝ => cotD ((x : ℂ) + y * Complex.I)) := by
-  unfold cotD
-  refine Continuous.div₀ (by fun_prop) (by fun_prop) fun x => one_sub_exp_ne_zero _ ?_
-  simpa using hy
+  have hq : Continuous (fun x : ℝ =>
+      Complex.exp (2 * Real.pi * Complex.I * ((x : ℂ) + y * Complex.I))) :=
+    Complex.continuous_exp.comp
+      (continuous_const.mul (Complex.continuous_ofReal.add continuous_const))
+  show Continuous (fun x : ℝ =>
+    -(Complex.exp (2 * Real.pi * Complex.I * ((x : ℂ) + y * Complex.I)) *
+      (2 * Real.pi * Complex.I * 1)) /
+      (1 - Complex.exp (2 * Real.pi * Complex.I * ((x : ℂ) + y * Complex.I))))
+  exact Continuous.div₀ (hq.mul continuous_const).neg (continuous_const.sub hq)
+    fun x => one_sub_exp_ne_zero _ (by simpa using hy)
 
 /-- Above the real axis, `∫_{−1/2}^{1/2} π cot(π(x + iy)) dx = −πi`. -/
 lemma integral_cotP_upper (y : ℝ) (hy : 0 < y) :
@@ -257,7 +264,7 @@ lemma integral_cotP_upper (y : ℝ) (hy : 0 < y) :
     fun x _ => cotP_eq_upper _ (him x)
   rw [intervalIntegral.integral_congr hcongr,
     intervalIntegral.integral_add intervalIntegrable_const
-      (continuous_cotD_line y hy).intervalIntegrable _ _]
+      ((continuous_cotD_line y hy).intervalIntegrable _ _)]
   have hftc : ∫ x in (-(1 / 2) : ℝ)..(1 / 2), cotD ((x : ℂ) + y * Complex.I) =
       Complex.log (1 - Complex.exp (2 * Real.pi * Complex.I * (((1 / 2 : ℝ) : ℂ) + y * Complex.I))) -
       Complex.log (1 - Complex.exp (2 * Real.pi * Complex.I * (((-(1 / 2) : ℝ) : ℂ) + y * Complex.I))) := by
@@ -357,7 +364,7 @@ lemma isOpen_stripBox (R : ℝ) : IsOpen (stripBox R) :=
 lemma differentiableOn_cotTail (R : ℝ) : DifferentiableOn ℂ cotTail (stripBox R) := by
   show DifferentiableOn ℂ
     (fun w => ∑' n : ℕ, (1 / (w - ((n : ℂ) + 1)) + 1 / (w + ((n : ℂ) + 1)))) (stripBox R)
-  refine differentiableOn_tsum_of_summable_norm
+  refine Complex.differentiableOn_tsum_of_summable_norm
     ((summable_inv_succ_sq).mul_left (32 * R)) (fun n => ?_) (isOpen_stripBox R)
     (fun n w hw => norm_cotTail_term_le R w hw.1 hw.2 n)
   have h0 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
@@ -379,7 +386,8 @@ lemma differentiableOn_cotTail (R : ℝ) : DifferentiableOn ℂ cotTail (stripBo
 
 /-- `G` is holomorphic on the closed rectangle `|Re w| ≤ 1/2`, `|Im w| ≤ Im τ / 2`. -/
 lemma differentiableOn_legG (hτ : 0 < L.tau.im) :
-    DifferentiableOn ℂ L.legG ([[-(1 / 2 : ℝ), 1 / 2]] ×ℂ [[-(L.tau.im / 2), L.tau.im / 2]]) := by
+    DifferentiableOn ℂ L.legG
+      (Set.uIcc (-(1 / 2 : ℝ)) (1 / 2) ×ℂ Set.uIcc (-(L.tau.im / 2)) (L.tau.im / 2)) := by
   intro w hw
   rw [Complex.mem_reProdIm, uIcc_of_le (show (-(1 / 2) : ℝ) ≤ 1 / 2 by norm_num),
     uIcc_of_le (show -(L.tau.im / 2) ≤ L.tau.im / 2 by linarith)] at hw
@@ -415,7 +423,8 @@ lemma continuous_legH_line (hτ : 0 < L.tau.im) (y : ℝ) (hy0 : y ≠ 0) (hy : 
       (L.isClosed_lattice.isOpen_compl.mem_nhds hnot)).continuousAt
   have hin : Continuous (fun x : ℝ => L.ω₁ * ((x : ℂ) + y * Complex.I)) := by fun_prop
   have h1 : ContinuousAt (fun x : ℝ => L.zeta (L.ω₁ * ((x : ℂ) + y * Complex.I))) x :=
-    hζ.comp hin.continuousAt
+    ContinuousAt.comp (g := L.zeta) (f := fun x : ℝ => L.ω₁ * ((x : ℂ) + y * Complex.I))
+      hζ hin.continuousAt
   have h2 : Continuous (fun x : ℝ => L.ω₁ * L.eta₁ * ((x : ℂ) + y * Complex.I)) := by fun_prop
   exact (continuousAt_const.mul h1).sub h2.continuousAt
 
@@ -527,9 +536,12 @@ theorem legendre (hτ : 0 < (L.ω₂ / L.ω₁).im) :
   have hshiftH : lineInt L.legH (L.tau.im / 2) =
       lineInt L.legH (-(L.tau.im / 2)) - (L.eta₁ * L.ω₂ - L.eta₂ * L.ω₁) := by
     have hfc := L.continuous_legH_line hτ' _ hym0.ne hym1
+    have hi1 : IntervalIntegrable
+        (fun x : ℝ => (fun x : ℝ => L.legH ((x : ℂ) + ((-(L.tau.im / 2) : ℝ) : ℂ) * Complex.I))
+          (x - L.tau.re)) MeasureTheory.volume (-(1 / 2)) (1 / 2) :=
+      (hfc.comp (continuous_sub_right L.tau.re)).intervalIntegrable _ _
     unfold lineInt
-    rw [funext hpt, intervalIntegral.integral_sub
-        ((hfc.comp (continuous_sub_right L.tau.re)).intervalIntegrable _ _) intervalIntegrable_const,
+    rw [funext hpt, intervalIntegral.integral_sub hi1 intervalIntegrable_const,
       intervalIntegral.integral_comp_sub_right
         (f := fun x : ℝ => L.legH ((x : ℂ) + ((-(L.tau.im / 2) : ℝ) : ℂ) * Complex.I))]
     have hb : (1 / 2 : ℝ) - L.tau.re = (-(1 / 2) - L.tau.re) + 1 := by ring
