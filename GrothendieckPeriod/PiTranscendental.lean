@@ -294,7 +294,10 @@ theorem exists_int_poly (α : ℂ) (hα : IsAlgebraic ℚ α) (hexp : 1 + Comple
     rw [← hfC, eval_zero_map, h0, map_zero]
   · refine Finset.card_pos.mpr ⟨∅, ?_⟩
     simp [γ, β]
-  · rw [hE, ← hall, hsplit2, Finset.sum_boole]
+  · rw [hE]
+    have h := hall
+    rw [hsplit2, Finset.sum_boole] at h
+    exact h
 
 /-- **Lindemann's theorem (1882).** `π` is transcendental over `ℚ`. Proved here in full; it
 depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`. -/
