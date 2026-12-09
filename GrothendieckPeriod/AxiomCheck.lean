@@ -22,3 +22,5 @@ propext, Classical.choice, Quot.sound) without sorryAx.
 #print axioms GrothendieckPeriod.grothendieck_period_projective_line
 #print axioms GrothendieckPeriod.chudnovsky_elliptic_periods
 #print axioms GrothendieckPeriod.GPC_CM_elliptic_curve
+#print axioms GrothendieckPeriod.PiTranscendence.transcendental_pi
+#print axioms GrothendieckPeriod.lindemannPiTranscendental

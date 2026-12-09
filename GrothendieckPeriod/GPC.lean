@@ -9,6 +9,7 @@ import Mathlib.Data.Complex.Basic
 import Mathlib.Data.Rat.Cast.Defs
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.RingTheory.Algebraic.Defs
+import GrothendieckPeriod.PiTranscendental
 
 /-!
 # GrothendieckPeriod.GPC
@@ -62,17 +63,19 @@ theorem cycle_iff_rational_periods {k : ℕ} (X : VarietyCohomology k) (hGPC : G
   · intro hper
     exact hGPC α hper
 
-/-- Lindemann's theorem (1882): π is transcendental over ℚ. It follows from the
-Lindemann–Weierstrass theorem (e^(iπ) = -1, while e^α is transcendental for nonzero
-algebraic α). Mathlib (v4.36.0) has only the analytic part of Lindemann–Weierstrass, not this
-statement, so it is recorded here as a named hypothesis, not proved. -/
+/-- Lindemann's theorem (1882): π is transcendental over ℚ. -/
 def LindemannPiTranscendental : Prop := Transcendental ℚ Real.pi
 
+/-- **Lindemann's theorem, proved** (no hypothesis): the full proof is
+`GrothendieckPeriod.PiTranscendence.transcendental_pi` in `GrothendieckPeriod/PiTranscendental.lean`,
+built on Mathlib's analytic part of Lindemann–Weierstrass plus the Galois-theoretic algebraic part. -/
+theorem lindemannPiTranscendental : LindemannPiTranscendental :=
+  PiTranscendence.transcendental_pi
+
 /-- The Grothendieck period conjecture for the Tate motive Q(-1) (or H^2(P^1))
-reduces to the transcendence of π over ℚ. **Conditional** on Lindemann's theorem,
-taken as the explicit hypothesis `hL` (not proved in this repository). -/
-theorem grothendieck_period_projective_line (hL : LindemannPiTranscendental) :
-    Transcendental ℚ Real.pi :=
-  hL
+reduces to the transcendence of π over ℚ. **Unconditional**: Lindemann's theorem is proved in
+`GrothendieckPeriod/PiTranscendental.lean`. -/
+theorem grothendieck_period_projective_line : Transcendental ℚ Real.pi :=
+  lindemannPiTranscendental
 
 end GrothendieckPeriod

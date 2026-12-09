@@ -7,6 +7,7 @@ Authors: Benjamin Stanley Frohman
 import GrothendieckPeriod.GPC
 import Mathlib.RingTheory.AlgebraicIndependent.Basic
 import Mathlib.Data.Complex.Basic
+import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
 
 /-!
 # Classical Transcendence Results & CM Elliptic Curves
@@ -94,5 +95,41 @@ theorem GPC_CM_elliptic_curve (E : CMEllipticMotiveData) :
   have h_upper : E.trdegOverQ ≤ 2 := E.cm_galois_dim ▸ E.trdeg_le_galoisDim
   have h_exact : E.trdegOverQ = 2 := le_antisymm h_upper E.chudnovsky_lower_bound
   rw [h_exact, E.cm_galois_dim]
+
+/-! ### Chudnovsky's theorem: the faithful statement
+
+`ChudnovskyBound E` above is a hypothesis on one abstract quadruple and cannot be proved as a
+statement about *every* `EllipticPeriodQuadruple` (that version is false: ω₁ = 2πi, η₂ = 1,
+ω₂ = η₁ = 0 satisfies Legendre's relation but has transcendence degree 1). The faithful statement
+is about the actual periods and quasi-periods of a lattice with algebraic invariants. It uses
+Mathlib's `PeriodPair`, its lattice, and its invariants `g₂ = 60 G₄`, `g₃ = 140 G₆`. -/
+
+/-- The Weierstrass ζ-function of the period lattice `Λ` of `L`:
+`ζ(z) = 1/z + ∑'_{l ∈ Λ, l ≠ 0} (1/(z - l) + 1/l + z/l²)` (the series converges absolutely). -/
+noncomputable def weierstrassZeta (L : PeriodPair) (z : ℂ) : ℂ :=
+  1 / z + ∑' l : L.lattice,
+    if (l : ℂ) = 0 then 0 else (1 / (z - (l : ℂ)) + 1 / (l : ℂ) + z / (l : ℂ) ^ 2)
+
+/-- The quasi-period `η₁ = 2 ζ(ω₁/2)`, so that `ζ(z + ω₁) = ζ(z) + η₁`. -/
+noncomputable def quasiPeriod₁ (L : PeriodPair) : ℂ := 2 * weierstrassZeta L (L.ω₁ / 2)
+
+/-- The quasi-period `η₂ = 2 ζ(ω₂/2)`, so that `ζ(z + ω₂) = ζ(z) + η₂`. -/
+noncomputable def quasiPeriod₂ (L : PeriodPair) : ℂ := 2 * weierstrassZeta L (L.ω₂ / 2)
+
+/-- The four numbers `(ω₁, ω₂, η₁, η₂)` of the lattice `L`. -/
+noncomputable def periodTuple (L : PeriodPair) : Fin 4 → ℂ :=
+  ![L.ω₁, L.ω₂, quasiPeriod₁ L, quasiPeriod₂ L]
+
+/-- **Chudnovsky's theorem (1976), faithful statement.** For every lattice whose invariants
+`g₂, g₃` are algebraic (equivalently, the elliptic curve `y² = 4x³ - g₂x - g₃` is defined over
+`ℚ̄`), the field `ℚ(ω₁, ω₂, η₁, η₂)` has transcendence degree at least 2 over `ℚ`.
+
+This is a theorem of the literature (G. V. Chudnovsky, 1976–1984). It is stated here and **not
+proved in Lean**: its proof needs the Weierstrass ζ and σ functions with their quasi-periodicity,
+Legendre's relation, and a Schneider–Lang/Gelfond-type auxiliary-function argument with
+multiplicity estimates, none of which is in Mathlib. Nothing in this repository assumes it. -/
+def ChudnovskyTheorem : Prop :=
+  ∀ L : PeriodPair, IsAlgebraic ℚ L.g₂ → IsAlgebraic ℚ L.g₃ →
+    HasAlgebraicallyIndependentSubset (periodTuple L) 2
 
 end GrothendieckPeriod
