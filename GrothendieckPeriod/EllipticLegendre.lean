@@ -271,7 +271,7 @@ lemma integral_cotP_upper (y : ℝ) (hy : 0 < y) :
     refine intervalIntegral.integral_eq_sub_of_hasDerivAt
       (f := fun x : ℝ => Complex.log (1 - Complex.exp (2 * Real.pi * Complex.I * ((x : ℂ) + y * Complex.I))))
       (fun x _ => ?_)
-      (continuous_cotD_line y hy).intervalIntegrable _ _
+      ((continuous_cotD_line y hy).intervalIntegrable _ _)
     have h := (hasDerivAt_log_one_sub_exp ((x : ℂ) + y * Complex.I) (him x)).comp_add_const
       (x : ℂ) (y * Complex.I)
     exact h.comp_ofReal
@@ -371,13 +371,13 @@ lemma differentiableOn_cotTail (R : ℝ) : DifferentiableOn ℂ cotTail (stripBo
   have hne1 : ∀ w ∈ stripBox R, w - ((n : ℂ) + 1) ≠ 0 := by
     intro w hw h
     have hre := congrArg Complex.re h
-    have h1 := abs_lt.mp hw.1
+    have h1 := abs_lt.mp (show |w.re| < 3 / 4 from hw.1)
     simp at hre
     linarith [h1.1, h1.2]
   have hne2 : ∀ w ∈ stripBox R, w + ((n : ℂ) + 1) ≠ 0 := by
     intro w hw h
     have hre := congrArg Complex.re h
-    have h1 := abs_lt.mp hw.1
+    have h1 := abs_lt.mp (show |w.re| < 3 / 4 from hw.1)
     simp at hre
     linarith [h1.1, h1.2]
   refine DifferentiableOn.fun_add ?_ ?_
@@ -402,7 +402,8 @@ lemma differentiableOn_legG (hτ : 0 < L.tau.im) :
     have h2 : DifferentiableAt ℂ (fun w => L.ω₁ * w) w := by fun_prop
     exact (h1.comp w h2).const_mul L.ω₁
   have hbox : w ∈ stripBox (1 + L.tau.im) := by
-    refine ⟨by linarith, ?_⟩
+    refine ⟨show |w.re| < 3 / 4 by linarith, ?_⟩
+    show ‖w‖ < 1 + L.tau.im
     calc ‖w‖ ≤ |w.re| + |w.im| := Complex.norm_le_abs_re_add_abs_im w
       _ < 1 + L.tau.im := by linarith
   have hS : DifferentiableAt ℂ cotTail w :=
