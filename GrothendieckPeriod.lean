@@ -10,6 +10,7 @@ import GrothendieckPeriod.DirectSum
 import GrothendieckPeriod.ClassicalBounds
 import GrothendieckPeriod.EllipticZeta
 import GrothendieckPeriod.EllipticQuasiPeriod
+import GrothendieckPeriod.Semantics
 
 /-!
 # GrothendieckPeriod

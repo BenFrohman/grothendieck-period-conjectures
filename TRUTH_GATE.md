@@ -1,0 +1,84 @@
+# TRUTH GATE: read this first
+
+Author: Benjamin Stanley Frohman (ORCID 0009-0006-7068-3718). This file is the root instruction for every
+person and every automated agent that touches this repository. **Nothing from this repository is published,
+released, deposited on Zenodo, cited or claimed unless the `Truth Gate` check is green on the exact commit
+being cited.**
+
+## The vacuity trap
+
+A paper states its claim in mathematical English. Lean can check `formal_claim ↔ paper_claim` only once
+`paper_claim` is itself written in Lean. If `paper_claim` were defined to be `formal_claim`, or unfolded to
+it, or aliased it, `intended_correspondence` would be `Iff.rfl`: it would prove nothing, and the gate would
+pass anything. That is forbidden.
+
+## The lock
+
+`GrothendieckPeriod/Semantics.lean` holds, **for every numbered theorem, corollary, proposition or lemma of
+`paper/gpc-lean-note.tex` whose header names a Lean declaration** (6 entries):
+
+| id | Lean theorem | what the paper says it is |
+| :--- | :--- | :--- |
+| `lindemann` | `GrothendieckPeriod.PiTranscendence.transcendental_pi` | π is transcendental over ℚ; proved outright |
+| `p1` | `GrothendieckPeriod.grothendieck_period_projective_line` | literally `Transcendental ℚ Real.pi`; the link to ℚ(−1) is classical and **not formalized** |
+| `gpcp1` | `GrothendieckPeriod.GPC_P1_H2` | trivial: the algebraic subspace of the model is `⊤` |
+| `gpcpt` | `GrothendieckPeriod.GPC_SpecQBar_H0` | trivial: the algebraic subspace of the model is `⊤` |
+| `dsum` | `GrothendieckPeriod.GPC.directSum` | componentwise |
+| `cm` | `GrothendieckPeriod.GPC_CM_elliptic_curve` | **conditional**, arithmetic in ℕ; nothing ties `trdegOverQ` to periods |
+
+Each entry consists of
+
+* `paper_claim_<id>`: an independent transcription of what the paper says. Its doc comment carries the
+  quote(s) verbatim from the paper, the paper path and its sha256. It is written in Mathlib vocabulary only
+  (polynomials over ℚ, finite sums, ℚ-modules, linear maps, ℕ) inside the `PAPER TRANSCRIPTION` region, and
+  never mentions a constant of the development (`VarietyCohomology`, `GPC`, `P1_H2`, `Transcendental`,
+  `MotivicPeriodData`, `trdegOverQ`, …) or `formal_claim`;
+* `formal_claim_<id>`: the statement of the Lean theorem;
+* `intended_correspondence_<id> : formal_claim_<id> ↔ paper_claim_<id>`, proved in both directions by real
+  reasoning (polynomial ↔ coefficient sums, structure ↔ raw data; never `Iff.rfl`, `rfl` or `id`);
+* the public theorem `<name>_locked : paper_claim_<id>`, obtained only as `(intended_correspondence_<id>).mp`
+  of the Lean theorem.
+
+Conditional statements keep every hypothesis explicit on both sides: `paper_claim_cm` is
+`∀ a b : ℕ, a ≤ b → b = 2 → 2 ≤ a → a = b`, exactly the three input fields (H1)–(H3) of the paper.
+
+`truth-gate.lock.json` records the paper sha256, the template sha256, the sha256 of every statement and proof
+block, the transcription region and the quotes, and the paper's facts that are not theorems (37 audited
+declarations, of which 14 are hand-written theorems; the package's Legendre sign `ω₁η₂ − ω₂η₁ = 2πi` is the
+opposite of the classical `η₁ω₂ − η₂ω₁ = 2πi`, `Im(ω₂/ω₁) > 0`, used by Waldschmidt). Changing a locked
+statement needs the author's explicit approval and a new lock. Never edit `Semantics.lean` or the lock to make
+the gate pass: a mismatch stays red and is reported.
+
+## The paper is generated
+
+`paper/gpc-lean-note.tex` is the output of `python3 paper/source/build_tex.py` on
+`paper/source/template.tex` and the Lean source. **Never edit the `.tex` by hand**: edit the template, rebuild,
+and regenerate the lock (`python3 scripts/make-lock.py`) in the same pull request. The gate rebuilds the paper
+and rejects any byte difference.
+
+## What `scripts/verify-lock.sh` rejects
+
+* a missing lock or semantics file; a `paper_claim` that mentions the development's constants or
+  `formal_claim`, or whose text equals the formal statement's text;
+* a correspondence proved by `rfl`/`Iff.rfl`/`Iff.refl`/`id`, or not proved in both directions; a public
+  theorem not obtained via `.mp` of the Lean theorem; a Lean theorem that is not in the source;
+* a quote that is not verbatim in the paper and in `Semantics.lean`; a paper, template or hash mismatch; a
+  paper that is not byte-identical to the generated one;
+* a Lean-named theorem/corollary/proposition/lemma of the paper with no lock entry, or a lock entry that the
+  paper does not state;
+* `sorry`, `admit`, `native_decide` or a custom `axiom` in any tracked `.lean` file; a failed `lake build`;
+* any locked theorem or correspondence whose `#print axioms` is not a subset of `propext`,
+  `Classical.choice`, `Quot.sound`, or that has `sorryAx`.
+
+There are no skip lists and no swallowed failures (`scripts/check_no_skips.py` guards this).
+
+## Approval status
+
+Every `paper_claim` transcription is **PENDING AUTHOR APPROVAL** until the author signs off
+(`truth-gate.lock.json`, field `approval`). The kernel certifies only that the Lean development proves the
+locked, independently transcribed statements; it cannot check that a transcription says what the author meant.
+
+## Rule for new theorems
+
+A theorem added to the package and stated in the paper with its Lean name gets its lock entry in the same pull
+request (the gate fails otherwise).

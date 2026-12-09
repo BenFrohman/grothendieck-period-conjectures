@@ -2,9 +2,19 @@
 
 [![Kernel certificate](https://github.com/BenFrohman/grothendieck-period-conjectures/actions/workflows/kernel-certificate.yml/badge.svg?branch=main)](https://github.com/BenFrohman/grothendieck-period-conjectures/actions/workflows/kernel-certificate.yml) [![Lean header](https://github.com/BenFrohman/grothendieck-period-conjectures/actions/workflows/lean-header.yml/badge.svg?branch=main)](https://github.com/BenFrohman/grothendieck-period-conjectures/actions/workflows/lean-header.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24575822.svg)](https://doi.org/10.5281/zenodo.24575822) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-Formalization in **Lean 4** (v4.36.0) and **Mathlib** of the cohomological, linear-algebraic, and Tannakian structures surrounding the **Grothendieck Period Conjectures**, **Bost–Charles's $\mathrm{GPC}^k(X)$**, and **André's Generalized Period Conjecture**.
+Formalization in **Lean 4** (v4.36.0) and **Mathlib** of a cohomological model of **Bost–Charles's $\mathrm{GPC}^k(X)$**, a complete proof of **Lindemann's theorem**, and a *conditional* arithmetic deduction for CM elliptic curves. The **Grothendieck period conjecture is not proved here**, in general or for any motive beyond what is listed below.
 
-**Status:** the conjectures themselves are not proved here. The repository states them and proves structural facts around them. There is no `sorry` and no custom axiom. **Lindemann's theorem (π is transcendental over ℚ) is proved in full** in `GrothendieckPeriod/PiTranscendental.lean`, so `grothendieck_period_projective_line` is unconditional. Chudnovsky's theorem is stated faithfully (`ChudnovskyTheorem`) but not proved; `GPC_CM_elliptic_curve` remains conditional on the fields of `CMEllipticMotiveData`.
+**Status.** There is no `sorry` and no custom axiom; every audited declaration uses at most `propext`, `Classical.choice`, `Quot.sound`.
+
+- **Proved outright:** Lindemann's theorem `transcendental_pi : Transcendental ℚ Real.pi` (`GrothendieckPeriod/PiTranscendental.lean`, no hypotheses).
+- `grothendieck_period_projective_line` is proved, but its Lean statement is **literally `Transcendental ℚ Real.pi`**. Its identification with the period conjecture for the Tate motive ℚ(−1) is classical and is **not formalized** (Lean has no motive ℚ(−1) and no motivic Galois group here).
+- `GPC_P1_H2` and `GPC_SpecQBar_H0` are **trivial**: the models take the algebraic subspace to be `⊤`. `GPC.directSum` is componentwise.
+- `GPC_CM_elliptic_curve` is **conditional**: it is arithmetic in ℕ (from `a ≤ b`, `b = 2`, `2 ≤ a` conclude `a = b`) applied to three *input* fields of `CMEllipticMotiveData` (André's torsor bound, `dim G_mot = 2`, Chudnovsky's lower bound). `trdegOverQ` and `galoisDim` are plain natural numbers; **nothing in Lean ties them to periods**.
+- Chudnovsky's theorem is stated faithfully as `ChudnovskyTheorem` (lattices with algebraic `g₂, g₃`) and is **not proved**; no theorem assumes it. `ChudnovskyBound E` remains an explicit hypothesis.
+- The kernel certificate's "37 theorems" counts *audited declarations*; only **14** of them are hand-written `theorem`s (the others are declarations Lean generates).
+- **Legendre sign convention.** `EllipticPeriodQuadruple` records `ω₁ η₂ − ω₂ η₁ = 2πi`. This is the **opposite** sign of the classical `η₁ ω₂ − η₂ ω₁ = 2πi` for `Im(ω₂/ω₁) > 0` used by Waldschmidt; the two agree after exchanging the indices 1 ↔ 2.
+
+Every statement that the paper `paper/gpc-lean-note.tex` makes about a Lean theorem is pinned by the **Truth Gate** (see below and [TRUTH_GATE.md](TRUTH_GATE.md)).
 
 ## Zenodo
 
@@ -13,18 +23,19 @@ Formalization in **Lean 4** (v4.36.0) and **Mathlib** of the cohomological, line
 
 ## Module Overview
 
+Only the modules below exist. Modules named `TensorProduct`, `PeriodTorsor` and `Tannakian` appeared in an earlier commit message but were **never committed**; they are not part of this repository.
+
 | Module | Description | Proof Status |
 | :--- | :--- | :--- |
-| `GrothendieckPeriod/GPC.lean` | Bost–Charles cohomological model `VarietyCohomology k`, `HasRationalPeriods`, `GPC`, and `cycle_iff_rational_periods`. | **Closed (no sorry)**; `grothendieck_period_projective_line` is unconditional |
-| `GrothendieckPeriod/PiTranscendental.lean` | Full proof of Lindemann's theorem `transcendental_pi : Transcendental ℚ Real.pi` (Galois-theoretic algebraic part + Mathlib's analytic part of Lindemann–Weierstrass). | **Closed (no sorry, no hypothesis)** |
-| `GrothendieckPeriod/TateMotive.lean` | Explicit realization `P1_H2 : VarietyCohomology 1` for $H^2(\mathbb{P}^1)$, unconditional proof `GPC_P1_H2`, and pullback functoriality `HasRationalPeriods.pullback`. | **Closed (no sorry)** |
-| `GrothendieckPeriod/DirectSum.lean` | Point realization `SpecQBar_H0 : VarietyCohomology 0`, unconditional proof `GPC_SpecQBar_H0`, direct sums `X.directSum Y`, and `GPC.directSum`. | **Closed (no sorry)** |
-| `GrothendieckPeriod/TensorProduct.lean` | Künneth tensor product `X.tensor Y : VarietyCohomology (k₁ + k₂)` and preservation of period rationality on pure tensors `HasRationalPeriods.tmul`. | **Closed (no sorry)** |
-| `GrothendieckPeriod/PeriodTorsor.lean` | Rank-$n$ de Rham–Betti `ComparisonSystem n`, the period subalgebra $\mathbb{Q}[P_{ij}] \subseteq \mathbb{C}$, and unconditional proof `periodSubalgebra_changeOfBasis_eq` of invariance under $\mathrm{GL}_n(\mathbb{Q}) \times \mathrm{GL}_n(\mathbb{Q})$. | **Closed (no sorry)** |
-| `GrothendieckPeriod/Tannakian.lean` | Nori-motive formulation `GrothendieckPeriodConjecture`, André's generalization `AndrePeriodConjecture`, and unconditional equivalence `Grothendieck_iff_Andre_over_Q` over $\mathbb{Q}$. | **Closed (no sorry)** |
-| `GrothendieckPeriod/ClassicalBounds.lean` | Elliptic period quadruples, formal statement of Chudnovsky's bound, and unconditional deduction `GPC_CM_elliptic_curve` for CM elliptic curves. | **No sorry.** `ChudnovskyBound E` is an explicit hypothesis on one quadruple; the faithful `ChudnovskyTheorem` (lattices with algebraic g₂, g₃) is stated, **not proved**. `GPC_CM_elliptic_curve` is conditional on the structure fields `trdeg_le_galoisDim` and `chudnovsky_lower_bound` |
+| `GrothendieckPeriod/GPC.lean` | Bost–Charles cohomological model `VarietyCohomology k`, `HasRationalPeriods`, `GPC`, `cycle_iff_rational_periods`; `lindemannPiTranscendental`; `grothendieck_period_projective_line`. | **No sorry.** `grothendieck_period_projective_line : Transcendental ℚ Real.pi` is proved; the link to ℚ(−1) is not formalized |
+| `GrothendieckPeriod/PiTranscendental.lean` | Full proof of Lindemann's theorem `transcendental_pi : Transcendental ℚ Real.pi` (Galois-theoretic algebraic part + Mathlib's analytic part of Lindemann–Weierstrass). | **Proved, no hypothesis** |
+| `GrothendieckPeriod/TateMotive.lean` | Model `P1_H2 : VarietyCohomology 1` of $H^2(\mathbb{P}^1)$ with algebraic subspace `⊤`, `GPC_P1_H2`, pullback functoriality `HasRationalPeriods.pullback`. | **No sorry.** `GPC_P1_H2` is trivial (subspace `⊤`) |
+| `GrothendieckPeriod/DirectSum.lean` | Model `SpecQBar_H0 : VarietyCohomology 0` with algebraic subspace `⊤`, `GPC_SpecQBar_H0`, direct sums `X.directSum Y`, `GPC.directSum`. | **No sorry.** `GPC_SpecQBar_H0` is trivial (subspace `⊤`); `GPC.directSum` is componentwise |
+| `GrothendieckPeriod/ClassicalBounds.lean` | Elliptic period quadruples, `ChudnovskyBound E`, the faithful `ChudnovskyTheorem` statement, `MotivicPeriodData`, `CMEllipticMotiveData`, `GPC_CM_elliptic_curve`. | **No sorry.** `ChudnovskyTheorem` is stated, **not proved**. `GPC_CM_elliptic_curve` is **conditional** on the structure fields `trdeg_le_galoisDim`, `cm_galois_dim`, `chudnovsky_lower_bound` and is ℕ arithmetic |
+| `GrothendieckPeriod/Semantics.lean` | Truth Gate: an independent transcription `paper_claim_<id>` of each Lean-named theorem of the paper, `intended_correspondence_<id> : formal_claim_<id> ↔ paper_claim_<id>` (never `Iff.rfl`), and `<name>_locked`. | **No sorry** |
+| `GrothendieckPeriod/EllipticZeta.lean` | Weierstrass ζ of a period lattice (Mathlib's `PeriodPair`): the Mittag-Leffler series converges locally uniformly, ζ is holomorphic off the lattice, ζ is odd. | **No sorry.** Stage 1 of the path toward `ChudnovskyTheorem`; does not prove it |
+| `GrothendieckPeriod/EllipticQuasiPeriod.lean` | ζ′ = −℘, quasi-periods `η₁ = 2ζ(ω₁/2)`, `η₂ = 2ζ(ω₂/2)` and ζ(z + ωᵢ) = ζ(z) + ηᵢ. | **No sorry.** Stage 1; does not prove `ChudnovskyTheorem` |
 | `GrothendieckPeriod/AxiomCheck.lean` | `#print axioms` audit target. | No `sorry` in this file |
-
 
 ## How to reproduce
 
@@ -42,7 +53,13 @@ The dependency lock file is `lake-manifest.json`. It was produced by Lake itself
 - **Lean header** (`.github/workflows/lean-header.yml`): every Lean file starts with the copyright block (`scripts/lean_header.py --check .`).
 - **Lake manifest** (`.github/workflows/lake-manifest.yml`): regenerates the lock file with `lake update` when the lakefile or toolchain changes.
 
+- **Truth Gate** (`.github/workflows/truth-gate.yml`, `scripts/verify-lock.sh`): checks `GrothendieckPeriod/Semantics.lean` against `truth-gate.lock.json`, which pins the sha256 of every locked statement and of the paper `paper/gpc-lean-note.tex`; checks that every quoted sentence occurs in the paper, that every Lean-named theorem or corollary of the paper has a lock entry, that the paper is byte-identical to the output of `paper/source/build_tex.py` on `paper/source/template.tex`, then builds and audits axioms. See [TRUTH_GATE.md](TRUTH_GATE.md).
+
 Accepted axioms: `propext`, `Classical.choice`, `Quot.sound` only.
+
+## The paper
+
+`paper/gpc-lean-note.tex` (CC BY 4.0) is **generated**: edit `paper/source/template.tex` and run `python3 paper/source/build_tex.py` from the repository root; never edit the `.tex` by hand. The Lean blocks are verbatim excerpts of the source. After an approved change, regenerate the lock with `python3 scripts/make-lock.py`.
 
 ## License and citation
 
