@@ -7,6 +7,7 @@ Authors: Benjamin Stanley Frohman
 import GrothendieckPeriod.GPC
 import Mathlib.LinearAlgebra.Span.Basic
 import Mathlib.Tactic.Ring
+import Mathlib.LinearAlgebra.BilinearMap
 
 /-!
 # Unconditional Proof of GPC¹(ℙ¹) and Functoriality
@@ -25,27 +26,18 @@ namespace GrothendieckPeriod
 
 /-- The period pairing (γ, α) ↦ γ * α * (2πi) on ℚ × ℚ → ℂ,
 bilinear over ℚ. -/
-noncomputable def tatePeriodPairing : ℚ →ₗ[ℚ] ℚ →ₗ[ℚ] ℂ where
-  toFun γ :=
-    { toFun := fun α => (γ : ℂ) * (α : ℂ) * (2 * Real.pi * Complex.I)
-      map_add' := fun α₁ α₂ => by
-        push_cast
-        ring
-      map_smul' := fun c α => by
-        simp only [smul_eq_mul, RingHom.id_apply]
-        push_cast
-        ring }
-  map_add' γ₁ γ₂ := by
-    ext α
-    simp only [LinearMap.coe_mk, AddHom.coe_mk, LinearMap.add_apply]
-    push_cast
-    ring
-  map_smul' c γ := by
-    ext α
-    simp only [smul_eq_mul, LinearMap.coe_mk, AddHom.coe_mk, RingHom.id_apply,
-      LinearMap.smul_apply]
-    push_cast
-    ring
+noncomputable def tatePeriodPairing : ℚ →ₗ[ℚ] ℚ →ₗ[ℚ] ℂ :=
+  LinearMap.mk₂ ℚ (fun γ α : ℚ => (γ : ℂ) * (α : ℂ) * (2 * Real.pi * Complex.I))
+    (fun _ _ _ => by push_cast; ring)
+    (fun _ _ _ => by
+      simp only [smul_eq_mul, Rat.smul_def, Algebra.smul_def, eq_ratCast]
+      push_cast
+      ring)
+    (fun _ _ _ => by push_cast; ring)
+    (fun _ _ _ => by
+      simp only [smul_eq_mul, Rat.smul_def, Algebra.smul_def, eq_ratCast]
+      push_cast
+      ring)
 
 /-- Explicit cohomological realization of H²(ℙ¹) (the Tate motive ℚ(-1)).
 Every cohomology class in H²(ℙ¹) is a rational multiple of the hyperplane class,
@@ -58,14 +50,15 @@ noncomputable def P1_H2 : VarietyCohomology 1 where
   cycle_periods_rational := by
     intro α _ γ
     refine ⟨γ * α, ?_⟩
-    simp only [tatePeriodPairing, LinearMap.coe_mk, AddHom.coe_mk, pow_one]
+    simp only [tatePeriodPairing, LinearMap.mk₂_apply, pow_one]
     push_cast
     ring
 
 /-- **Unconditional theorem**: Bost–Charles's GPC¹(ℙ¹) holds without any
 transcendence hypotheses, because the hyperplane class spans H²_{dR}(ℙ¹). -/
 theorem GPC_P1_H2 : GPC P1_H2 := by
-  intro _ _
+  intro α _
+  show α ∈ (⊤ : Submodule ℚ ℚ)
   exact Submodule.mem_top
 
 /-- Consequently, a class in H²_{dR}(ℙ¹) is algebraic if and only if

@@ -7,6 +7,7 @@ Authors: Benjamin Stanley Frohman
 import GrothendieckPeriod.GPC
 import Mathlib.LinearAlgebra.Prod
 import Mathlib.Tactic.Ring
+import Mathlib.LinearAlgebra.BilinearMap
 
 /-!
 # Point Cohomology GPC⁰(Spec Q̄) and Direct Sums
@@ -25,25 +26,18 @@ This module provides:
 namespace GrothendieckPeriod
 
 /-- The trivial period pairing (γ, α) ↦ γ * α on ℚ × ℚ → ℂ for H⁰(Spec Q̄). -/
-noncomputable def pointPeriodPairing : ℚ →ₗ[ℚ] ℚ →ₗ[ℚ] ℂ where
-  toFun γ :=
-    { toFun := fun α => (γ : ℂ) * (α : ℂ)
-      map_add' := fun α₁ α₂ => by push_cast; ring
-      map_smul' := fun c α => by
-        simp only [smul_eq_mul, RingHom.id_apply]
-        push_cast
-        ring }
-  map_add' γ₁ γ₂ := by
-    ext α
-    simp only [LinearMap.coe_mk, AddHom.coe_mk, LinearMap.add_apply]
-    push_cast
-    ring
-  map_smul' c γ := by
-    ext α
-    simp only [smul_eq_mul, LinearMap.coe_mk, AddHom.coe_mk, RingHom.id_apply,
-      LinearMap.smul_apply]
-    push_cast
-    ring
+noncomputable def pointPeriodPairing : ℚ →ₗ[ℚ] ℚ →ₗ[ℚ] ℂ :=
+  LinearMap.mk₂ ℚ (fun γ α : ℚ => (γ : ℂ) * (α : ℂ))
+    (fun _ _ _ => by push_cast; ring)
+    (fun _ _ _ => by
+      simp only [smul_eq_mul, Rat.smul_def, Algebra.smul_def, eq_ratCast]
+      push_cast
+      ring)
+    (fun _ _ _ => by push_cast; ring)
+    (fun _ _ _ => by
+      simp only [smul_eq_mul, Rat.smul_def, Algebra.smul_def, eq_ratCast]
+      push_cast
+      ring)
 
 /-- Explicit cohomological realization of H⁰(Spec Q̄) (the unit motive ℚ(0)). -/
 noncomputable def SpecQBar_H0 : VarietyCohomology 0 where
@@ -54,47 +48,44 @@ noncomputable def SpecQBar_H0 : VarietyCohomology 0 where
   cycle_periods_rational := by
     intro α _ γ
     refine ⟨γ * α, ?_⟩
-    simp only [pointPeriodPairing, LinearMap.coe_mk, AddHom.coe_mk, pow_zero, mul_one]
+    simp only [pointPeriodPairing, LinearMap.mk₂_apply, pow_zero, mul_one]
     push_cast
     ring
 
 /-- **Unconditional theorem**: Bost–Charles's GPC⁰(Spec Q̄) holds. -/
 theorem GPC_SpecQBar_H0 : GPC SpecQBar_H0 := by
-  intro _ _
+  intro α _
+  show α ∈ (⊤ : Submodule ℚ ℚ)
   exact Submodule.mem_top
+
+/-- The period pairing of a direct sum: (γ, α) ↦ ∫_{γ₁} α₁ + ∫_{γ₂} α₂. -/
+noncomputable def directSumPairing {k : ℕ} (X Y : VarietyCohomology k) :
+    (X.H_Betti × Y.H_Betti) →ₗ[ℚ] (X.H_dR × Y.H_dR) →ₗ[ℚ] ℂ :=
+  LinearMap.mk₂ ℚ (fun γ α => X.periodPairing γ.1 α.1 + Y.periodPairing γ.2 α.2)
+    (fun _ _ _ => by simp only [Prod.fst_add, Prod.snd_add, map_add, LinearMap.add_apply]; ring)
+    (fun _ _ _ => by simp only [Prod.smul_fst, Prod.smul_snd, map_smul, LinearMap.smul_apply, smul_add])
+    (fun _ _ _ => by simp only [Prod.fst_add, Prod.snd_add, map_add]; ring)
+    (fun _ _ _ => by simp only [Prod.smul_fst, Prod.smul_snd, map_smul, smul_add])
+
+theorem directSumPairing_apply {k : ℕ} (X Y : VarietyCohomology k)
+    (γ : X.H_Betti × Y.H_Betti) (α : X.H_dR × Y.H_dR) :
+    directSumPairing X Y γ α = X.periodPairing γ.1 α.1 + Y.periodPairing γ.2 α.2 :=
+  rfl
 
 /-- Direct sum of two VarietyCohomology k structures (modeling disjoint unions X ⊔ Y). -/
 noncomputable def VarietyCohomology.directSum {k : ℕ} (X Y : VarietyCohomology k) :
     VarietyCohomology k where
   H_dR := X.H_dR × Y.H_dR
   H_Betti := X.H_Betti × Y.H_Betti
-  periodPairing :=
-    { toFun := fun γ =>
-        { toFun := fun α => X.periodPairing γ.1 α.1 + Y.periodPairing γ.2 α.2
-          map_add' := fun α₁ α₂ => by
-            simp only [Prod.fst_add, Prod.snd_add, map_add]
-            ring
-          map_smul' := fun c α => by
-            simp only [Prod.smul_fst, Prod.smul_snd, map_smul, smul_eq_mul, RingHom.id_apply]
-            ring }
-      map_add' := fun γ₁ γ₂ => by
-        ext α
-        simp only [Prod.fst_add, Prod.snd_add, map_add, LinearMap.add_apply,
-          LinearMap.coe_mk, AddHom.coe_mk]
-        ring
-      map_smul' := fun c γ => by
-        ext α
-        simp only [Prod.smul_fst, Prod.smul_snd, map_smul, smul_eq_mul, RingHom.id_apply,
-          LinearMap.smul_apply, LinearMap.coe_mk, AddHom.coe_mk]
-        ring }
+  periodPairing := directSumPairing X Y
   algebraicCycleSubspace := X.algebraicCycleSubspace.prod Y.algebraicCycleSubspace
   cycle_periods_rational := by
     intro α hα γ
-    rcases Submodule.mem_prod.mp hα with ⟨hα₁, hα₂⟩
-    rcases X.cycle_periods_rational α.1 hα₁ γ.1 with ⟨q₁, hq₁⟩
-    rcases Y.cycle_periods_rational α.2 hα₂ γ.2 with ⟨q₂, hq₂⟩
+    obtain ⟨hα₁, hα₂⟩ := Submodule.mem_prod.mp hα
+    obtain ⟨q₁, hq₁⟩ := X.cycle_periods_rational α.1 hα₁ γ.1
+    obtain ⟨q₂, hq₂⟩ := Y.cycle_periods_rational α.2 hα₂ γ.2
     refine ⟨q₁ + q₂, ?_⟩
-    simp only [LinearMap.coe_mk, AddHom.coe_mk, hq₁, hq₂]
+    rw [directSumPairing_apply, hq₁, hq₂]
     push_cast
     ring
 
@@ -119,14 +110,14 @@ theorem GPC.directSum {k : ℕ} {X Y : VarietyCohomology k}
     rcases hα (X.inlBetti Y γ₁) with ⟨q, hq⟩
     refine ⟨q, ?_⟩
     simp only [VarietyCohomology.directSum, VarietyCohomology.inlBetti,
-      LinearMap.coe_mk, AddHom.coe_mk, map_zero, LinearMap.zero_apply, add_zero] at hq
+      directSumPairing_apply, map_zero, LinearMap.zero_apply, add_zero] at hq
     exact hq
   · apply hY
     intro γ₂
     rcases hα (X.inrBetti Y γ₂) with ⟨q, hq⟩
     refine ⟨q, ?_⟩
     simp only [VarietyCohomology.directSum, VarietyCohomology.inrBetti,
-      LinearMap.coe_mk, AddHom.coe_mk, map_zero, LinearMap.zero_apply, zero_add] at hq
+      directSumPairing_apply, map_zero, LinearMap.zero_apply, zero_add] at hq
     exact hq
 
 end GrothendieckPeriod
