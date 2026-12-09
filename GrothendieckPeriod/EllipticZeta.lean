@@ -24,6 +24,8 @@ noncomputable section
 
 open Filter Topology
 
+set_option maxHeartbeats 1000000
+
 namespace PeriodPair
 
 variable (L : PeriodPair)
@@ -55,14 +57,15 @@ lemma zeta_bound (r : ℝ) (hr : 0 < r) (s : ℂ) (hs : ‖s‖ < r) (l : ℂ) (
   have hsl0 : 0 < ‖s - l‖ := by linarith
   have hs0 : 0 ≤ ‖s‖ := norm_nonneg s
   calc ‖s ^ 2 / ((s - l) * l ^ 2)‖
-      = ‖s‖ ^ 2 / (‖s - l‖ * ‖l‖ ^ 2) := by simp [norm_mul, norm_pow]
+      = ‖s‖ ^ 2 / (‖s - l‖ * ‖l‖ ^ 2) := by simp [norm_div, norm_mul, norm_pow]
     _ ≤ r ^ 2 / ((‖l‖ / 2) * ‖l‖ ^ 2) := by
         gcongr
         all_goals first | exact hs.le | exact hsl | positivity
-    _ = 2 * r ^ 2 / ‖l‖ ^ 3 := by field
     _ = 2 * r ^ 2 * ‖l‖ ^ (-3 : ℝ) := by
-        rw [Real.rpow_neg hl.le, div_eq_mul_inv]
-        norm_cast
+        rw [Real.rpow_neg hl.le, show (3 : ℝ) = ((3 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
+        have : ‖l‖ ≠ 0 := ne_of_gt hl
+        field_simp
+        ring
 
 /-- **Locally uniform convergence** of the ζ-series (without the `1/z` term). -/
 lemma hasSumLocallyUniformly_zetaTerm :
@@ -76,7 +79,7 @@ lemma hasSumLocallyUniformly_zetaTerm :
     rw [h0, norm_zero] at hlR
     linarith
   simp only [zetaTerm, hl0, if_false]
-  exact L.zeta_bound r hr s hs l (by rw [hlR]; exact hR)
+  exact zeta_bound r hr s hs (l : ℂ) (by rw [hlR]; exact hR)
 
 lemma hasSum_zetaTerm (z : ℂ) :
     HasSum (fun l : L.lattice ↦ L.zetaTerm l z) (∑' l : L.lattice, L.zetaTerm l z) :=
@@ -109,7 +112,8 @@ lemma zeta_neg (z : ℂ) : L.zeta (-z) = -L.zeta z := by
     simp only [zetaTerm, Equiv.neg_apply, NegMemClass.coe_neg, neg_eq_zero]
     split_ifs
     · simp
-    · ring
+    · simp only [neg_sq]
+      rw [show (-z - -(l : ℂ)) = -(z - (l : ℂ)) by ring, neg_mul, div_neg]
   simp_rw [h, tsum_neg]
   ring
 
