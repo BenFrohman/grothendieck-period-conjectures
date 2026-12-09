@@ -9,6 +9,10 @@ import Mathlib.Data.Complex.Basic
 import Mathlib.Data.Rat.Cast.Defs
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.RingTheory.Algebraic.Defs
+import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
+import Mathlib.MeasureTheory.Integral.CircleIntegral
+import Mathlib.LinearAlgebra.Span.Basic
+import Mathlib.Tactic.LinearCombination
 import GrothendieckPeriod.PiTranscendental
 
 /-!
@@ -72,10 +76,78 @@ built on Mathlib's analytic part of Lindemann–Weierstrass plus the Galois-theo
 theorem lindemannPiTranscendental : LindemannPiTranscendental :=
   PiTranscendence.transcendental_pi
 
-/-- The Grothendieck period conjecture for the Tate motive Q(-1) (or H^2(P^1))
-reduces to the transcendence of π over ℚ. **Unconditional**: Lindemann's theorem is proved in
-`GrothendieckPeriod/PiTranscendental.lean`. -/
-theorem grothendieck_period_projective_line : Transcendental ℚ Real.pi :=
-  lindemannPiTranscendental
+/-- The period of the Tate motive `ℚ(-1)` (equivalently of `H²(ℙ¹)`, or of `H¹(𝔾_m)`): the integral
+of the algebraic de Rham class `dz/z` over the generator of `H₁(ℂ^×, ℚ)`, the unit circle. -/
+noncomputable def tatePeriod : ℂ := circleIntegral (fun z : ℂ => z⁻¹) 0 1
+
+/-- The period of `ℚ(-1)` is `2πi` (Cauchy's integral `∮_{|z|=1} dz/z`). -/
+theorem tatePeriod_eq : tatePeriod = 2 * Real.pi * Complex.I := by
+  unfold tatePeriod
+  simpa using circleIntegral.integral_sub_center_inv (0 : ℂ) (R := 1) one_ne_zero
+
+/-- **Grothendieck's period conjecture for the Tate motive `ℚ(-1)`**, in the transcendence-degree
+form: the period field `ℚ(2πi)` has transcendence degree `1 = dim 𝔾_m` over `ℚ`. The motive has a
+single period `tatePeriod = ∮ dz/z`, so (as for every finite family) the transcendence degree equals
+the largest size of an algebraically independent subfamily; it is at most `1` automatically, and it
+equals `1` exactly when the one-element family `(tatePeriod)` is algebraically independent.
+
+What is *not* formalized (classical, see André, *Une introduction aux motifs*, §7.6 and §23): that
+`ℚ(-1)` has the period matrix `(∮ dz/z)` in rational bases and motivic Galois group `𝔾_m`, of
+dimension `1`. Those identifications are the definition of this proposition, not a hypothesis of
+any theorem. -/
+def TateMotivePeriodConjecture : Prop :=
+  AlgebraicIndependent ℚ (fun _ : Fin 1 => tatePeriod)
+
+/-- `2πi` is transcendental over `ℚ`, deduced from Lindemann's theorem `transcendental_pi`:
+if `2πi` were algebraic, so would be `π = 2πi · i · (-1/2)`. -/
+theorem transcendental_tatePeriod : Transcendental ℚ tatePeriod := by
+  rw [tatePeriod_eq]
+  intro h
+  have hI : IsAlgebraic ℚ Complex.I := by
+    refine ⟨Polynomial.X ^ 2 + 1, ?_, ?_⟩
+    · intro h0
+      have h' := congrArg (Polynomial.eval 0) h0
+      simp at h'
+    · simp
+  have hc : IsAlgebraic ℚ (((-1 / 2 : ℚ)) : ℂ) := isAlgebraic_ratCast ℚ (-1 / 2)
+  have hπC : IsAlgebraic ℚ ((Real.pi : ℝ) : ℂ) := by
+    have h3 := (h.mul hI).mul hc
+    convert h3 using 1
+    push_cast
+    linear_combination (Real.pi : ℂ) * Complex.I_sq
+  have hπ : IsAlgebraic ℚ (algebraMap ℝ ℂ Real.pi) := by simpa using hπC
+  exact PiTranscendence.transcendental_pi
+    ((isAlgebraic_algebraMap_iff (R := ℚ) (algebraMap ℝ ℂ).injective).mp hπ)
+
+/-- **The Grothendieck period conjecture for the Tate motive `ℚ(-1)` (or `H²(ℙ¹)`), proved.**
+The statement is `TateMotivePeriodConjecture`: the period `∮_{|z|=1} dz/z` of `ℚ(-1)` is
+algebraically independent over `ℚ`, i.e. `trdeg_ℚ ℚ(2πi) = 1 = dim 𝔾_m`. The proof computes the
+period (`tatePeriod_eq`) and deduces the transcendence of `2πi` from Lindemann's theorem
+`transcendental_pi`. No hypothesis. The identification of the motive `ℚ(-1)` with this period and
+with `𝔾_m` is classical and is built into the definition (see `TateMotivePeriodConjecture`); Lean
+does not contain motives.
+
+(Before the review fix this theorem was stated as `Transcendental ℚ Real.pi`, i.e. it was
+`transcendental_pi` under another name; that statement remains available as
+`lindemannPiTranscendental` and `PiTranscendence.transcendental_pi`.) -/
+theorem grothendieck_period_projective_line : TateMotivePeriodConjecture := by
+  unfold TateMotivePeriodConjecture
+  exact algebraicIndependent_unique_type_iff.mpr transcendental_tatePeriod
+
+/-- `a • 1 = a` in `ℂ` for `a : ℚ`. -/
+theorem rat_smul_one_complex (a : ℚ) : a • (1 : ℂ) = (a : ℂ) := by
+  first
+  | exact Rat.smul_one_eq_cast ℂ a
+  | simp [Rat.smul_def]
+  | simp [Algebra.smul_def]
+
+/-- `i` is not a rational multiple of `1`: the `ℚ`-span of `1` in `ℂ` is a proper subspace. Used to
+show that the algebraic subspaces of the concrete models are not `⊤`. -/
+theorem complex_I_notMem_rat_span_one : Complex.I ∉ Submodule.span ℚ ({(1 : ℂ)} : Set ℂ) := by
+  intro h
+  obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.mp h
+  rw [rat_smul_one_complex] at ha
+  have him := congrArg Complex.im ha
+  simp at him
 
 end GrothendieckPeriod
