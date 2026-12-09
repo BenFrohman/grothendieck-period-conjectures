@@ -31,12 +31,17 @@ Never edit this file or the lock to make the gate pass (see `TRUTH_GATE.md`).
 
 What the locks say, in the paper's own terms:
 
-* `lindemann` and `p1`: π is transcendental over ℚ. For `grothendieck_period_projective_line`
-  this is literally the whole Lean statement; the identification with the period conjecture for
-  the Tate motive ℚ(−1) is classical and is **not** formalized.
-* `gpcp1` and `gpcpt`: true because the algebraic subspace of the model is `⊤`; trivial.
+* `lindemann`: π is transcendental over ℚ.
+* `p1`: the period `∮_{|z|=1} dz/z` of the Tate motive ℚ(−1) is transcendental over ℚ (proved from
+  `lindemann` and `tatePeriod_eq`). The identification of ℚ(−1) with this period and with `𝔾_m` is
+  classical and is **not** formalized; it is the definition of `TateMotivePeriodConjecture`.
+* `gpcp1` and `gpcpt`: in the non-degenerate models (de Rham space ℂ, algebraic subspace the
+  ℚ-span of `1`, a proper subspace), a class with rational normalized periods is a rational
+  multiple of `1`. Elementary.
 * `dsum`: componentwise.
-* `cm`: arithmetic in ℕ. Nothing in Lean ties `trdegOverQ` or `galoisDim` to periods.
+* `cm`: **conditional.** For every lattice with algebraic `g₂, g₃` and CM, the four actual
+  (quasi-)periods have transcendence degree 2, assuming the two named hypotheses Chudnovsky's
+  theorem (lower bound) and the CM upper bound, which appear as explicit premises on both sides.
 -/
 
 namespace GrothendieckPeriod.Semantics
@@ -45,46 +50,46 @@ namespace GrothendieckPeriod.Semantics
 /-- Lindemann's theorem as the paper states it: π is transcendental over ℚ, i.e. no nonzero
 polynomial with rational coefficients vanishes at π.
 @paper: paper/gpc-lean-note.tex
-@sha256: 5cea7c96186444bb8edac411c8924475251cb64bd7d970253897b752f21c8c9b
+@sha256: fd9a62d6adef04fed1725b2f9b844c6d33cb9dd3dfc8948193eb6bba7f63d246
 @quote: "$\pi$ is transcendental over $\mathbb{Q}$. In Lean, in the namespace"
 @quote: "This is a complete proof with no hypothesis" -/
 def paper_claim_lindemann : Prop :=
   ∀ p : Polynomial ℚ, p ≠ 0 → Polynomial.aeval Real.pi p ≠ 0
 
-/-- The projective-line corollary, as the paper says it is formalized: the Lean statement is the
-transcendence of π, i.e. no rational linear combination `∑_{i ≤ n} cᵢ πⁱ` with `cₙ ≠ 0` vanishes.
-Its identification with the period conjecture for ℚ(−1) is classical and not formalized, so it is
-not part of this claim.
+/-- The projective-line corollary, as the paper states it: the period `∮_{|z|=1} dz/z` of the Tate
+motive ℚ(−1) is transcendental over ℚ, i.e. no nonzero polynomial with rational coefficients vanishes
+at it. Its identification with the motive ℚ(−1) is classical and not formalized, so it is not part of
+this claim.
 @paper: paper/gpc-lean-note.tex
-@sha256: 5cea7c96186444bb8edac411c8924475251cb64bd7d970253897b752f21c8c9b
-@quote: "The Lean statement is the transcendence of $\pi$."
-@quote: "Its identification with the period conjecture for $\mathbb{Q}(-1)$ is the argument of Section~\ref{sec:background}, which is classical and is not formalized" -/
+@sha256: fd9a62d6adef04fed1725b2f9b844c6d33cb9dd3dfc8948193eb6bba7f63d246
+@quote: "the period $\oint_{|z|=1}dz/z$ of $\mathbb{Q}(-1)$ is algebraically independent over $\mathbb{Q}$. In Lean:"
+@quote: "The Lean statement is that the period $\oint_{|z|=1}dz/z$ is transcendental over $\mathbb{Q}$, written as the algebraic independence of the one-element family." -/
 def paper_claim_p1 : Prop :=
-  ∀ (n : ℕ) (c : ℕ → ℚ), c n ≠ 0 →
-    ∑ i ∈ Finset.range (n + 1), (c i : ℝ) * Real.pi ^ i ≠ 0
+  ∀ p : Polynomial ℚ, p ≠ 0 → Polynomial.aeval (circleIntegral (fun z : ℂ => z⁻¹) 0 1) p ≠ 0
 
-/-- The model of `H²(ℙ¹)`: de Rham and Betti spaces `ℚ`, pairing `(γ, α) ↦ γ α · 2πi`, algebraic
-subspace the whole space `⊤`, degree `k = 1`. The claim: every class whose periods are rational
-multiples of `(2πi)¹` lies in the algebraic subspace. It holds because the subspace is `⊤`.
+/-- The model of `H²(ℙ¹)`: de Rham space `ℂ`, Betti space `ℚ`, pairing `(γ, α) ↦ γ α · 2πi`,
+algebraic subspace the ℚ-span of the hyperplane class `1`, degree `k = 1`. The claim: every class
+`α ∈ ℂ` whose periods are rational multiples of `(2πi)¹` is a rational multiple of `1`.
 @paper: paper/gpc-lean-note.tex
-@sha256: 5cea7c96186444bb8edac411c8924475251cb64bd7d970253897b752f21c8c9b
+@sha256: fd9a62d6adef04fed1725b2f9b844c6d33cb9dd3dfc8948193eb6bba7f63d246
 @quote: "Thus \lean{GPC} $X$ says that every class with rational normalized periods lies in the given subspace \lean{algebraicCycleSubspace}."
-@quote: "with pairing $(\gamma,\alpha)\mapsto\gamma\alpha\cdot 2\pi i$ and \lean{algebraicCycleSubspace} equal to the whole space $\top$"
-@quote: "the first two hold because the algebraic subspace was chosen to be $\top$" -/
+@quote: "the pairing is $(\gamma,\alpha)\mapsto\gamma\alpha\cdot 2\pi i$, and \lean{algebraicCycleSubspace} is the $\mathbb{Q}$-span of the hyperplane class $1$, a proper subspace"
+@quote: "In the first two theorems a class whose periods are rational (multiples of $(2\pi i)^k$) is shown to be a rational multiple of the generator" -/
 def paper_claim_gpcp1 : Prop :=
-  ∀ α : ℚ, (∀ γ : ℚ, ∃ q : ℚ,
-      (γ : ℂ) * (α : ℂ) * (2 * Real.pi * Complex.I) = (q : ℂ) * (2 * Real.pi * Complex.I) ^ 1) →
-    α ∈ (⊤ : Submodule ℚ ℚ)
+  ∀ α : ℂ, (∀ γ : ℚ, ∃ q : ℚ,
+      (γ : ℂ) * α * (2 * Real.pi * Complex.I) = (q : ℂ) * (2 * Real.pi * Complex.I) ^ 1) →
+    ∃ q : ℚ, α = (q : ℂ)
 
-/-- The model of `H⁰(Spec ℚ̄)`: spaces `ℚ`, pairing `(γ, α) ↦ γ α`, algebraic subspace `⊤`,
-degree `k = 0`. Every class with rational periods lies in the algebraic subspace (trivially).
+/-- The model of `H⁰(Spec ℚ̄)`: de Rham space `ℂ`, Betti space `ℚ`, pairing `(γ, α) ↦ γ α`,
+algebraic subspace the ℚ-span of the fundamental class `1`, degree `k = 0`. Every class with rational
+periods is a rational multiple of `1`.
 @paper: paper/gpc-lean-note.tex
-@sha256: 5cea7c96186444bb8edac411c8924475251cb64bd7d970253897b752f21c8c9b
-@quote: "(pairing $(\gamma,\alpha)\mapsto\gamma\alpha$, again with $\top$ as the subspace of algebraic classes)"
-@quote: "the first two hold because the algebraic subspace was chosen to be $\top$" -/
+@sha256: fd9a62d6adef04fed1725b2f9b844c6d33cb9dd3dfc8948193eb6bba7f63d246
+@quote: "(de Rham space $\mathbb{C}$, Betti space $\mathbb{Q}$, pairing $(\gamma,\alpha)\mapsto\gamma\alpha$, and the $\mathbb{Q}$-span of the fundamental class $1$ as the proper subspace of algebraic classes)"
+@quote: "In the first two theorems a class whose periods are rational (multiples of $(2\pi i)^k$) is shown to be a rational multiple of the generator" -/
 def paper_claim_gpcpt : Prop :=
-  ∀ α : ℚ, (∀ γ : ℚ, ∃ q : ℚ, (γ : ℂ) * (α : ℂ) = (q : ℂ) * (2 * Real.pi * Complex.I) ^ 0) →
-    α ∈ (⊤ : Submodule ℚ ℚ)
+  ∀ α : ℂ, (∀ γ : ℚ, ∃ q : ℚ, (γ : ℂ) * α = (q : ℂ) * (2 * Real.pi * Complex.I) ^ 0) →
+    ∃ q : ℚ, α = (q : ℂ)
 
 /-- Direct sums, componentwise. Take two models of degree `k`: ℚ-spaces `V₁, B₁, V₂, B₂`, pairings
 `P₁, P₂` and subspaces `S₁, S₂` of classes whose periods are rational multiples of `(2πi)^k`.
@@ -92,7 +97,7 @@ If in each model every class with rational normalized periods lies in `Sᵢ`, th
 (spaces `V₁ × V₂`, `B₁ × B₂`, pairing `P₁ γ₁ α₁ + P₂ γ₂ α₂`, subspace `S₁ × S₂`) every class with
 rational normalized periods lies in `S₁ × S₂`.
 @paper: paper/gpc-lean-note.tex
-@sha256: 5cea7c96186444bb8edac411c8924475251cb64bd7d970253897b752f21c8c9b
+@sha256: fd9a62d6adef04fed1725b2f9b844c6d33cb9dd3dfc8948193eb6bba7f63d246
 @quote: "For the direct sum \lean{VarietyCohomology.directSum} of two models in the same degree, in Lean:"
 @quote: "and the third is componentwise" -/
 def paper_claim_dsum : Prop :=
@@ -108,15 +113,46 @@ def paper_claim_dsum : Prop :=
         P₁ γ.1 α.1 + P₂ γ.2 α.2 = (q : ℂ) * (2 * Real.pi * Complex.I) ^ k) →
       α.1 ∈ S₁ ∧ α.2 ∈ S₂
 
-/-- The conditional CM deduction, as the paper says it is formalized: arithmetic in ℕ. With
-`a = trdegOverQ` and `b = galoisDim` (plain natural numbers, tied to no periods), from `a ≤ b`
-(H1, an input), `b = 2` (H2, an input) and `2 ≤ a` (H3, an input) it concludes `a = b`.
+/-- The paper's Weierstrass ζ-series of a lattice: `1/z + ∑'_{l ≠ 0} (1/(z − l) + 1/l + z/l²)`. -/
+noncomputable def paperZeta (L : PeriodPair) (z : ℂ) : ℂ :=
+  1 / z + ∑' l : L.lattice,
+    if (l : ℂ) = 0 then 0 else (1 / (z - (l : ℂ)) + 1 / (l : ℂ) + z / (l : ℂ) ^ 2)
+
+/-- The paper's four periods `(ω₁, ω₂, η₁, η₂)` of a lattice, with `ηᵢ = 2 ζ(ωᵢ/2)`. -/
+noncomputable def paperPeriods (L : PeriodPair) : Fin 4 → ℂ :=
+  ![L.ω₁, L.ω₂, 2 * paperZeta L (L.ω₁ / 2), 2 * paperZeta L (L.ω₂ / 2)]
+
+/-- The conditional CM theorem, as the paper states it. For every lattice `L` (a Mathlib
+`PeriodPair`) whose invariants `g₂, g₃` are algebraic over ℚ and whose period ratio `τ = ω₂/ω₁` is
+a quadratic irrationality (complex multiplication), assuming
+(H1) Chudnovsky's theorem: for every lattice with algebraic invariants, some two of its four periods
+are algebraically independent over ℚ, and
+(H2) the CM upper bound: for every lattice with algebraic invariants and CM, no three of its four
+periods are algebraically independent over ℚ,
+some two of the four periods of `L` are algebraically independent and no three are.
 @paper: paper/gpc-lean-note.tex
-@sha256: 5cea7c96186444bb8edac411c8924475251cb64bd7d970253897b752f21c8c9b
-@quote: "The Lean proof is arithmetic in $\mathbb{N}$: from $a\le b$, $b=2$ and $2\le a$ it concludes $a=b$."
-@quote: "nothing in Lean connects them to the periods of any elliptic curve" -/
+@sha256: fd9a62d6adef04fed1725b2f9b844c6d33cb9dd3dfc8948193eb6bba7f63d246
+@quote: "For every lattice with algebraic $g_2,g_3$ and complex multiplication, the theorem concludes that some two of $\omega_1,\omega_2,\eta_1,\eta_2$ are algebraically independent over $\mathbb{Q}$ and no three are."
+@quote: "It takes two named hypotheses as explicit arguments:"
+@quote: "The Lean proof only combines (H1) and (H2)." -/
 def paper_claim_cm : Prop :=
-  ∀ a b : ℕ, a ≤ b → b = 2 → 2 ≤ a → a = b
+  ∀ L : PeriodPair,
+    (∃ p : Polynomial ℚ, p ≠ 0 ∧ Polynomial.aeval L.g₂ p = 0) →
+    (∃ p : Polynomial ℚ, p ≠ 0 ∧ Polynomial.aeval L.g₃ p = 0) →
+    (∃ a b c : ℤ, a ≠ 0 ∧ (a : ℂ) * (L.ω₂ / L.ω₁) ^ 2 + (b : ℂ) * (L.ω₂ / L.ω₁) + (c : ℂ) = 0) →
+    (∀ M : PeriodPair,
+      (∃ p : Polynomial ℚ, p ≠ 0 ∧ Polynomial.aeval M.g₂ p = 0) →
+      (∃ p : Polynomial ℚ, p ≠ 0 ∧ Polynomial.aeval M.g₃ p = 0) →
+      ∃ s : Finset (Fin 4), s.card = 2 ∧ AlgebraicIndependent ℚ (fun i : s => paperPeriods M i)) →
+    (∀ M : PeriodPair,
+      (∃ p : Polynomial ℚ, p ≠ 0 ∧ Polynomial.aeval M.g₂ p = 0) →
+      (∃ p : Polynomial ℚ, p ≠ 0 ∧ Polynomial.aeval M.g₃ p = 0) →
+      (∃ a b c : ℤ, a ≠ 0 ∧
+        (a : ℂ) * (M.ω₂ / M.ω₁) ^ 2 + (b : ℂ) * (M.ω₂ / M.ω₁) + (c : ℂ) = 0) →
+      ¬ ∃ s : Finset (Fin 4), s.card = 3 ∧
+        AlgebraicIndependent ℚ (fun i : s => paperPeriods M i)) →
+    (∃ s : Finset (Fin 4), s.card = 2 ∧ AlgebraicIndependent ℚ (fun i : s => paperPeriods L i)) ∧
+      ¬ ∃ s : Finset (Fin 4), s.card = 3 ∧ AlgebraicIndependent ℚ (fun i : s => paperPeriods L i)
 -- END PAPER TRANSCRIPTION
 
 /-! ### Formal claims: the Lean statements, verbatim -/
@@ -127,7 +163,7 @@ def formal_claim_lindemann : Prop :=
 
 /-- `GrothendieckPeriod.grothendieck_period_projective_line`. -/
 def formal_claim_p1 : Prop :=
-  Transcendental ℚ Real.pi
+  TateMotivePeriodConjecture
 
 /-- `GrothendieckPeriod.GPC_P1_H2`. -/
 def formal_claim_gpcp1 : Prop :=
@@ -143,7 +179,8 @@ def formal_claim_dsum : Prop :=
 
 /-- `GrothendieckPeriod.GPC_CM_elliptic_curve`. -/
 def formal_claim_cm : Prop :=
-  ∀ E : CMEllipticMotiveData, GrothendieckPeriodConjecture E.toMotivicPeriodData
+  ∀ (L : PeriodPair), IsAlgebraic ℚ L.g₂ → IsAlgebraic ℚ L.g₃ → HasComplexMultiplication L →
+    ChudnovskyTheorem → CMPeriodUpperBound → EllipticPeriodConjecture L 2
 
 /-! ### Intended correspondences (both directions, real reasoning) -/
 
@@ -156,38 +193,36 @@ theorem intended_correspondence_lindemann : formal_claim_lindemann ↔ paper_cla
     exact h p hp hroot
 
 theorem intended_correspondence_p1 : formal_claim_p1 ↔ paper_claim_p1 := by
-  unfold formal_claim_p1 paper_claim_p1
+  unfold formal_claim_p1 paper_claim_p1 TateMotivePeriodConjecture
   constructor
-  · intro h n c hc hsum
-    apply h
-    refine ⟨∑ i ∈ Finset.range (n + 1), Polynomial.C (c i) * Polynomial.X ^ i, ?_, ?_⟩
-    · intro h0
-      have hcoeff := congrArg (fun p : Polynomial ℚ => p.coeff n) h0
-      exact hc (by simpa [Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow] using hcoeff)
-    · simpa only [map_sum, map_mul, Polynomial.aeval_C, Polynomial.aeval_X_pow, eq_ratCast]
-        using hsum
-  · rintro h ⟨p, hp, hroot⟩
-    apply h p.natDegree (fun i => p.coeff i) (Polynomial.leadingCoeff_ne_zero.mpr hp)
-    rw [Polynomial.aeval_eq_sum_range] at hroot
-    simpa only [Algebra.smul_def, eq_ratCast] using hroot
+  · intro h p hp hroot
+    exact (algebraicIndependent_unique_type_iff.mp h) ⟨p, hp, hroot⟩
+  · intro h
+    refine algebraicIndependent_unique_type_iff.mpr ?_
+    rintro ⟨p, hp, hroot⟩
+    exact h p hp hroot
 
 theorem intended_correspondence_gpcp1 : formal_claim_gpcp1 ↔ paper_claim_gpcp1 := by
   unfold formal_claim_gpcp1 paper_claim_gpcp1
   constructor
-  · intro _ α _
-    exact Submodule.mem_top
-  · intro _ α _
-    show α ∈ (⊤ : Submodule ℚ ℚ)
-    exact trivial
+  · intro h α hα
+    have hmem : α ∈ Submodule.span ℚ ({(1 : ℂ)} : Set ℂ) := h α hα
+    obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.mp hmem
+    exact ⟨a, by rw [← ha, rat_smul_one_complex]⟩
+  · intro h α hα
+    obtain ⟨q, hq⟩ := h α hα
+    exact Submodule.mem_span_singleton.mpr ⟨q, by rw [rat_smul_one_complex, hq]⟩
 
 theorem intended_correspondence_gpcpt : formal_claim_gpcpt ↔ paper_claim_gpcpt := by
   unfold formal_claim_gpcpt paper_claim_gpcpt
   constructor
-  · intro _ α _
-    exact Submodule.mem_top
-  · intro _ α _
-    show α ∈ (⊤ : Submodule ℚ ℚ)
-    exact trivial
+  · intro h α hα
+    have hmem : α ∈ Submodule.span ℚ ({(1 : ℂ)} : Set ℂ) := h α hα
+    obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.mp hmem
+    exact ⟨a, by rw [← ha, rat_smul_one_complex]⟩
+  · intro h α hα
+    obtain ⟨q, hq⟩ := h α hα
+    exact Submodule.mem_span_singleton.mpr ⟨q, by rw [rat_smul_one_complex, hq]⟩
 
 theorem intended_correspondence_dsum : formal_claim_dsum ↔ paper_claim_dsum := by
   unfold formal_claim_dsum paper_claim_dsum
@@ -209,11 +244,10 @@ theorem intended_correspondence_dsum : formal_claim_dsum ↔ paper_claim_dsum :=
 theorem intended_correspondence_cm : formal_claim_cm ↔ paper_claim_cm := by
   unfold formal_claim_cm paper_claim_cm
   constructor
-  · intro h a b h₁ h₂ h₃
-    exact h { trdegOverQ := a, galoisDim := b, trdeg_le_galoisDim := h₁,
-              cm_galois_dim := h₂, chudnovsky_lower_bound := h₃ }
-  · intro h E
-    exact h E.trdegOverQ E.galoisDim E.trdeg_le_galoisDim E.cm_galois_dim E.chudnovsky_lower_bound
+  · intro h L h₂ h₃ hcm hch hup
+    exact h L h₂ h₃ hcm hch hup
+  · intro h L h₂ h₃ hcm hch hup
+    exact h L h₂ h₃ hcm hch hup
 
 /-! ### Public locked theorems: each paper claim, obtained only through its correspondence -/
 
