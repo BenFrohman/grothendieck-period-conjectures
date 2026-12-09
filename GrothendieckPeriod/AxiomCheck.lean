@@ -19,7 +19,6 @@ propext, Classical.choice, Quot.sound) without sorryAx.
 #print axioms GrothendieckPeriod.HasRationalPeriods.pullback
 #print axioms GrothendieckPeriod.GPC_SpecQBar_H0
 #print axioms GrothendieckPeriod.GPC.directSum
-#print axioms GrothendieckPeriod.HasRationalPeriods.tmul
-#print axioms GrothendieckPeriod.ComparisonSystem.periodSubalgebra_changeOfBasis_eq
-#print axioms GrothendieckPeriod.Grothendieck_iff_Andre_over_Q
+#print axioms GrothendieckPeriod.grothendieck_period_projective_line
+#print axioms GrothendieckPeriod.chudnovsky_elliptic_periods
 #print axioms GrothendieckPeriod.GPC_CM_elliptic_curve

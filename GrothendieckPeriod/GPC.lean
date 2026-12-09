@@ -8,6 +8,13 @@ import Mathlib.Algebra.Module.LinearMap.Basic
 import Mathlib.Data.Complex.Basic
 import Mathlib.Data.Rat.Cast.Defs
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.RingTheory.Algebraic.Defs
+
+/-!
+# GrothendieckPeriod.GPC
+
+Lean 4 module. Kernel status: see the Kernel certificate CI run for this commit.
+-/
 
 namespace GrothendieckPeriod
 
@@ -24,7 +31,7 @@ structure VarietyCohomology (k : ℕ) where
   [addCommGroup_Betti : AddCommGroup H_Betti]
   [module_Betti : Module ℚ H_Betti]
   /-- The period pairing ∫_γ α ∈ ℂ -/
-  periodPairing : H_Betti →ₑ[ℚ] H_dR →ₑ[ℚ] ℂ
+  periodPairing : H_Betti →ₗ[ℚ] H_dR →ₗ[ℚ] ℂ
   /-- Rational algebraic cycle classes CH^k(X)_ℚ → H^{2k}_{dR}(X / \overline{Q}) -/
   algebraicCycleSubspace : Submodule ℚ H_dR
   /-- Every algebraic cycle has rational periods after dividing by (2πi)^k -/
@@ -55,12 +62,17 @@ theorem cycle_iff_rational_periods {k : ℕ} (X : VarietyCohomology k) (hGPC : G
   · intro hper
     exact hGPC α hper
 
+/-- Lindemann's theorem (1882): π is transcendental over ℚ. It follows from the
+Lindemann–Weierstrass theorem (e^(iπ) = -1, while e^α is transcendental for nonzero
+algebraic α). Mathlib (v4.36.0) has only the analytic part of Lindemann–Weierstrass, not this
+statement, so it is recorded here as a named hypothesis, not proved. -/
+def LindemannPiTranscendental : Prop := Transcendental ℚ Real.pi
+
 /-- The Grothendieck period conjecture for the Tate motive Q(-1) (or H^2(P^1))
-reduces to the transcendence of π over ℚ. -/
-theorem grothendieck_period_projective_line :
-    Transcendental ℚ Real.pi := by
-  -- Follows from the Lindemann–Weierstrass theorem (e^(iπ) = -1, while e^α is
-  -- transcendental for nonzero algebraic α). Lindemann-Weierstrass is not yet in Mathlib.
-  sorry
+reduces to the transcendence of π over ℚ. **Conditional** on Lindemann's theorem,
+taken as the explicit hypothesis `hL` (not proved in this repository). -/
+theorem grothendieck_period_projective_line (hL : LindemannPiTranscendental) :
+    Transcendental ℚ Real.pi :=
+  hL
 
 end GrothendieckPeriod
