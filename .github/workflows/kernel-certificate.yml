@@ -64,6 +64,10 @@ jobs:
           lake env lean cert-out/KernelCertificateAudit.lean > cert-out/axioms.raw.txt 2>&1 || { cat cert-out/axioms.raw.txt; exit 1; }
           python3 certificates/tools/check_audit.py cert-out/axioms.raw.txt > cert-out/axioms.txt || { tail -50 cert-out/axioms.txt; exit 1; }
           tail -1 cert-out/axioms.txt
+      - name: Audited-declaration count quoted in the paper and docs equals this commit's audit
+        run: |
+          set -o pipefail
+          python3 scripts/check_audit_count.py cert-out/axioms.raw.txt | tee cert-out/audit-count-check.txt
       - name: External kernel re-check of every module (leanchecker / lean4checker, one module per run)
         # The stock checker treats its argument as a module-name prefix and replays every matching
         # module in parallel, which runs out of memory on a root module that imports the whole
