@@ -357,7 +357,7 @@ theorem intended_correspondence_cm : formal_claim_cm ↔ paper_claim_cm := by
     exact h L h₂ h₃ hcm hch hup
 
 theorem intended_correspondence_tateperiod : formal_claim_tateperiod ↔ paper_claim_tateperiod := by
-  unfold formal_claim_tateperiod paper_claim_tateperiod
+  unfold formal_claim_tateperiod paper_claim_tateperiod tatePeriod
   constructor
   · intro h
     rw [← tate_circleIntegral_param]

@@ -3,7 +3,7 @@
   "repo": "BenFrohman/grothendieck-period-conjectures",
   "toolchain": "leanprover/lean4:v4.36.0",
   "semantics": "GrothendieckPeriod/Semantics.lean",
-  "generatedAtCommit": "cb91f28d65f67eacb1f713dfbb4fd7dcb8fffd6b",
+  "generatedAtCommit": "e3ab156fa5a8122bdecfd3a8efaa81c9e2615e47",
   "approval": {
     "status": "PENDING AUTHOR APPROVAL",
     "approver": "Benjamin Stanley Frohman (ORCID 0009-0006-7068-3718)",
@@ -131,7 +131,7 @@
       ],
       "paperClaimSha256": "49816fb2349ebc9c36e4b733489864dca3f298ede34f913f09c9fd7e7b61895f",
       "formalClaimSha256": "2e94d79f47c52c26d9479360d6a704ca656b49c6e5cddb095487df9b2e360ed8",
-      "correspondenceSha256": "890ac20fb7286b23b27cfa892303124c8b64bf624a32117672f9f841c36346de",
+      "correspondenceSha256": "04ee12f5fae5f46b86f8bd85e83b1e81eabf8ba79cdb94bfd98a09f956d70e13",
       "publicTheoremSha256": "10dd0e391ab475e118e65a8d862da98e5759c65e28d2669bcbabdbe65c6ce0e9"
     },
     {
