@@ -39,6 +39,12 @@ What the locks say, in the paper's own terms:
   ℚ-span of `1`, a proper subspace), a class with rational normalized periods is a rational
   multiple of `1`. Elementary.
 * `dsum`: componentwise.
+* `tateperiod`: `∮_{|z|=1} dz/z = 2πi` (Cauchy's integral, a complex integral and not a statement
+  about motives).
+* `legendre`: Legendre's relation `η₁ω₂ − η₂ω₁ = 2πi` for `Im(ω₂/ω₁) > 0`, for the actual quasi-periods.
+* `natstep`: the arithmetic step in ℕ (`a ≤ b`, `b = 2`, `2 ≤ a` give `a = b`); not about elliptic curves.
+* `p1top`, `pttop`: the algebraic subspace of each non-degenerate model, the ℚ-span of `1` in `ℂ`, is
+  proper.
 * `cm`: **conditional.** For every lattice with algebraic `g₂, g₃` and CM, the four actual
   (quasi-)periods have transcendence degree 2, assuming the two named hypotheses Chudnovsky's
   theorem (lower bound) and the CM upper bound, which appear as explicit premises on both sides.
@@ -50,7 +56,7 @@ namespace GrothendieckPeriod.Semantics
 /-- Lindemann's theorem as the paper states it: π is transcendental over ℚ, i.e. no nonzero
 polynomial with rational coefficients vanishes at π.
 @paper: paper/gpc-lean-note.tex
-@sha256: 4bb81d1b8ff7010f0ee9da18df12739686e0d2537a453a4b8947869397d7e26d
+@sha256: b2e851a2d57181b3d0ae5bf0b91fdf60e49b278c5f0ea82f61a5b77272720446
 @quote: "$\pi$ is transcendental over $\mathbb{Q}$. In Lean, in the namespace"
 @quote: "This is a complete proof with no hypothesis" -/
 def paper_claim_lindemann : Prop :=
@@ -61,7 +67,7 @@ motive ℚ(−1) is transcendental over ℚ, i.e. no nonzero polynomial with rat
 at it. Its identification with the motive ℚ(−1) is classical and not formalized, so it is not part of
 this claim.
 @paper: paper/gpc-lean-note.tex
-@sha256: 4bb81d1b8ff7010f0ee9da18df12739686e0d2537a453a4b8947869397d7e26d
+@sha256: b2e851a2d57181b3d0ae5bf0b91fdf60e49b278c5f0ea82f61a5b77272720446
 @quote: "the period $\oint_{|z|=1}dz/z$ of $\mathbb{Q}(-1)$ is algebraically independent over $\mathbb{Q}$. In Lean:"
 @quote: "The Lean statement is that the period $\oint_{|z|=1}dz/z$ is transcendental over $\mathbb{Q}$, written as the algebraic independence of the one-element family." -/
 def paper_claim_p1 : Prop :=
@@ -71,7 +77,7 @@ def paper_claim_p1 : Prop :=
 algebraic subspace the ℚ-span of the hyperplane class `1`, degree `k = 1`. The claim: every class
 `α ∈ ℂ` whose periods are rational multiples of `(2πi)¹` is a rational multiple of `1`.
 @paper: paper/gpc-lean-note.tex
-@sha256: 4bb81d1b8ff7010f0ee9da18df12739686e0d2537a453a4b8947869397d7e26d
+@sha256: b2e851a2d57181b3d0ae5bf0b91fdf60e49b278c5f0ea82f61a5b77272720446
 @quote: "Thus \lean{GPC} $X$ says that every class with rational normalized periods lies in the given subspace \lean{algebraicCycleSubspace}."
 @quote: "the pairing is $(\gamma,\alpha)\mapsto\gamma\alpha\cdot 2\pi i$, and \lean{algebraicCycleSubspace} is the $\mathbb{Q}$-span of the hyperplane class $1$, a proper subspace"
 @quote: "In the first two theorems a class whose periods are rational (multiples of $(2\pi i)^k$) is shown to be a rational multiple of the generator" -/
@@ -84,7 +90,7 @@ def paper_claim_gpcp1 : Prop :=
 algebraic subspace the ℚ-span of the fundamental class `1`, degree `k = 0`. Every class with rational
 periods is a rational multiple of `1`.
 @paper: paper/gpc-lean-note.tex
-@sha256: 4bb81d1b8ff7010f0ee9da18df12739686e0d2537a453a4b8947869397d7e26d
+@sha256: b2e851a2d57181b3d0ae5bf0b91fdf60e49b278c5f0ea82f61a5b77272720446
 @quote: "(de Rham space $\mathbb{C}$, Betti space $\mathbb{Q}$, pairing $(\gamma,\alpha)\mapsto\gamma\alpha$, and the $\mathbb{Q}$-span of the fundamental class $1$ as the proper subspace of algebraic classes)"
 @quote: "In the first two theorems a class whose periods are rational (multiples of $(2\pi i)^k$) is shown to be a rational multiple of the generator" -/
 def paper_claim_gpcpt : Prop :=
@@ -97,7 +103,7 @@ If in each model every class with rational normalized periods lies in `Sᵢ`, th
 (spaces `V₁ × V₂`, `B₁ × B₂`, pairing `P₁ γ₁ α₁ + P₂ γ₂ α₂`, subspace `S₁ × S₂`) every class with
 rational normalized periods lies in `S₁ × S₂`.
 @paper: paper/gpc-lean-note.tex
-@sha256: 4bb81d1b8ff7010f0ee9da18df12739686e0d2537a453a4b8947869397d7e26d
+@sha256: b2e851a2d57181b3d0ae5bf0b91fdf60e49b278c5f0ea82f61a5b77272720446
 @quote: "For the direct sum \lean{VarietyCohomology.directSum} of two models in the same degree, in Lean:"
 @quote: "and the third is componentwise" -/
 def paper_claim_dsum : Prop :=
@@ -122,6 +128,11 @@ noncomputable def paperZeta (L : PeriodPair) (z : ℂ) : ℂ :=
 noncomputable def paperPeriods (L : PeriodPair) : Fin 4 → ℂ :=
   ![L.ω₁, L.ω₂, 2 * paperZeta L (L.ω₁ / 2), 2 * paperZeta L (L.ω₂ / 2)]
 
+/-- The entries of `x` indexed by `s` are algebraically independent over ℚ: no nonzero polynomial
+over ℚ in the variables indexed by `s` vanishes at them. -/
+def paperIndep (x : Fin 4 → ℂ) (s : Finset (Fin 4)) : Prop :=
+  ∀ p : MvPolynomial s ℚ, MvPolynomial.aeval (fun i : s => x i) p = 0 → p = 0
+
 /-- The conditional CM theorem, as the paper states it. For every lattice `L` (a Mathlib
 `PeriodPair`) whose invariants `g₂, g₃` are algebraic over ℚ and whose period ratio `τ = ω₂/ω₁` is
 a quadratic irrationality (complex multiplication), assuming
@@ -131,7 +142,7 @@ are algebraically independent over ℚ, and
 periods are algebraically independent over ℚ,
 some two of the four periods of `L` are algebraically independent and no three are.
 @paper: paper/gpc-lean-note.tex
-@sha256: 4bb81d1b8ff7010f0ee9da18df12739686e0d2537a453a4b8947869397d7e26d
+@sha256: b2e851a2d57181b3d0ae5bf0b91fdf60e49b278c5f0ea82f61a5b77272720446
 @quote: "For every lattice with algebraic $g_2,g_3$ and complex multiplication, the theorem concludes that some two of $\omega_1,\omega_2,\eta_1,\eta_2$ are algebraically independent over $\mathbb{Q}$ and no three are."
 @quote: "It takes two named hypotheses as explicit arguments:"
 @quote: "The Lean proof only combines (H1) and (H2)." -/
@@ -143,16 +154,60 @@ def paper_claim_cm : Prop :=
     (∀ M : PeriodPair,
       (∃ p : Polynomial ℚ, p ≠ 0 ∧ Polynomial.aeval M.g₂ p = 0) →
       (∃ p : Polynomial ℚ, p ≠ 0 ∧ Polynomial.aeval M.g₃ p = 0) →
-      ∃ s : Finset (Fin 4), s.card = 2 ∧ AlgebraicIndependent ℚ (fun i : s => paperPeriods M i)) →
+      ∃ s : Finset (Fin 4), s.card = 2 ∧ paperIndep (paperPeriods M) s) →
     (∀ M : PeriodPair,
       (∃ p : Polynomial ℚ, p ≠ 0 ∧ Polynomial.aeval M.g₂ p = 0) →
       (∃ p : Polynomial ℚ, p ≠ 0 ∧ Polynomial.aeval M.g₃ p = 0) →
       (∃ a b c : ℤ, a ≠ 0 ∧
         (a : ℂ) * (M.ω₂ / M.ω₁) ^ 2 + (b : ℂ) * (M.ω₂ / M.ω₁) + (c : ℂ) = 0) →
-      ¬ ∃ s : Finset (Fin 4), s.card = 3 ∧
-        AlgebraicIndependent ℚ (fun i : s => paperPeriods M i)) →
-    (∃ s : Finset (Fin 4), s.card = 2 ∧ AlgebraicIndependent ℚ (fun i : s => paperPeriods L i)) ∧
-      ¬ ∃ s : Finset (Fin 4), s.card = 3 ∧ AlgebraicIndependent ℚ (fun i : s => paperPeriods L i)
+      ¬ ∃ s : Finset (Fin 4), s.card = 3 ∧ paperIndep (paperPeriods M) s) →
+    (∃ s : Finset (Fin 4), s.card = 2 ∧ paperIndep (paperPeriods L) s) ∧
+      ¬ ∃ s : Finset (Fin 4), s.card = 3 ∧ paperIndep (paperPeriods L) s
+
+/-- The integral `∮_{|z|=1} dz/z` of the paper, written out as an integral over the parametrized
+circle `z = e^{iθ}`, `0 ≤ θ ≤ 2π` (`dz = i e^{iθ} dθ`): it equals `2πi`.
+@paper: paper/gpc-lean-note.tex
+@sha256: b2e851a2d57181b3d0ae5bf0b91fdf60e49b278c5f0ea82f61a5b77272720446
+@quote: "The integral $\oint_{|z|=1}dz/z$ equals $2\pi i$." -/
+def paper_claim_tateperiod : Prop :=
+  ∫ θ : ℝ in (0 : ℝ)..(2 * Real.pi),
+      (Complex.exp ((θ : ℂ) * Complex.I) * Complex.I) * (Complex.exp ((θ : ℂ) * Complex.I))⁻¹ =
+    2 * Real.pi * Complex.I
+
+/-- Legendre's relation, as the paper states it: for every lattice (Mathlib `PeriodPair`) with
+`Im(ω₂/ω₁) > 0`, and the Weierstrass ζ-function `ζ(z) = 1/z + ∑'_{l ≠ 0} (1/(z − l) + 1/l + z/l²)` of
+the lattice, the quasi-periods `ηᵢ = 2ζ(ωᵢ/2)` satisfy `η₁ω₂ − η₂ω₁ = 2πi`.
+@paper: paper/gpc-lean-note.tex
+@sha256: b2e851a2d57181b3d0ae5bf0b91fdf60e49b278c5f0ea82f61a5b77272720446
+@quote: "For every lattice with $\operatorname{Im}(\omega_2/\omega_1)>0$, $\eta_1\omega_2-\eta_2\omega_1=2\pi i$." -/
+def paper_claim_legendre : Prop :=
+  ∀ L : PeriodPair, 0 < (L.ω₂ / L.ω₁).im → ∀ ζ : ℂ → ℂ,
+    (∀ z : ℂ, ζ z = 1 / z + ∑' l : L.lattice,
+      if (l : ℂ) = 0 then 0 else (1 / (z - (l : ℂ)) + 1 / (l : ℂ) + z / (l : ℂ) ^ 2)) →
+    (2 * ζ (L.ω₁ / 2)) * L.ω₂ - (2 * ζ (L.ω₂ / 2)) * L.ω₁ = 2 * Real.pi * Complex.I
+
+/-- The arithmetic step: for natural numbers `a ≤ b` with `b = 2` and `2 ≤ a`, `a = b`.
+@paper: paper/gpc-lean-note.tex
+@sha256: b2e851a2d57181b3d0ae5bf0b91fdf60e49b278c5f0ea82f61a5b77272720446
+@quote: "For natural numbers $a\le b$ with $b=2$ and $2\le a$, we have $a=b$." -/
+def paper_claim_natstep : Prop :=
+  ∀ a b : ℕ, a ≤ b → b = 2 → 2 ≤ a → a = b
+
+/-- The model of `H²(ℙ¹)` is non-degenerate: the ℚ-span of `1` in `ℂ` is not the whole space, i.e.
+some complex number is not a rational number.
+@paper: paper/gpc-lean-note.tex
+@sha256: b2e851a2d57181b3d0ae5bf0b91fdf60e49b278c5f0ea82f61a5b77272720446
+@quote: "The $\mathbb{Q}$-span of $1$ in $\mathbb{C}$ is not the whole space, so the algebraic subspace of the model $H^2(\mathbb{P}^1)$ is proper." -/
+def paper_claim_p1top : Prop :=
+  ∃ z : ℂ, ∀ q : ℚ, z ≠ (q : ℂ)
+
+/-- The model of `H⁰(Spec ℚ̄)` is non-degenerate: the ℚ-span of `1` in `ℂ` is not the whole space, i.e.
+some complex number is not a rational number.
+@paper: paper/gpc-lean-note.tex
+@sha256: b2e851a2d57181b3d0ae5bf0b91fdf60e49b278c5f0ea82f61a5b77272720446
+@quote: "The $\mathbb{Q}$-span of $1$ in $\mathbb{C}$ is not the whole space, so the algebraic subspace of the model $H^0(\operatorname{Spec}\Qbar)$ is proper." -/
+def paper_claim_pttop : Prop :=
+  ∃ z : ℂ, ∀ q : ℚ, z ≠ (q : ℂ)
 -- END PAPER TRANSCRIPTION
 
 /-! ### Formal claims: the Lean statements, verbatim -/
@@ -181,6 +236,56 @@ def formal_claim_dsum : Prop :=
 def formal_claim_cm : Prop :=
   ∀ (L : PeriodPair), IsAlgebraic ℚ L.g₂ → IsAlgebraic ℚ L.g₃ → HasComplexMultiplication L →
     ChudnovskyTheorem → CMPeriodUpperBound → EllipticPeriodConjecture L 2
+
+/-- `GrothendieckPeriod.tatePeriod_eq`. -/
+def formal_claim_tateperiod : Prop :=
+  tatePeriod = 2 * Real.pi * Complex.I
+
+/-- `GrothendieckPeriod.periodTuple_legendre`. -/
+def formal_claim_legendre : Prop :=
+  ∀ L : PeriodPair, 0 < (L.ω₂ / L.ω₁).im →
+    periodTuple L 2 * periodTuple L 1 - periodTuple L 3 * periodTuple L 0 =
+      2 * Real.pi * Complex.I
+
+/-- `GrothendieckPeriod.CMEllipticMotiveData.trdeg_eq_galoisDim`. -/
+def formal_claim_natstep : Prop :=
+  ∀ E : CMEllipticMotiveData, GrothendieckPeriodConjecture E.toMotivicPeriodData
+
+/-- `GrothendieckPeriod.P1_H2_algebraicCycleSubspace_ne_top`. -/
+def formal_claim_p1top : Prop :=
+  P1_H2.algebraicCycleSubspace ≠ ⊤
+
+/-- `GrothendieckPeriod.SpecQBar_H0_algebraicCycleSubspace_ne_top`. -/
+def formal_claim_pttop : Prop :=
+  SpecQBar_H0.algebraicCycleSubspace ≠ ⊤
+
+/-! ### Helper lemmas for the correspondences (outside the transcription region) -/
+
+theorem tate_circleIntegral_param :
+    circleIntegral (fun z : ℂ => z⁻¹) 0 1 =
+      ∫ θ : ℝ in (0 : ℝ)..(2 * Real.pi),
+        (Complex.exp ((θ : ℂ) * Complex.I) * Complex.I) * (Complex.exp ((θ : ℂ) * Complex.I))⁻¹ := by
+  unfold circleIntegral
+  refine intervalIntegral.integral_congr (fun θ _ => ?_)
+  simp [deriv_circleMap, circleMap]
+
+theorem span_one_ne_top_iff_exists_not_rat :
+    Submodule.span ℚ ({(1 : ℂ)} : Set ℂ) ≠ ⊤ ↔ ∃ z : ℂ, ∀ q : ℚ, z ≠ (q : ℂ) := by
+  constructor
+  · intro h
+    by_contra hne
+    push_neg at hne
+    apply h
+    rw [eq_top_iff]
+    intro z _
+    obtain ⟨q, hq⟩ := hne z
+    exact mem_rat_span_one_of_eq z q hq
+  · rintro ⟨z, hz⟩ htop
+    have hzmem : z ∈ Submodule.span ℚ ({(1 : ℂ)} : Set ℂ) := by
+      rw [htop]; exact Submodule.mem_top
+    obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.mp hzmem
+    rw [rat_smul_one_complex] at ha
+    exact hz a ha.symm
 
 /-! ### Intended correspondences (both directions, real reasoning) -/
 
@@ -243,11 +348,63 @@ theorem intended_correspondence_dsum : formal_claim_dsum ↔ paper_claim_dsum :=
 
 theorem intended_correspondence_cm : formal_claim_cm ↔ paper_claim_cm := by
   unfold formal_claim_cm paper_claim_cm
+  simp only [ChudnovskyTheorem, CMPeriodUpperBound, EllipticPeriodConjecture,
+    HasAlgebraicallyIndependentSubset, paperIndep, algebraicIndependent_iff]
   constructor
   · intro h L h₂ h₃ hcm hch hup
     exact h L h₂ h₃ hcm hch hup
   · intro h L h₂ h₃ hcm hch hup
     exact h L h₂ h₃ hcm hch hup
+
+theorem intended_correspondence_tateperiod : formal_claim_tateperiod ↔ paper_claim_tateperiod := by
+  unfold formal_claim_tateperiod paper_claim_tateperiod
+  constructor
+  · intro h
+    rw [← tate_circleIntegral_param]
+    exact h
+  · intro h
+    rw [tate_circleIntegral_param]
+    exact h
+
+theorem intended_correspondence_legendre : formal_claim_legendre ↔ paper_claim_legendre := by
+  unfold formal_claim_legendre paper_claim_legendre
+  constructor
+  · intro h L hL ζ hζ
+    have hz : ζ = weierstrassZeta L := funext fun z => hζ z
+    subst hz
+    simpa [periodTuple, quasiPeriod₁, quasiPeriod₂] using h L hL
+  · intro h L hL
+    have := h L hL (weierstrassZeta L) (fun z => rfl)
+    simpa [periodTuple, quasiPeriod₁, quasiPeriod₂] using this
+
+theorem intended_correspondence_natstep : formal_claim_natstep ↔ paper_claim_natstep := by
+  unfold formal_claim_natstep paper_claim_natstep
+  constructor
+  · intro h a b hab hb ha
+    exact h ⟨⟨a, b, hab⟩, hb, ha⟩
+  · intro h E
+    exact h E.trdegOverQ E.galoisDim E.trdeg_le_galoisDim E.cm_galois_dim
+      E.chudnovsky_lower_bound
+
+theorem intended_correspondence_p1top : formal_claim_p1top ↔ paper_claim_p1top := by
+  unfold formal_claim_p1top paper_claim_p1top
+  constructor
+  · intro h
+    refine span_one_ne_top_iff_exists_not_rat.mp ?_
+    intro htop
+    exact h htop
+  · intro h htop
+    exact span_one_ne_top_iff_exists_not_rat.mpr h htop
+
+theorem intended_correspondence_pttop : formal_claim_pttop ↔ paper_claim_pttop := by
+  unfold formal_claim_pttop paper_claim_pttop
+  constructor
+  · intro h
+    refine span_one_ne_top_iff_exists_not_rat.mp ?_
+    intro htop
+    exact h htop
+  · intro h htop
+    exact span_one_ne_top_iff_exists_not_rat.mpr h htop
 
 /-! ### Public locked theorems: each paper claim, obtained only through its correspondence -/
 
@@ -268,5 +425,20 @@ theorem directSum_locked : paper_claim_dsum :=
 
 theorem GPC_CM_elliptic_curve_locked : paper_claim_cm :=
   (intended_correspondence_cm).mp GrothendieckPeriod.GPC_CM_elliptic_curve
+
+theorem tatePeriod_eq_locked : paper_claim_tateperiod :=
+  (intended_correspondence_tateperiod).mp GrothendieckPeriod.tatePeriod_eq
+
+theorem periodTuple_legendre_locked : paper_claim_legendre :=
+  (intended_correspondence_legendre).mp GrothendieckPeriod.periodTuple_legendre
+
+theorem trdeg_eq_galoisDim_locked : paper_claim_natstep :=
+  (intended_correspondence_natstep).mp GrothendieckPeriod.CMEllipticMotiveData.trdeg_eq_galoisDim
+
+theorem P1_H2_algebraicCycleSubspace_ne_top_locked : paper_claim_p1top :=
+  (intended_correspondence_p1top).mp GrothendieckPeriod.P1_H2_algebraicCycleSubspace_ne_top
+
+theorem SpecQBar_H0_algebraicCycleSubspace_ne_top_locked : paper_claim_pttop :=
+  (intended_correspondence_pttop).mp GrothendieckPeriod.SpecQBar_H0_algebraicCycleSubspace_ne_top
 
 end GrothendieckPeriod.Semantics

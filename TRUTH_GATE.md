@@ -15,7 +15,7 @@ pass anything. That is forbidden.
 ## The lock
 
 `GrothendieckPeriod/Semantics.lean` holds, **for every numbered theorem, corollary, proposition or lemma of
-`paper/gpc-lean-note.tex` whose header names a Lean declaration** (6 entries):
+`paper/gpc-lean-note.tex` whose header names a Lean declaration** (11 entries):
 
 | id | Lean theorem | what the paper says it is |
 | :--- | :--- | :--- |
@@ -25,6 +25,11 @@ pass anything. That is forbidden.
 | `gpcpt` | `GrothendieckPeriod.GPC_SpecQBar_H0` | non-degenerate model (de Rham ℂ, algebraic subspace ℚ·1 ≠ `⊤`); elementary |
 | `dsum` | `GrothendieckPeriod.GPC.directSum` | componentwise |
 | `cm` | `GrothendieckPeriod.GPC_CM_elliptic_curve` | **conditional** on the named hypotheses Chudnovsky's theorem and the CM upper bound (not proved); about the actual periods of a lattice |
+| `tateperiod` | `GrothendieckPeriod.tatePeriod_eq` | `∮_{|z|=1} dz/z = 2πi` (Cauchy's integral; not a statement about motives) |
+| `legendre` | `GrothendieckPeriod.periodTuple_legendre` | Legendre's relation `η₁ω₂ − η₂ω₁ = 2πi` for the actual quasi-periods, `Im(ω₂/ω₁) > 0`; classical, not used by the CM theorem |
+| `natstep` | `GrothendieckPeriod.CMEllipticMotiveData.trdeg_eq_galoisDim` | arithmetic in ℕ only; not about elliptic curves |
+| `p1top` | `GrothendieckPeriod.P1_H2_algebraicCycleSubspace_ne_top` | the ℚ-span of `1` in ℂ is not `⊤` (non-degenerate `H²(ℙ¹)` model) |
+| `pttop` | `GrothendieckPeriod.SpecQBar_H0_algebraicCycleSubspace_ne_top` | the same for the `H⁰(Spec ℚ̄)` model |
 
 Each entry consists of
 
@@ -44,8 +49,8 @@ premises algebraic `g₂`, algebraic `g₃`, complex multiplication, (H1) Chudno
 CM upper bound, each written out in Mathlib vocabulary, exactly as in the paper.
 
 `truth-gate.lock.json` records the paper sha256, the template sha256, the sha256 of every statement and proof
-block, the transcription region and the quotes, and the paper's facts that are not theorems (37 audited
-declarations, of which 14 are hand-written theorems; the package's Legendre sign `ω₁η₂ − ω₂η₁ = 2πi` is the
+block, the transcription region and the quotes, and the paper's facts that are not theorems (123 audited
+declarations at merge `cb91f28`, of which 91 are hand-written `theorem`s or `lemma`s; the package's Legendre sign `ω₁η₂ − ω₂η₁ = 2πi` is the
 opposite of the classical `η₁ω₂ − η₂ω₁ = 2πi`, `Im(ω₂/ω₁) > 0`, used by Waldschmidt). Changing a locked
 statement needs the author's explicit approval and a new lock. Never edit `Semantics.lean` or the lock to make
 the gate pass: a mismatch stays red and is reported.
