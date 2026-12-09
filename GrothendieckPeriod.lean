@@ -11,6 +11,7 @@ import GrothendieckPeriod.ClassicalBounds
 import GrothendieckPeriod.EllipticZeta
 import GrothendieckPeriod.EllipticQuasiPeriod
 import GrothendieckPeriod.EllipticLegendre
+import GrothendieckPeriod.Semantics
 
 /-!
 # GrothendieckPeriod
