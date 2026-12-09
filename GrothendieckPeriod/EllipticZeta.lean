@@ -85,34 +85,10 @@ lemma hasSum_zetaTerm (z : ℂ) :
   L.hasSumLocallyUniformly_zetaTerm.hasSum
 
 /-- Each summand is holomorphic off the lattice. -/
-lemma differentiableOn_zetaTerm (l : L.lattice) :
-    DifferentiableOn ℂ (L.zetaTerm l) L.latticeᶜ := by
-  by_cases hl : (l : ℂ) = 0
-  · have h : L.zetaTerm l = fun _ => 0 := by
-      funext z
-      simp only [zetaTerm, hl, ↓reduceIte]
-    rw [h]
-    exact differentiableOn_const 0
-  · have h : L.zetaTerm l = fun z => z ^ 2 / ((z - l) * (l : ℂ) ^ 2) := by
-      funext z
-      simp only [zetaTerm, hl, ↓reduceIte]
-    rw [h]
-    refine DifferentiableOn.div (by fun_prop) (by fun_prop) fun x hx => ?_
-    refine mul_ne_zero (sub_ne_zero.mpr fun hxl => hx ?_) (pow_ne_zero _ hl)
-    rw [hxl]
-    exact l.2
-
-/-- The ζ-series (without `1/z`) is holomorphic off the lattice. -/
-lemma differentiableOn_tsum_zetaTerm :
-    DifferentiableOn ℂ (fun z => ∑' l : L.lattice, L.zetaTerm l z) L.latticeᶜ :=
-  L.hasSumLocallyUniformly_zetaTerm.hasSumLocallyUniformlyOn.differentiableOn
-    (.of_forall fun _ ↦ .fun_sum fun i _ ↦ L.differentiableOn_zetaTerm i)
-    L.isClosed_lattice.isOpen_compl
-
-/-- `ζ` is holomorphic off the lattice. -/
 lemma differentiableOn_zeta : DifferentiableOn ℂ L.zeta L.latticeᶜ := by
-  refine DifferentiableOn.add ?_ L.differentiableOn_tsum_zetaTerm
-  refine .div (differentiableOn_const _) differentiableOn_id fun x hx ↦ ?_
+  show DifferentiableOn ℂ (fun z => 1 / z + ∑' l : L.lattice, L.zetaTerm l z) L.latticeᶜ
+  refine DifferentiableOn.fun_add ?_ L.differentiableOn_tsum_zetaTerm
+  refine DifferentiableOn.fun_div (by fun_prop) (by fun_prop) fun x hx ↦ ?_
   rintro rfl
   exact hx (zero_mem _)
 

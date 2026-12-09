@@ -54,7 +54,7 @@ lemma hasDerivAt_zetaTerm (l : L.lattice) (z : ℂ) (hz : z ≠ l) :
       simpa using hasDerivAt_pow 2 z
     have h2 : HasDerivAt (fun w : ℂ => (w - l) * (l : ℂ) ^ 2) ((l : ℂ) ^ 2) z := by
       simpa using ((hasDerivAt_id' z).sub_const (l : ℂ)).mul_const ((l : ℂ) ^ 2)
-    have h3 := h1.div h2 (mul_ne_zero hzl (pow_ne_zero 2 hl))
+    have h3 := h1.fun_div h2 (mul_ne_zero hzl (pow_ne_zero 2 hl))
     rw [h]
     simp only [zetaTermDeriv, hl, ↓reduceIte]
     convert h3 using 1
@@ -110,7 +110,7 @@ lemma hasDerivAt_zeta (x : ℂ) (hx : x ∉ L.lattice) :
     exact hx (zero_mem _)
   have h1 : HasDerivAt (fun z : ℂ => 1 / z) (-(x ^ 2)⁻¹) x := by
     simpa only [one_div] using hasDerivAt_inv hx0
-  have h := h1.add (L.hasDerivAt_tsum_zetaTerm x hx)
+  have h := h1.fun_add (L.hasDerivAt_tsum_zetaTerm x hx)
   show HasDerivAt (fun z => 1 / z + ∑' l : L.lattice, L.zetaTerm l z) _ x
   convert h using 1
   ring
@@ -130,7 +130,7 @@ theorem zeta_add_coe_of_half_notMem (l : L.lattice) (hl : (l : ℂ) / 2 ∉ L.la
       HasDerivAt (fun w => L.zeta (w + l) - L.zeta w) 0 w := by
     intro w hw
     have hw' : w + l ∉ L.lattice := fun h => hw (by simpa using sub_mem h l.2)
-    have h := ((L.hasDerivAt_zeta (w + l) hw').comp_add_const w l).sub (L.hasDerivAt_zeta w hw)
+    have h := ((L.hasDerivAt_zeta (w + l) hw').comp_add_const w l).fun_sub (L.hasDerivAt_zeta w hw)
     simpa [L.weierstrassP_add_coe] using h
   have hhalf : -((l : ℂ) / 2) ∈ (L.latticeᶜ : Set ℂ) := fun h => hl (by simpa using neg_mem h)
   have key := hU.is_const_of_deriv_eq_zero hconn
