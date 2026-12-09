@@ -42,7 +42,7 @@ def zeta (z : ℂ) : ℂ := 1 / z + ∑' l : L.lattice, L.zetaTerm l z
 lemma zetaTerm_eq (l : L.lattice) (z : ℂ) (hl : (l : ℂ) ≠ 0) (hz : z ≠ l) :
     L.zetaTerm l z = 1 / (z - l) + 1 / l + z / (l : ℂ) ^ 2 := by
   have hzl : z - l ≠ 0 := sub_ne_zero.mpr hz
-  simp only [zetaTerm, hl, if_false]
+  simp only [zetaTerm, hl, ↓reduceIte]
   field_simp
   ring
 
@@ -57,7 +57,7 @@ lemma zeta_bound (r : ℝ) (hr : 0 < r) (s : ℂ) (hs : ‖s‖ < r) (l : ℂ) (
   have hsl0 : 0 < ‖s - l‖ := by linarith
   have hs0 : 0 ≤ ‖s‖ := norm_nonneg s
   calc ‖s ^ 2 / ((s - l) * l ^ 2)‖
-      = ‖s‖ ^ 2 / (‖s - l‖ * ‖l‖ ^ 2) := by simp [norm_div, norm_mul, norm_pow]
+      = ‖s‖ ^ 2 / (‖s - l‖ * ‖l‖ ^ 2) := by simp [norm_div]
     _ ≤ r ^ 2 / ((‖l‖ / 2) * ‖l‖ ^ 2) := by
         gcongr
         all_goals first | exact hs.le | exact hsl | positivity
@@ -65,7 +65,6 @@ lemma zeta_bound (r : ℝ) (hr : 0 < r) (s : ℂ) (hs : ‖s‖ < r) (l : ℂ) (
         rw [Real.rpow_neg hl.le, show (3 : ℝ) = ((3 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
         have : ‖l‖ ≠ 0 := ne_of_gt hl
         field_simp
-        ring
 
 /-- **Locally uniform convergence** of the ζ-series (without the `1/z` term). -/
 lemma hasSumLocallyUniformly_zetaTerm :
@@ -78,27 +77,41 @@ lemma hasSumLocallyUniformly_zetaTerm :
     intro h0
     rw [h0, norm_zero] at hlR
     linarith
-  simp only [zetaTerm, hl0, if_false]
+  simp only [zetaTerm, hl0, ↓reduceIte]
   exact zeta_bound r hr s hs (l : ℂ) (by rw [hlR]; exact hR)
 
 lemma hasSum_zetaTerm (z : ℂ) :
     HasSum (fun l : L.lattice ↦ L.zetaTerm l z) (∑' l : L.lattice, L.zetaTerm l z) :=
   L.hasSumLocallyUniformly_zetaTerm.hasSum
 
+/-- Each summand is holomorphic off the lattice. -/
+lemma differentiableOn_zetaTerm (l : L.lattice) :
+    DifferentiableOn ℂ (L.zetaTerm l) L.latticeᶜ := by
+  by_cases hl : (l : ℂ) = 0
+  · have h : L.zetaTerm l = fun _ => 0 := by
+      funext z
+      simp only [zetaTerm, hl, ↓reduceIte]
+    rw [h]
+    exact differentiableOn_const 0
+  · have h : L.zetaTerm l = fun z => z ^ 2 / ((z - l) * (l : ℂ) ^ 2) := by
+      funext z
+      simp only [zetaTerm, hl, ↓reduceIte]
+    rw [h]
+    refine DifferentiableOn.div (by fun_prop) (by fun_prop) fun x hx => ?_
+    refine mul_ne_zero (sub_ne_zero.mpr fun hxl => hx ?_) (pow_ne_zero _ hl)
+    rw [hxl]
+    exact l.2
+
+/-- The ζ-series (without `1/z`) is holomorphic off the lattice. -/
+lemma differentiableOn_tsum_zetaTerm :
+    DifferentiableOn ℂ (fun z => ∑' l : L.lattice, L.zetaTerm l z) L.latticeᶜ :=
+  L.hasSumLocallyUniformly_zetaTerm.hasSumLocallyUniformlyOn.differentiableOn
+    (.of_forall fun _ ↦ .fun_sum fun i _ ↦ L.differentiableOn_zetaTerm i)
+    L.isClosed_lattice.isOpen_compl
+
 /-- `ζ` is holomorphic off the lattice. -/
 lemma differentiableOn_zeta : DifferentiableOn ℂ L.zeta L.latticeᶜ := by
-  have hsum : DifferentiableOn ℂ (fun z => ∑' l : L.lattice, L.zetaTerm l z) L.latticeᶜ := by
-    refine L.hasSumLocallyUniformly_zetaTerm.hasSumLocallyUniformlyOn.differentiableOn
-      (.of_forall fun s ↦ .fun_sum fun i _ ↦ ?_) ?_
-    · unfold zetaTerm
-      split_ifs with hi
-      · exact differentiableOn_const _
-      · refine .div (by fun_prop) (by fun_prop) fun x hx ↦ ?_
-        refine mul_ne_zero (sub_ne_zero.mpr ?_) (pow_ne_zero _ hi)
-        rintro rfl
-        exact hx i.2
-    · exact L.isClosed_lattice.isOpen_compl
-  refine DifferentiableOn.add ?_ hsum
+  refine DifferentiableOn.add ?_ L.differentiableOn_tsum_zetaTerm
   refine .div (differentiableOn_const _) differentiableOn_id fun x hx ↦ ?_
   rintro rfl
   exact hx (zero_mem _)
