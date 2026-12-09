@@ -41,10 +41,10 @@
 
 \begin{document}
 \hypersetup{pdftitle={Lindemann's Theorem and Classical Special Cases of the Grothendieck Period Conjecture in Lean 4},pdfauthor={Benjamin Stanley Frohman}}
-\frohmantitle{Lindemann's Theorem and Classical Special Cases of the Grothendieck Period Conjecture in Lean~4: $\mathbb{P}^1$, the Tate Motive $\mathbb{Q}(-1)$, and a Conditional CM Elliptic Curve Deduction}
+\frohmantitle{Lindemann's Theorem and Classical Special Cases of the Grothendieck Period Conjecture in Lean~4: $\mathbb{P}^1$, the Tate Motive $\mathbb{Q}(-1)$, and a Conditional CM Elliptic Curve Theorem}
 
 \begin{scopebox}
-\textbf{Scope.} This note reports on a Lean~4 package that is checked by Lean's kernel. It contains \emph{known classical results only}. It does \textbf{not} solve, and does not claim progress on, the Grothendieck period conjecture in general. What is proved is stated below, theorem by theorem, with the exact Lean statement and Lean name. \textbf{Proved outright:} Lindemann's theorem that $\pi$ is transcendental over $\mathbb{Q}$; the period conjecture for the Tate motive $\mathbb{Q}(-1)$ in the form that its period $\oint dz/z=2\pi i$ is transcendental; and three structural statements about the non-degenerate models of Section~\ref{sec:model}. \textbf{Conditional:} the period conjecture for CM elliptic curves, stated for the actual periods and quasi-periods of a lattice, and conditional on two named hypotheses, Chudnovsky's theorem and the CM upper bound, neither of which is proved (Section~\ref{sec:cm}). \textbf{Retracted:} an earlier claim about Legendre quadruples (Section~\ref{sec:retraction}).
+\textbf{Scope.} This note reports on a Lean~4 package that is checked by Lean's kernel. It contains \emph{known classical results only}. It does \textbf{not} solve, and does not claim progress on, the Grothendieck period conjecture in general. What is proved is stated below, theorem by theorem, with the exact Lean statement and Lean name. \textbf{Proved outright:} Lindemann's theorem that $\pi$ is transcendental over $\mathbb{Q}$; the period conjecture for the Tate motive $\mathbb{Q}(-1)$ in the form that its period $\oint dz/z=2\pi i$ is transcendental (the identification of the motive $\mathbb{Q}(-1)$ with that period and of its Galois group with $\mathbb{G}_m$ is \textbf{not} formalized, Section~\ref{sec:lindemann}); Legendre's relation for the Weierstrass $\zeta$-function of a lattice; and three structural statements about the non-degenerate models of Section~\ref{sec:model}. \textbf{Conditional:} the period conjecture for CM elliptic curves, stated for the actual periods and quasi-periods of a lattice, and conditional on two named hypotheses, Chudnovsky's theorem and the CM upper bound, neither of which is proved (Section~\ref{sec:cm}). \textbf{Retracted:} an earlier claim about Legendre quadruples (Section~\ref{sec:retraction}). No claim is made that the Grothendieck period conjecture is proved in general, for any motive other than $\mathbb{Q}(-1)$ in the stated form, or for CM elliptic curves without the two named hypotheses.
 \end{scopebox}
 
 \begin{abstract}
@@ -114,6 +114,12 @@ Thus \lean{GPC} $X$ says that every class with rational normalized periods lies 
 
 \subsection{Concrete models and the three structural theorems}
 For $H^2(\mathbb{P}^1)$ the package defines a non-degenerate instance: the de Rham space is $\mathbb{C}$ (complex coefficients, the class $1$ being the hyperplane class normalized to have period $2\pi i$), the Betti space is $\mathbb{Q}$, the pairing is $(\gamma,\alpha)\mapsto\gamma\alpha\cdot 2\pi i$, and \lean{algebraicCycleSubspace} is the $\mathbb{Q}$-span of the hyperplane class $1$, a proper subspace (\lean{P1_H2_algebraicCycleSubspace_ne_top}: $i$ is not in it). The instance is \lean{P1_H2 : VarietyCohomology 1} in \lean{TateMotive}, and the pairing is \lean{tatePeriodPairing}.
+\begin{proposition}[\lean{P1_H2_algebraicCycleSubspace_ne_top}]\label{prop:p1top}
+The $\mathbb{Q}$-span of $1$ in $\mathbb{C}$ is not the whole space, so the algebraic subspace of the model $H^2(\mathbb{P}^1)$ is proper. In Lean:
+\begin{leanblock}
+theorem P1_H2_algebraicCycleSubspace_ne_top : P1_H2.algebraicCycleSubspace ≠ ⊤
+\end{leanblock}
+\end{proposition}
 \begin{theorem}[\lean{GPC_P1_H2}]\label{thm:gpcp1}
 In Lean:
 \begin{leanblock}
@@ -126,6 +132,12 @@ For the instance \lean{SpecQBar_H0 : VarietyCohomology 0} modelling $H^0(\operat
 theorem GPC_SpecQBar_H0 : GPC SpecQBar_H0
 \end{leanblock}
 \end{theorem}
+\begin{proposition}[\lean{SpecQBar_H0_algebraicCycleSubspace_ne_top}]\label{prop:pttop}
+The $\mathbb{Q}$-span of $1$ in $\mathbb{C}$ is not the whole space, so the algebraic subspace of the model $H^0(\operatorname{Spec}\Qbar)$ is proper. In Lean:
+\begin{leanblock}
+theorem SpecQBar_H0_algebraicCycleSubspace_ne_top : SpecQBar_H0.algebraicCycleSubspace ≠ ⊤
+\end{leanblock}
+\end{proposition}
 \begin{theorem}[\lean{GPC.directSum}]\label{thm:directsum}
 For the direct sum \lean{VarietyCohomology.directSum} of two models in the same degree, in Lean:
 \begin{leanblock}
@@ -166,8 +178,15 @@ def TateMotivePeriodConjecture : Prop :=
   AlgebraicIndependent ℚ (fun _ : Fin 1 => tatePeriod)
 \end{leanblock}
 \end{corollary}
+\begin{proposition}[\lean{tatePeriod_eq}]\label{prop:tateperiod}
+The integral $\oint_{|z|=1}dz/z$ equals $2\pi i$. In Lean:
+\begin{leanblock}
+theorem tatePeriod_eq : tatePeriod = 2 * Real.pi * Complex.I
+\end{leanblock}
+\end{proposition}
+The proof is Mathlib's Cauchy integral for $z^{-1}$ on a circle (\lean{circleIntegral.integral_sub_center_inv}); it is a computation of a complex integral, not a statement about motives.
 \begin{remark}
-The Lean statement is that the period $\oint_{|z|=1}dz/z$ is transcendental over $\mathbb{Q}$, written as the algebraic independence of the one-element family. The proof computes the period, \lean{tatePeriod_eq} $:$ \lean{tatePeriod = 2 * Real.pi * Complex.I}, and deduces the transcendence of $2\pi i$ from Theorem~\ref{thm:lindemann} (if $2\pi i$ were algebraic, so would be $\pi=2\pi i\cdot i\cdot(-1/2)$). It is therefore a different statement from \lean{transcendental_pi}, and it uses it. What is not formalized is the identification of the motive $\mathbb{Q}(-1)$ with this period and of its motivic Galois group with $\mathbb{G}_m$, of dimension $1$ (Section~\ref{sec:background}): Lean does not contain motives, and these identifications are the definition of \lean{TateMotivePeriodConjecture}, not a hypothesis of any theorem. In an earlier version the corollary was stated as \lean{Transcendental} $\mathbb{Q}$ \lean{Real.pi}, that is, Lindemann's theorem under another name.
+The Lean statement is that the period $\oint_{|z|=1}dz/z$ is transcendental over $\mathbb{Q}$, written as the algebraic independence of the one-element family. The proof computes the period (Proposition~\ref{prop:tateperiod}) and deduces the transcendence of $2\pi i$ from Theorem~\ref{thm:lindemann} (if $2\pi i$ were algebraic, so would be $\pi=2\pi i\cdot i\cdot(-1/2)$). It is therefore a different statement from \lean{transcendental_pi}, and it uses it. What is not formalized is the identification of the motive $\mathbb{Q}(-1)$ with this period and of its motivic Galois group with $\mathbb{G}_m$, of dimension $1$ (Section~\ref{sec:background}): Lean does not contain motives, and these identifications are the definition of \lean{TateMotivePeriodConjecture}, not a hypothesis of any theorem. In an earlier version the corollary was stated as \lean{Transcendental} $\mathbb{Q}$ \lean{Real.pi}, that is, Lindemann's theorem under another name.
 \end{remark}
 
 \section{The conditional CM elliptic curve theorem}\label{sec:cm}
@@ -206,12 +225,19 @@ theorem GPC_CM_elliptic_curve (L : PeriodPair) (hg₂ : IsAlgebraic ℚ L.g₂)
 For every lattice with algebraic $g_2,g_3$ and complex multiplication, the theorem concludes that some two of $\omega_1,\omega_2,\eta_1,\eta_2$ are algebraically independent over $\mathbb{Q}$ and no three are. It takes two named hypotheses as explicit arguments:
 \begin{enumerate}[label=(H\arabic*)]
 \item \lean{ChudnovskyTheorem} (Hypothesis~\ref{hyp:chud}): for every lattice with algebraic invariants, two of the four periods are algebraically independent. This is Chudnovsky's theorem; it is not proved in the package.
-\item \lean{CMPeriodUpperBound} (Hypothesis~\ref{hyp:upper}): for every lattice with algebraic invariants and complex multiplication, no three of the four periods are algebraically independent. This is the torsor bound for the CM torus of dimension $2$; it is not proved in the package.
+\item \lean{CMPeriodUpperBound} (Hypothesis~\ref{hyp:upper}): for every lattice with algebraic invariants and complex multiplication, no three of the four periods are algebraically independent. This is the torsor bound for the CM torus of dimension $2$; it is not proved in the package. The docstring of the package justifies it classically by the torsor bound~\cite{Andre2004} and, concretely, by the algebraicity of $\tau=\omega_2/\omega_1$ together with a relation of Masser~\cite{Masser1975}; this justification is recorded there and has not been re-derived or machine-checked, which is why the bound is a named hypothesis.
 \end{enumerate}
-The Lean proof only combines (H1) and (H2). The theorem is therefore \emph{not} a proof of the CM case of the period conjecture; it is that case, reduced to two named statements of the literature, about the actual periods of the lattice. What is proved about these periods is Legendre's relation, \lean{periodTuple_legendre}: $\eta_1\omega_2-\eta_2\omega_1=2\pi i$ when $\operatorname{Im}(\omega_2/\omega_1)>0$, so $2\pi i$ lies in the field they generate.
+The Lean proof only combines (H1) and (H2). The theorem is therefore \emph{not} a proof of the CM case of the period conjecture; it is that case, reduced to two named statements of the literature, about the actual periods of the lattice. What is proved about these periods is Legendre's relation (Proposition~\ref{prop:legendre}): $\eta_1\omega_2-\eta_2\omega_1=2\pi i$ when $\operatorname{Im}(\omega_2/\omega_1)>0$, so $2\pi i$ lies in the field they generate. The theorem \lean{GPC_CM_elliptic_curve} itself does not use this relation.
 \end{remark}
 
-\paragraph{The earlier deduction in $\mathbb{N}$.} An earlier version stated \lean{GPC_CM_elliptic_curve} for an element of a structure \lean{CMEllipticMotiveData} whose fields were natural numbers \lean{trdegOverQ} and \lean{galoisDim} with three inputs, tied to no periods. That arithmetic step (from $a\le b$, $b=2$ and $2\le a$ conclude $a=b$) is kept, under the name \lean{CMEllipticMotiveData.trdeg_eq_galoisDim}, and is not a statement about elliptic curves.
+\paragraph{The earlier deduction in $\mathbb{N}$.} An earlier version stated \lean{GPC_CM_elliptic_curve} for an element of a structure \lean{CMEllipticMotiveData} whose fields were natural numbers \lean{trdegOverQ} and \lean{galoisDim} with three inputs, tied to no periods. That arithmetic step is kept, under the name \lean{CMEllipticMotiveData.trdeg_eq_galoisDim}, and is not a statement about elliptic curves.
+\begin{proposition}[\lean{CMEllipticMotiveData.trdeg_eq_galoisDim}]\label{prop:natstep}
+For natural numbers $a\le b$ with $b=2$ and $2\le a$, we have $a=b$. In Lean, with the two structures that carry the three inputs:
+\begin{leanblock}
+theorem CMEllipticMotiveData.trdeg_eq_galoisDim (E : CMEllipticMotiveData) :
+    GrothendieckPeriodConjecture E.toMotivicPeriodData
+\end{leanblock}
+\end{proposition}
 \begin{leanblock}
 structure MotivicPeriodData where
   trdegOverQ : ℕ
@@ -254,6 +280,16 @@ def ChudnovskyTheorem : Prop :=
 \end{leanblock}
 \end{hyp}
 This is a definition of a proposition. It is the statement of a theorem of the literature~\cite{Chudnovsky1980,Chudnovsky1984,Waldschmidt2014}; the package does not prove it, and the only theorem that uses it is \lean{GPC_CM_elliptic_curve}, which takes it as an explicit hypothesis. The stage-1 modules prove the convergence of the $\zeta$-series, its quasi-periodicity $\zeta(z+\omega_i)=\zeta(z)+\eta_i$ and Legendre's relation; \lean{quasiPeriod₁_eq_eta₁} and \lean{quasiPeriod₂_eq_eta₂} identify the quasi-periods above with those of stage 1. A proof of \lean{ChudnovskyTheorem} would further need the $\sigma$-function and a Schneider--Lang-type auxiliary-function argument with multiplicity estimates, which are not in the package or in Mathlib at the pinned revision. The faithfulness of \lean{ChudnovskyTheorem} to the literature was checked by reading, not by machine.
+
+\begin{proposition}[\lean{periodTuple_legendre}]\label{prop:legendre}
+For every lattice with $\operatorname{Im}(\omega_2/\omega_1)>0$, $\eta_1\omega_2-\eta_2\omega_1=2\pi i$. In Lean, where \lean{periodTuple} $L$ is the tuple $(\omega_1,\omega_2,\eta_1,\eta_2)$ above:
+\begin{leanblock}
+theorem periodTuple_legendre (L : PeriodPair) (hτ : 0 < (L.ω₂ / L.ω₁).im) :
+    periodTuple L 2 * periodTuple L 1 - periodTuple L 3 * periodTuple L 0 =
+      2 * Real.pi * Complex.I
+\end{leanblock}
+\end{proposition}
+This is Legendre's classical relation. The proof takes it from the stage-1 module \lean{EllipticLegendre} (\lean{PeriodPair.legendre}) and transfers it to \lean{periodTuple} through \lean{quasiPeriod₁_eq_eta₁} and \lean{quasiPeriod₂_eq_eta₂}.
 
 The older hypothesis on one abstract quadruple is also in the package:
 \begin{leanblock}
@@ -303,7 +339,7 @@ The current package replaces the false statement by two correct ones: the hypoth
 \end{itemize}
 
 \section{What kernel certification does and does not mean}\label{sec:meaning}
-Lean's kernel has accepted every proof in the package, an external checker has replayed every module, and the axiom audit shows only the three standard axioms. That settles that each theorem follows from its Lean statement. It does not settle that a Lean statement says what its informal name says. For \lean{transcendental_pi} there is no gap: the statement is \lean{Transcendental} $\mathbb{Q}$ \lean{Real.pi}. For \lean{grothendieck_period_projective_line}, the gap is the identification of $\mathbb{Q}(-1)$ with its period $\oint dz/z$. For the models, the gap is the identification of the model with the geometry (Remark~\ref{rem:trivial}). For the CM theorem, the statement is about actual periods, but its two hypotheses are not proved (Remark~\ref{rem:cmcond}). Readers should therefore read the Lean statements printed in this note, not their informal names.
+Lean's kernel has accepted every proof in the package, an external checker has replayed every module, and the axiom audit shows only the three standard axioms. That settles that each theorem follows from its Lean statement. It does not settle that a Lean statement says what its informal name says. For \lean{transcendental_pi} there is no gap: the statement is \lean{Transcendental} $\mathbb{Q}$ \lean{Real.pi}. For \lean{grothendieck_period_projective_line}, the gap is the identification of $\mathbb{Q}(-1)$ with its period $\oint dz/z$ and of its motivic Galois group with $\mathbb{G}_m$; neither is formalized and both are built into the definition of \lean{TateMotivePeriodConjecture}. For the models, the gap is the identification of the model with the geometry (Remark~\ref{rem:trivial}). For the CM theorem, the statement is about actual periods, but its two hypotheses are not proved (Remark~\ref{rem:cmcond}). Readers should therefore read the Lean statements printed in this note, not their informal names.
 
 \section{Reproducibility and verification record}\label{sec:repro}
 
@@ -312,13 +348,15 @@ Lean's kernel has accepted every proof in the package, an external checker has r
 \begin{tabularx}{\textwidth}{@{}lX@{}}
 \toprule
 Repository & \url{https://github.com/BenFrohman/grothendieck-period-conjectures} (\texttt{main})\\
-Merge commit & \texttt{4cb10f2e2271ffc8caeb00d91f4472929fabd7c2} (pull request \#3, merged 9 December 2026, 03:58~CST)\\
+Merge commit & \texttt{cb91f28d65f67eacb1f713dfbb4fd7dcb8fffd6b} (pull request \#7, merged 9 December 2026, 10:35~CST), built on \texttt{main} at \texttt{100c240}\\
 Toolchain & \texttt{leanprover/lean4:v4.36.0} (Lean 4.36.0, commit \texttt{611c117}, as printed by the CI run)\\
 Mathlib & tag \texttt{v4.36.0}, revision \texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}\\
-\texttt{lake-manifest.json} sha256 & \texttt{2e9e06cc66762269f55c14e5ba967c6f9c1c430b5378428f88317f46f6ba45b2}\\
-Kernel certificate (CI) & GitHub Actions run 48276236809, success, on the merge commit\\
-Lean CI (build and \texttt{AxiomCheck}) & run 48276236886, success, on the merge commit\\
-Other main-branch runs & Lean header 48276237002 and Layout and headers 48276236838, success\\
+\texttt{lake-manifest.json} sha256 & {\footnotesize\texttt{2e9e06cc66762269f55c14e5ba967c6f9c1c430b5378428f88317f46f6ba45b2}}\\
+Kernel certificate (CI) & GitHub Actions run 48350877984, success, push to \texttt{main}\\
+Truth Gate (CI) & run 48350877697, success\\
+Lean CI (build and \texttt{AxiomCheck}) & run 48350877930, success\\
+Lean header & run 48350877923, success\\
+Layout and headers & run 48350877913, success\\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -328,17 +366,17 @@ lake exe cache get && lake build
 \end{Verbatim}
 \noindent The CI certificate also scans every tracked \texttt{.lean} file and the build log for \texttt{sorry}, \texttt{admit}, \texttt{native\_decide} and \texttt{axiom} declarations, prints the axioms of every declaration, and replays each module with Lean's external checker.
 
-\noindent\textbf{Note.} The table and the figures below refer to merge commit \texttt{4cb10f2}. The statements of Corollary~\ref{cor:p1}, Theorems~\ref{thm:gpcp1}, \ref{thm:gpcpt} and~\ref{thm:cm} were revised afterwards (review fixes, pull request \#7) and the Lean blocks of this note are generated from the revised source; the record will be refreshed with the certificate of the revised merge.
+\noindent\textbf{What the record covers.} The table and the figures below refer to merge commit \texttt{cb91f28}, which contains the Lean source of every theorem displayed in this note. The Truth Gate of the repository locks the numbered statements of this note that carry a Lean name, and it rebuilds this note from \texttt{paper/source/template.tex} and the Lean source and requires the result to be byte-identical to the committed \texttt{.tex}. The commit that adds this version of the note also adds lock entries for Propositions~\ref{prop:p1top}, \ref{prop:pttop}, \ref{prop:tateperiod}, \ref{prop:natstep} and~\ref{prop:legendre}; the Kernel certificate and Truth Gate runs of that commit, not those listed above, are the record for those five entries.
 
-\paragraph{Figures, and how each was confirmed.} Each figure below was read from the certificate artifact of run 48276236809 (downloaded with \texttt{gh run download}) and the run logs, and, where noted, recounted from the source.
+\paragraph{Figures, and how each was confirmed.} Each figure below was read from the certificate artifact of run 48350877984 (downloaded with \texttt{gh run download}) and the run logs, and, where noted, recounted from the source.
 \begin{itemize}
-\item \textbf{37 audited theorems in 5 modules.} The line \texttt{AUDIT PASS: 37 theorems in 5 modules depend only on propext, Classical.choice, Quot.sound (or on no axioms)} appears in the log and in \texttt{axioms.txt}. Of the 37 audited declarations, 14 are written \texttt{theorem} in the source (recounted from the source). The other 23 are declarations that Lean generates for the structures and definitions, namely field projections, constructor injectivity and \texttt{sizeOf} lemmas and equation lemmas. The audited set contains all the named theorems of this note.
-\item \textbf{0 \texttt{sorry}.} The scan reports \texttt{Scanned 7 tracked .lean files \dots RESULT: 0 hits}, and the build log has no sorry warnings.
-\item \textbf{Axioms.} Every audited declaration depends on a subset of \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound} (at \texttt{4cb10f2}, the earlier \lean{GPC_CM_elliptic_curve} depended on none).
-\item \textbf{Replay.} \texttt{RESULT: 6 of 6 modules replayed through the kernel, 0 failures} (the checker shipped with Lean 4.36.0).
-\item \textbf{Build.} \texttt{Build completed successfully (18262 jobs)} in both runs.
+\item \textbf{123 audited declarations in 9 modules.} The line \texttt{AUDIT PASS: 123 theorems in 9 modules depend only on propext, Classical.choice, Quot.sound (or on no axioms)} appears in \texttt{axioms.txt}. Of the 123 audited declarations, 91 are written \texttt{theorem} (46) or \texttt{lemma} (45) in the source (recounted from the source), 6 are the proof-valued fields of structures, and the other 26 are declarations that Lean generates (constructor injectivity and \texttt{sizeOf} lemmas and equation lemmas). The audited set contains all the named theorems of this note.
+\item \textbf{0 \texttt{sorry}.} The scan reports \texttt{Scanned 12 tracked .lean files \dots RESULT: 0 hits}, and the build log has no sorry warnings. The coverage line reads \texttt{12 tracked .lean files: 10 BUILT, 2 CI-RUN, 0 EXCERPT, 0 uncovered}.
+\item \textbf{Axioms.} Every audited declaration depends on a subset of \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}; this was taken from the CI output and not computed locally.
+\item \textbf{Replay.} \texttt{RESULT: 10 of 10 modules replayed through the kernel, 0 failures} (the checker shipped with Lean 4.36.0).
+\item \textbf{Build.} \texttt{Build completed successfully (18270 jobs)}.
 \end{itemize}
-The package was not rebuilt locally for this note, because no Mathlib build for Lean~4.36.0 was available on the machine used to write it; the statements in this note were taken verbatim from the source at the merge commit and checked by script against it. The script \texttt{check\_paper.py} accompanying this note confirms that every Lean name cited exists in the source, that every displayed Lean block is a verbatim excerpt of the source, and that the CM result is never described with the label reserved for the results proved outright.
+The package was not rebuilt locally for this note, because no Mathlib build for Lean~4.36.0 was available on the machine used to write it; the statements in this note were taken verbatim from the source at the merge commit and checked by script against it. The generated \texttt{.tex} was reproduced locally with the repository's own script \texttt{paper/source/build\_tex.py} and compared byte for byte, as the Truth Gate does. The script \texttt{check\_paper.py} accompanying this note confirms that every Lean name cited exists in the source, that every displayed Lean block is a verbatim excerpt of the source, and that the CM result is never described with the label reserved for the results proved outright.
 
 \section*{Acknowledgements}
 Grok AI assisted with drafting and review; it is not a co-author.

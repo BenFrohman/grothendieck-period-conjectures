@@ -26,3 +26,13 @@ public theorem and every intended correspondence must depend only on `propext`,
 #print axioms GrothendieckPeriod.Semantics.intended_correspondence_gpcpt
 #print axioms GrothendieckPeriod.Semantics.intended_correspondence_dsum
 #print axioms GrothendieckPeriod.Semantics.intended_correspondence_cm
+#print axioms GrothendieckPeriod.Semantics.tatePeriod_eq_locked
+#print axioms GrothendieckPeriod.Semantics.periodTuple_legendre_locked
+#print axioms GrothendieckPeriod.Semantics.trdeg_eq_galoisDim_locked
+#print axioms GrothendieckPeriod.Semantics.P1_H2_algebraicCycleSubspace_ne_top_locked
+#print axioms GrothendieckPeriod.Semantics.SpecQBar_H0_algebraicCycleSubspace_ne_top_locked
+#print axioms GrothendieckPeriod.Semantics.intended_correspondence_tateperiod
+#print axioms GrothendieckPeriod.Semantics.intended_correspondence_legendre
+#print axioms GrothendieckPeriod.Semantics.intended_correspondence_natstep
+#print axioms GrothendieckPeriod.Semantics.intended_correspondence_p1top
+#print axioms GrothendieckPeriod.Semantics.intended_correspondence_pttop
