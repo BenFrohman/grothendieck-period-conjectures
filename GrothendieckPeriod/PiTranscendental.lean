@@ -154,8 +154,8 @@ theorem exists_int_poly (α : ℂ) (hα : IsAlgebraic ℚ α) (hexp : 1 + Comple
   have hqsep : (minpoly ℚ α).Separable := (minpoly.irreducible hαi).separable
   let L := (minpoly ℚ α).SplittingField
   haveI : IsGalois ℚ L := IsGalois.of_separable_splitting_field hqsep
-  let φ : L →ₐ[ℚ] ℂ := IsAlgClosed.lift
-  have hφinj : Function.Injective φ := φ.toRingHom.injective
+  let ι : L →ₐ[ℚ] ℂ := IsAlgClosed.lift
+  have hιinj : Function.Injective ι := ι.toRingHom.injective
   have hsplit : ((minpoly ℚ α).map (algebraMap ℚ L)).Splits :=
     IsSplittingField.splits (L := L) (minpoly ℚ α)
   -- the conjugates of `α` in `L`
@@ -163,9 +163,9 @@ theorem exists_int_poly (α : ℂ) (hα : IsAlgebraic ℚ α) (hexp : 1 + Comple
   have hmem : ∀ x : L, x ∈ s ↔ aeval x (minpoly ℚ α) = 0 := by
     intro x
     simp only [s, Set.mem_toFinset, mem_rootSet, hq0, ne_eq, not_false_eq_true, true_and]
-  obtain ⟨r, hr, hrα⟩ : ∃ r ∈ (minpoly ℚ α).rootSet L, φ r = α := by
+  obtain ⟨r, hr, hrα⟩ : ∃ r ∈ (minpoly ℚ α).rootSet L, ι r = α := by
     have h : α ∈ (minpoly ℚ α).rootSet ℂ := mem_rootSet.mpr ⟨hq0, minpoly.aeval ℚ α⟩
-    rw [← hsplit.image_rootSet φ] at h
+    rw [← hsplit.image_rootSet ι] at h
     exact h
   have hrs : r ∈ s := Set.mem_toFinset.mpr hr
   -- every automorphism permutes the conjugates
@@ -222,26 +222,26 @@ theorem exists_int_poly (α : ℂ) (hα : IsAlgebraic ℚ α) (hexp : 1 + Comple
   have hb0 : b ≠ 0 := nonZeroDivisors.ne_zero hb
   set f : ℤ[X] := IsLocalization.integerNormalization (nonZeroDivisors ℤ) Q0 with hf_def
   -- the complex picture
-  let γ : Finset L → ℂ := fun T => φ (β T)
+  let γ : Finset L → ℂ := fun T => ι (β T)
   let FC : ℂ → ℂ[X] := fun y => if y = 0 then 1 else X - C y
   let PC : ℂ[X] := ∏ T ∈ s.powerset, FC (γ T)
-  have hPC : PL.map (φ : L →+* ℂ) = PC := by
+  have hPC : PL.map (ι : L →+* ℂ) = PC := by
     simp only [PL, PC, Polynomial.map_prod]
     refine Finset.prod_congr rfl fun T _ => ?_
     by_cases hy : β T = 0
     · have hγ : γ T = 0 := by simp [γ, hy]
       simp [F, FC, hy, hγ]
-    · have hγ : γ T ≠ 0 := fun h => hy (hφinj (h.trans (map_zero φ).symm))
+    · have hγ : γ T ≠ 0 := fun h => hy (hιinj (h.trans (map_zero ι).symm))
       simp [F, FC, hy, hγ, γ]
   set cb : ℂ := algebraMap ℚ ℂ (algebraMap ℤ ℚ b) with hcb_def
   have hcb : cb ≠ 0 := by simpa [hcb_def] using hb0
   have hfC : f.map (algebraMap ℤ ℂ) = C cb * PC := by
     have h1 : f.map (algebraMap ℤ ℂ) = (f.map (algebraMap ℤ ℚ)).map (algebraMap ℚ ℂ) := by
       rw [Polynomial.map_map, ← IsScalarTower.algebraMap_eq]
-    have h2 : Q0.map (algebraMap ℚ ℂ) = PL.map (φ : L →+* ℂ) := by
+    have h2 : Q0.map (algebraMap ℚ ℂ) = PL.map (ι : L →+* ℂ) := by
       rw [← hQ0, Polynomial.map_map]
       congr 1
-      exact (φ.comp_algebraMap).symm
+      exact (ι.comp_algebraMap).symm
     rw [h1, hfb, ← algebraMap_smul ℚ b Q0, Polynomial.smul_eq_C_mul, Polynomial.map_mul,
       Polynomial.map_C, h2, hPC]
   have hPC0 : PC ≠ 0 := by
@@ -261,7 +261,7 @@ theorem exists_int_poly (α : ℂ) (hα : IsAlgebraic ℚ α) (hexp : 1 + Comple
     · exact roots_one
     · exact roots_X_sub_C _
   -- the vanishing exponential sum over all subsets
-  have hprod : ∏ x ∈ s, (Complex.exp (φ x) + 1) = 0 :=
+  have hprod : ∏ x ∈ s, (Complex.exp (ι x) + 1) = 0 :=
     Finset.prod_eq_zero hrs (by rw [hrα, add_comm]; exact hexp)
   have hall : ∑ T ∈ s.powerset, Complex.exp (γ T) = 0 := by
     rw [← hprod, Finset.prod_add]

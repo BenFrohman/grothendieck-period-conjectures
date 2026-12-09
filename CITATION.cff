@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this formalization, please cite it as below."
-title: ". (Lean 4 formalization)"
+title: "Grothendieck Period Conjectures in Lean 4 (Lean 4 formalization)"
 type: software
 authors:
   - family-names: Frohman
@@ -9,5 +9,5 @@ authors:
     orcid: "https://orcid.org/0009-0006-7068-3718"
     affiliation: "Independent Researcher, Texas, United States"
 license: Apache-2.0
-repository-code: "https://github.com/BenFrohman/."
-url: "https://github.com/BenFrohman/."
+repository-code: "https://github.com/BenFrohman/grothendieck-period-conjectures"
+url: "https://github.com/BenFrohman/grothendieck-period-conjectures"
