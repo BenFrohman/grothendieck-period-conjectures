@@ -3,7 +3,7 @@
   "repo": "BenFrohman/grothendieck-period-conjectures",
   "toolchain": "leanprover/lean4:v4.36.0",
   "semantics": "GrothendieckPeriod/Semantics.lean",
-  "generatedAtCommit": "5d6c17f01b76b26318909537aa621175b2d9fa09",
+  "generatedAtCommit": "c06828813a9495e60ddf6e2ed13adfec8491c635",
   "approval": {
     "status": "PENDING AUTHOR APPROVAL",
     "approver": "Benjamin Stanley Frohman (ORCID 0009-0006-7068-3718)",
@@ -16,9 +16,9 @@
   ],
   "paper": {
     "path": "paper/gpc-lean-note.tex",
-    "sha256": "5cea7c96186444bb8edac411c8924475251cb64bd7d970253897b752f21c8c9b",
+    "sha256": "4bb81d1b8ff7010f0ee9da18df12739686e0d2537a453a4b8947869397d7e26d",
     "generatedFrom": "paper/source/template.tex",
-    "templateSha256": "dd80d3debee2b65d3e031ec05e265056411c1299c5631d13a638f94d44df92e7",
+    "templateSha256": "16adf88607cb5ce82c4ad02a17eb9fa8d08fecc6fcbb36a44ed9f85cdaee22a6",
     "generator": "paper/source/build_tex.py"
   },
   "paperFacts": {
@@ -26,7 +26,7 @@
     "handWrittenTheorems": 14,
     "note": "The paper's 37 counts declarations audited by the kernel-certificate run 48276236809 at merge 4cb10f2 (theorems written in the source plus declarations Lean generates); only 14 are hand-written `theorem`s. The Legendre relation in the package, ω₁η₂ − ω₂η₁ = 2πi, is the opposite sign of the classical η₁ω₂ − η₂ω₁ = 2πi (Im(ω₂/ω₁) > 0) used by Waldschmidt."
   },
-  "transcriptionRegionSha256": "a1348965be86c0444f17132e39428981923c6a4180bd7460f257ef80f1155bb0",
+  "transcriptionRegionSha256": "8b02b777a5b8c989a43ecc6ef0eedf12ae3952b4287115bd6879013ae686d3f6",
   "entries": [
     {
       "id": "lindemann",
@@ -48,14 +48,14 @@
       "leanTheorem": "GrothendieckPeriod.grothendieck_period_projective_line",
       "publicTheorem": "GrothendieckPeriod.Semantics.grothendieck_period_projective_line_locked",
       "paperLabel": "cor:p1",
-      "status": "The Lean statement is literally Transcendental ℚ Real.pi. Its identification with the period conjecture for the Tate motive ℚ(−1) is classical and is NOT formalized.",
+      "status": "TateMotivePeriodConjecture: the period ∮_{|z|=1} dz/z (= 2πi, tatePeriod_eq) of the Tate motive ℚ(−1) is algebraically independent over ℚ; proved from transcendental_pi. The identification of ℚ(−1) with this period and with 𝔾_m is classical and NOT formalized (it is the definition).",
       "quotes": [
-        "The Lean statement is the transcendence of $\\pi$.",
-        "Its identification with the period conjecture for $\\mathbb{Q}(-1)$ is the argument of Section~\\ref{sec:background}, which is classical and is not formalized"
+        "the period $\\oint_{|z|=1}dz/z$ of $\\mathbb{Q}(-1)$ is algebraically independent over $\\mathbb{Q}$. In Lean:",
+        "The Lean statement is that the period $\\oint_{|z|=1}dz/z$ is transcendental over $\\mathbb{Q}$, written as the algebraic independence of the one-element family."
       ],
-      "paperClaimSha256": "990cd880852d9c153108f6b6cd4d2ac60d8814f9ef09cf0e9904072f1b41dd5b",
-      "formalClaimSha256": "fc471dacdc946159b09f9e78095f9c5f8273443cf3899057cca56d8f1d243187",
-      "correspondenceSha256": "897337631e81539d96a4c927e9626fc1cd18df18bd85bf1558406fba8744f486",
+      "paperClaimSha256": "2bf0e51734399da87dfd28855feada94fbe3987a7d9ba2d6c161bef6cab79312",
+      "formalClaimSha256": "7c3d20d072ea62c85f2fdbd5181ebe940a9eefc693057099ac58e6e497ef475d",
+      "correspondenceSha256": "a69a477b25d08195f8e4b4d727b39c011ef00ff1f19709cc1bc363c4d862c8b6",
       "publicTheoremSha256": "3080beefabeb1f4b594fb2b4827ab3708e9568fecedbf1af5402e37eee6d3c80"
     },
     {
@@ -63,15 +63,15 @@
       "leanTheorem": "GrothendieckPeriod.GPC_P1_H2",
       "publicTheorem": "GrothendieckPeriod.Semantics.GPC_P1_H2_locked",
       "paperLabel": "thm:gpcp1",
-      "status": "Trivial: the model's algebraic subspace is ⊤.",
+      "status": "Non-degenerate model (de Rham ℂ, algebraic subspace = ℚ-span of 1, proved ≠ ⊤): a class with periods in ℚ·2πi is a rational multiple of 1. Elementary.",
       "quotes": [
         "Thus \\lean{GPC} $X$ says that every class with rational normalized periods lies in the given subspace \\lean{algebraicCycleSubspace}.",
-        "with pairing $(\\gamma,\\alpha)\\mapsto\\gamma\\alpha\\cdot 2\\pi i$ and \\lean{algebraicCycleSubspace} equal to the whole space $\\top$",
-        "the first two hold because the algebraic subspace was chosen to be $\\top$"
+        "the pairing is $(\\gamma,\\alpha)\\mapsto\\gamma\\alpha\\cdot 2\\pi i$, and \\lean{algebraicCycleSubspace} is the $\\mathbb{Q}$-span of the hyperplane class $1$, a proper subspace",
+        "In the first two theorems a class whose periods are rational (multiples of $(2\\pi i)^k$) is shown to be a rational multiple of the generator"
       ],
-      "paperClaimSha256": "35a7fdf6deeff66cf5335273b28fba524581b3a5460efa9ef2f3bd5eccec951f",
+      "paperClaimSha256": "f17a9331df65495cd347e1a2886ecd19504dd55ba6166e1d79e8224f31146034",
       "formalClaimSha256": "5b394ee5c0d89dc6d18e9b7a5e09ecaa4101f874d7d5665f608901639dda6b11",
-      "correspondenceSha256": "99ae6948aeac41ae88b750f18c4613a017e6d0a4414841b2bed454661dae3b7e",
+      "correspondenceSha256": "a836614c77cbb741121dde21d85ac0ac6fec8d4ad4a06fb750ee0d0e4d28ca6c",
       "publicTheoremSha256": "cdfa033a0e73b2d0102f309e85ef06655a1cbead79cf165378203f6d2cad7bd5"
     },
     {
@@ -79,14 +79,14 @@
       "leanTheorem": "GrothendieckPeriod.GPC_SpecQBar_H0",
       "publicTheorem": "GrothendieckPeriod.Semantics.GPC_SpecQBar_H0_locked",
       "paperLabel": "thm:gpcpt",
-      "status": "Trivial: the model's algebraic subspace is ⊤.",
+      "status": "Non-degenerate model (de Rham ℂ, algebraic subspace = ℚ-span of 1, proved ≠ ⊤): a class with rational periods is a rational multiple of 1. Elementary.",
       "quotes": [
-        "(pairing $(\\gamma,\\alpha)\\mapsto\\gamma\\alpha$, again with $\\top$ as the subspace of algebraic classes)",
-        "the first two hold because the algebraic subspace was chosen to be $\\top$"
+        "(de Rham space $\\mathbb{C}$, Betti space $\\mathbb{Q}$, pairing $(\\gamma,\\alpha)\\mapsto\\gamma\\alpha$, and the $\\mathbb{Q}$-span of the fundamental class $1$ as the proper subspace of algebraic classes)",
+        "In the first two theorems a class whose periods are rational (multiples of $(2\\pi i)^k$) is shown to be a rational multiple of the generator"
       ],
-      "paperClaimSha256": "fee8bdd0a5274f4d9677a15f44f1c6bba3f23ae9e9aa2079079d2e31785041d7",
+      "paperClaimSha256": "fe034b4c76e08203c0ec54b3da99f29d642980427095d1657b830398ef3a7cf0",
       "formalClaimSha256": "7fad618df6302a00165d98360ac34ecf1a144e904cd9b883a8a42a760415d104",
-      "correspondenceSha256": "6ecf29e15dcb50f6ffe498af85da917694ced0438d827c2af5f6030517efcbf6",
+      "correspondenceSha256": "b1ca70950c156f82d2c6a07f982fe0c8d72c25b7eb172710475f247abc527005",
       "publicTheoremSha256": "2a804ab673e8900003d3d7954e2165586658490265fda14967575677cd4d67e1"
     },
     {
@@ -109,14 +109,15 @@
       "leanTheorem": "GrothendieckPeriod.GPC_CM_elliptic_curve",
       "publicTheorem": "GrothendieckPeriod.Semantics.GPC_CM_elliptic_curve_locked",
       "paperLabel": "thm:cm",
-      "status": "Arithmetic in ℕ from three input fields (H1 torsor bound, H2 dim G_mot = 2, H3 Chudnovsky lower bound). Nothing in Lean ties trdegOverQ or galoisDim to periods; ChudnovskyTheorem is stated, not proved, and not used.",
+      "status": "CONDITIONAL on two named hypotheses (explicit premises on both sides): ChudnovskyTheorem (lower bound) and CMPeriodUpperBound (upper bound), neither proved. Conclusion: for every PeriodPair with algebraic g₂, g₃ and CM, trdeg_ℚ ℚ(ω₁, ω₂, η₁, η₂) = 2 for the actual (quasi-)periods.",
       "quotes": [
-        "The Lean proof is arithmetic in $\\mathbb{N}$: from $a\\le b$, $b=2$ and $2\\le a$ it concludes $a=b$.",
-        "nothing in Lean connects them to the periods of any elliptic curve"
+        "For every lattice with algebraic $g_2,g_3$ and complex multiplication, the theorem concludes that some two of $\\omega_1,\\omega_2,\\eta_1,\\eta_2$ are algebraically independent over $\\mathbb{Q}$ and no three are.",
+        "It takes two named hypotheses as explicit arguments:",
+        "The Lean proof only combines (H1) and (H2)."
       ],
-      "paperClaimSha256": "a343f93200866a6dd55d9b5f18a953d4a82ba2106a131e747f35dd487bfc7a72",
-      "formalClaimSha256": "19cb2ccb25410a276fc7e7a30ee9fcbf5833b34e28ebbfa8b95de19e3d20b3f2",
-      "correspondenceSha256": "de10287fddd2ca90fc5cbcbb12f99c5ea185aa06db5d6888626ab0f71c2c3d5f",
+      "paperClaimSha256": "356e23979443af77817864353fc539501d440d53947b1202fb8a952bb8191ee0",
+      "formalClaimSha256": "06bfc143ef5b2a11ef362f9206332380078a53d791cc4e0fc9462b75df5d00d4",
+      "correspondenceSha256": "d5943a7903354fc243a4b0b4eedd45f727ab002fef415624f9e1940113c1d3a8",
       "publicTheoremSha256": "a83314b31c82650df07c5807a1cb8bd9260cf8055c71c6b3bfb296e48516ee50"
     }
   ]

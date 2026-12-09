@@ -50,7 +50,7 @@ namespace GrothendieckPeriod.Semantics
 /-- Lindemann's theorem as the paper states it: π is transcendental over ℚ, i.e. no nonzero
 polynomial with rational coefficients vanishes at π.
 @paper: paper/gpc-lean-note.tex
-@sha256: fd9a62d6adef04fed1725b2f9b844c6d33cb9dd3dfc8948193eb6bba7f63d246
+@sha256: 4bb81d1b8ff7010f0ee9da18df12739686e0d2537a453a4b8947869397d7e26d
 @quote: "$\pi$ is transcendental over $\mathbb{Q}$. In Lean, in the namespace"
 @quote: "This is a complete proof with no hypothesis" -/
 def paper_claim_lindemann : Prop :=
@@ -61,7 +61,7 @@ motive ℚ(−1) is transcendental over ℚ, i.e. no nonzero polynomial with rat
 at it. Its identification with the motive ℚ(−1) is classical and not formalized, so it is not part of
 this claim.
 @paper: paper/gpc-lean-note.tex
-@sha256: fd9a62d6adef04fed1725b2f9b844c6d33cb9dd3dfc8948193eb6bba7f63d246
+@sha256: 4bb81d1b8ff7010f0ee9da18df12739686e0d2537a453a4b8947869397d7e26d
 @quote: "the period $\oint_{|z|=1}dz/z$ of $\mathbb{Q}(-1)$ is algebraically independent over $\mathbb{Q}$. In Lean:"
 @quote: "The Lean statement is that the period $\oint_{|z|=1}dz/z$ is transcendental over $\mathbb{Q}$, written as the algebraic independence of the one-element family." -/
 def paper_claim_p1 : Prop :=
@@ -71,7 +71,7 @@ def paper_claim_p1 : Prop :=
 algebraic subspace the ℚ-span of the hyperplane class `1`, degree `k = 1`. The claim: every class
 `α ∈ ℂ` whose periods are rational multiples of `(2πi)¹` is a rational multiple of `1`.
 @paper: paper/gpc-lean-note.tex
-@sha256: fd9a62d6adef04fed1725b2f9b844c6d33cb9dd3dfc8948193eb6bba7f63d246
+@sha256: 4bb81d1b8ff7010f0ee9da18df12739686e0d2537a453a4b8947869397d7e26d
 @quote: "Thus \lean{GPC} $X$ says that every class with rational normalized periods lies in the given subspace \lean{algebraicCycleSubspace}."
 @quote: "the pairing is $(\gamma,\alpha)\mapsto\gamma\alpha\cdot 2\pi i$, and \lean{algebraicCycleSubspace} is the $\mathbb{Q}$-span of the hyperplane class $1$, a proper subspace"
 @quote: "In the first two theorems a class whose periods are rational (multiples of $(2\pi i)^k$) is shown to be a rational multiple of the generator" -/
@@ -84,7 +84,7 @@ def paper_claim_gpcp1 : Prop :=
 algebraic subspace the ℚ-span of the fundamental class `1`, degree `k = 0`. Every class with rational
 periods is a rational multiple of `1`.
 @paper: paper/gpc-lean-note.tex
-@sha256: fd9a62d6adef04fed1725b2f9b844c6d33cb9dd3dfc8948193eb6bba7f63d246
+@sha256: 4bb81d1b8ff7010f0ee9da18df12739686e0d2537a453a4b8947869397d7e26d
 @quote: "(de Rham space $\mathbb{C}$, Betti space $\mathbb{Q}$, pairing $(\gamma,\alpha)\mapsto\gamma\alpha$, and the $\mathbb{Q}$-span of the fundamental class $1$ as the proper subspace of algebraic classes)"
 @quote: "In the first two theorems a class whose periods are rational (multiples of $(2\pi i)^k$) is shown to be a rational multiple of the generator" -/
 def paper_claim_gpcpt : Prop :=
@@ -97,7 +97,7 @@ If in each model every class with rational normalized periods lies in `Sᵢ`, th
 (spaces `V₁ × V₂`, `B₁ × B₂`, pairing `P₁ γ₁ α₁ + P₂ γ₂ α₂`, subspace `S₁ × S₂`) every class with
 rational normalized periods lies in `S₁ × S₂`.
 @paper: paper/gpc-lean-note.tex
-@sha256: fd9a62d6adef04fed1725b2f9b844c6d33cb9dd3dfc8948193eb6bba7f63d246
+@sha256: 4bb81d1b8ff7010f0ee9da18df12739686e0d2537a453a4b8947869397d7e26d
 @quote: "For the direct sum \lean{VarietyCohomology.directSum} of two models in the same degree, in Lean:"
 @quote: "and the third is componentwise" -/
 def paper_claim_dsum : Prop :=
@@ -131,7 +131,7 @@ are algebraically independent over ℚ, and
 periods are algebraically independent over ℚ,
 some two of the four periods of `L` are algebraically independent and no three are.
 @paper: paper/gpc-lean-note.tex
-@sha256: fd9a62d6adef04fed1725b2f9b844c6d33cb9dd3dfc8948193eb6bba7f63d246
+@sha256: 4bb81d1b8ff7010f0ee9da18df12739686e0d2537a453a4b8947869397d7e26d
 @quote: "For every lattice with algebraic $g_2,g_3$ and complex multiplication, the theorem concludes that some two of $\omega_1,\omega_2,\eta_1,\eta_2$ are algebraically independent over $\mathbb{Q}$ and no three are."
 @quote: "It takes two named hypotheses as explicit arguments:"
 @quote: "The Lean proof only combines (H1) and (H2)." -/
