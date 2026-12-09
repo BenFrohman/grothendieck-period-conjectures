@@ -163,7 +163,7 @@ theorem intended_correspondence_p1 : formal_claim_p1 ↔ paper_claim_p1 := by
     refine ⟨∑ i ∈ Finset.range (n + 1), Polynomial.C (c i) * Polynomial.X ^ i, ?_, ?_⟩
     · intro h0
       have hcoeff := congrArg (fun p : Polynomial ℚ => p.coeff n) h0
-      exact hc (by simpa [Polynomial.finset_sum_coeff, Polynomial.coeff_C_mul_X_pow] using hcoeff)
+      exact hc (by simpa [Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow] using hcoeff)
     · simpa only [map_sum, map_mul, Polynomial.aeval_C, Polynomial.aeval_X_pow, eq_ratCast]
         using hsum
   · rintro h ⟨p, hp, hroot⟩
@@ -178,7 +178,7 @@ theorem intended_correspondence_gpcp1 : formal_claim_gpcp1 ↔ paper_claim_gpcp1
     exact Submodule.mem_top
   · intro _ α _
     show α ∈ (⊤ : Submodule ℚ ℚ)
-    exact Submodule.mem_top
+    exact trivial
 
 theorem intended_correspondence_gpcpt : formal_claim_gpcpt ↔ paper_claim_gpcpt := by
   unfold formal_claim_gpcpt paper_claim_gpcpt
@@ -187,7 +187,7 @@ theorem intended_correspondence_gpcpt : formal_claim_gpcpt ↔ paper_claim_gpcpt
     exact Submodule.mem_top
   · intro _ α _
     show α ∈ (⊤ : Submodule ℚ ℚ)
-    exact Submodule.mem_top
+    exact trivial
 
 theorem intended_correspondence_dsum : formal_claim_dsum ↔ paper_claim_dsum := by
   unfold formal_claim_dsum paper_claim_dsum
