@@ -56,7 +56,7 @@ noncomputable def SpecQBar_H0 : VarietyCohomology 0 where
 theorem GPC_SpecQBar_H0 : GPC SpecQBar_H0 := by
   intro α _
   show α ∈ (⊤ : Submodule ℚ ℚ)
-  exact Submodule.mem_top
+  exact trivial
 
 /-- The period pairing of a direct sum: (γ, α) ↦ ∫_{γ₁} α₁ + ∫_{γ₂} α₂. -/
 noncomputable def directSumPairing {k : ℕ} (X Y : VarietyCohomology k) :
@@ -109,15 +109,15 @@ theorem GPC.directSum {k : ℕ} {X Y : VarietyCohomology k}
     intro γ₁
     rcases hα (X.inlBetti Y γ₁) with ⟨q, hq⟩
     refine ⟨q, ?_⟩
-    simp only [VarietyCohomology.directSum, VarietyCohomology.inlBetti,
-      directSumPairing_apply, map_zero, LinearMap.zero_apply, add_zero] at hq
-    exact hq
+    rw [← hq]
+    change X.periodPairing γ₁ α.1 = X.periodPairing γ₁ α.1 + Y.periodPairing 0 α.2
+    rw [map_zero, LinearMap.zero_apply, add_zero]
   · apply hY
     intro γ₂
     rcases hα (X.inrBetti Y γ₂) with ⟨q, hq⟩
     refine ⟨q, ?_⟩
-    simp only [VarietyCohomology.directSum, VarietyCohomology.inrBetti,
-      directSumPairing_apply, map_zero, LinearMap.zero_apply, zero_add] at hq
-    exact hq
+    rw [← hq]
+    change Y.periodPairing γ₂ α.2 = X.periodPairing 0 α.1 + Y.periodPairing γ₂ α.2
+    rw [map_zero, LinearMap.zero_apply, zero_add]
 
 end GrothendieckPeriod

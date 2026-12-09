@@ -59,7 +59,7 @@ transcendence hypotheses, because the hyperplane class spans H²_{dR}(ℙ¹). -/
 theorem GPC_P1_H2 : GPC P1_H2 := by
   intro α _
   show α ∈ (⊤ : Submodule ℚ ℚ)
-  exact Submodule.mem_top
+  exact trivial
 
 /-- Consequently, a class in H²_{dR}(ℙ¹) is algebraic if and only if
 its normalized periods are rational (unconditional). -/
