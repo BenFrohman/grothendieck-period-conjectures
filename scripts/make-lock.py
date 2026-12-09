@@ -22,14 +22,17 @@ ENTRIES = [
 ]
 NOTES = {
     "lindemann": "Proved outright, no hypotheses.",
-    "p1": "The Lean statement is literally Transcendental ℚ Real.pi. Its identification with the period "
-          "conjecture for the Tate motive ℚ(−1) is classical and is NOT formalized.",
-    "gpcp1": "Trivial: the model's algebraic subspace is ⊤.",
-    "gpcpt": "Trivial: the model's algebraic subspace is ⊤.",
+    "p1": "TateMotivePeriodConjecture: the period ∮_{|z|=1} dz/z (= 2πi, tatePeriod_eq) of the Tate motive "
+          "ℚ(−1) is algebraically independent over ℚ; proved from transcendental_pi. The identification of "
+          "ℚ(−1) with this period and with 𝔾_m is classical and NOT formalized (it is the definition).",
+    "gpcp1": "Non-degenerate model (de Rham ℂ, algebraic subspace = ℚ-span of 1, proved ≠ ⊤): a class with "
+             "periods in ℚ·2πi is a rational multiple of 1. Elementary.",
+    "gpcpt": "Non-degenerate model (de Rham ℂ, algebraic subspace = ℚ-span of 1, proved ≠ ⊤): a class with "
+             "rational periods is a rational multiple of 1. Elementary.",
     "dsum": "Componentwise.",
-    "cm": "Arithmetic in ℕ from three input fields (H1 torsor bound, H2 dim G_mot = 2, H3 Chudnovsky lower "
-          "bound). Nothing in Lean ties trdegOverQ or galoisDim to periods; ChudnovskyTheorem is stated, "
-          "not proved, and not used.",
+    "cm": "CONDITIONAL on two named hypotheses (explicit premises on both sides): ChudnovskyTheorem (lower "
+          "bound) and CMPeriodUpperBound (upper bound), neither proved. Conclusion: for every PeriodPair with "
+          "algebraic g₂, g₃ and CM, trdeg_ℚ ℚ(ω₁, ω₂, η₁, η₂) = 2 for the actual (quasi-)periods.",
 }
 sha = lambda b: hashlib.sha256(b).hexdigest()
 sem = open(SEM_PATH, encoding="utf-8").read()

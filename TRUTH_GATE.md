@@ -20,11 +20,11 @@ pass anything. That is forbidden.
 | id | Lean theorem | what the paper says it is |
 | :--- | :--- | :--- |
 | `lindemann` | `GrothendieckPeriod.PiTranscendence.transcendental_pi` | π is transcendental over ℚ; proved outright |
-| `p1` | `GrothendieckPeriod.grothendieck_period_projective_line` | literally `Transcendental ℚ Real.pi`; the link to ℚ(−1) is classical and **not formalized** |
-| `gpcp1` | `GrothendieckPeriod.GPC_P1_H2` | trivial: the algebraic subspace of the model is `⊤` |
-| `gpcpt` | `GrothendieckPeriod.GPC_SpecQBar_H0` | trivial: the algebraic subspace of the model is `⊤` |
+| `p1` | `GrothendieckPeriod.grothendieck_period_projective_line` | the period `∮ dz/z` (= 2πi) of ℚ(−1) is transcendental over ℚ, proved from `lindemann`; the identification of the motive with this period is classical and **not formalized** |
+| `gpcp1` | `GrothendieckPeriod.GPC_P1_H2` | non-degenerate model (de Rham ℂ, algebraic subspace ℚ·1 ≠ `⊤`); elementary |
+| `gpcpt` | `GrothendieckPeriod.GPC_SpecQBar_H0` | non-degenerate model (de Rham ℂ, algebraic subspace ℚ·1 ≠ `⊤`); elementary |
 | `dsum` | `GrothendieckPeriod.GPC.directSum` | componentwise |
-| `cm` | `GrothendieckPeriod.GPC_CM_elliptic_curve` | **conditional**, arithmetic in ℕ; nothing ties `trdegOverQ` to periods |
+| `cm` | `GrothendieckPeriod.GPC_CM_elliptic_curve` | **conditional** on the named hypotheses Chudnovsky's theorem and the CM upper bound (not proved); about the actual periods of a lattice |
 
 Each entry consists of
 
@@ -39,8 +39,9 @@ Each entry consists of
 * the public theorem `<name>_locked : paper_claim_<id>`, obtained only as `(intended_correspondence_<id>).mp`
   of the Lean theorem.
 
-Conditional statements keep every hypothesis explicit on both sides: `paper_claim_cm` is
-`∀ a b : ℕ, a ≤ b → b = 2 → 2 ≤ a → a = b`, exactly the three input fields (H1)–(H3) of the paper.
+Conditional statements keep every hypothesis explicit on both sides: `paper_claim_cm` has the
+premises algebraic `g₂`, algebraic `g₃`, complex multiplication, (H1) Chudnovsky's theorem and (H2) the
+CM upper bound, each written out in Mathlib vocabulary, exactly as in the paper.
 
 `truth-gate.lock.json` records the paper sha256, the template sha256, the sha256 of every statement and proof
 block, the transcription region and the quotes, and the paper's facts that are not theorems (37 audited

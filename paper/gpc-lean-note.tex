@@ -2,8 +2,8 @@
 % SPDX-License-Identifier: CC-BY-4.0
 % Paper: Copyright (c) 2026 Benjamin Stanley Frohman, CC BY 4.0. Lean code: Apache-2.0.
 % (AI assistance: Grok AI assisted with drafting and review; it is not a co-author.)
-% Lean statement blocks below are generated verbatim from the Lean source at merge 4cb10f2
-% and re-checked by check_paper.py.
+% Lean statement blocks below are generated verbatim from the current Lean source by
+% paper/source/build_tex.py (review fixes of pull request #7 included).
 \documentclass[11pt]{article}
 \usepackage{frohman-paper}
 \usepackage{fancyvrb}
@@ -44,11 +44,11 @@
 \frohmantitle{Lindemann's Theorem and Classical Special Cases of the Grothendieck Period Conjecture in Lean~4: $\mathbb{P}^1$, the Tate Motive $\mathbb{Q}(-1)$, and a Conditional CM Elliptic Curve Deduction}
 
 \begin{scopebox}
-\textbf{Scope.} This note reports on a Lean~4 package that is checked by Lean's kernel. It contains \emph{known classical results only}. It does \textbf{not} solve, and does not claim progress on, the Grothendieck period conjecture in general. What is proved is stated below, theorem by theorem, with the exact Lean statement and Lean name. \textbf{Proved outright:} Lindemann's theorem that $\pi$ is transcendental over $\mathbb{Q}$, and the three structural statements that depend on the model in Section~\ref{sec:model}. \textbf{Conditional:} one deduction for CM elliptic curves, which takes Chudnovsky's lower bound and the torsor upper bound as input fields and does not prove Chudnovsky's theorem (Section~\ref{sec:cm}). \textbf{Retracted:} an earlier claim about Legendre quadruples (Section~\ref{sec:retraction}).
+\textbf{Scope.} This note reports on a Lean~4 package that is checked by Lean's kernel. It contains \emph{known classical results only}. It does \textbf{not} solve, and does not claim progress on, the Grothendieck period conjecture in general. What is proved is stated below, theorem by theorem, with the exact Lean statement and Lean name. \textbf{Proved outright:} Lindemann's theorem that $\pi$ is transcendental over $\mathbb{Q}$; the period conjecture for the Tate motive $\mathbb{Q}(-1)$ in the form that its period $\oint dz/z=2\pi i$ is transcendental; and three structural statements about the non-degenerate models of Section~\ref{sec:model}. \textbf{Conditional:} the period conjecture for CM elliptic curves, stated for the actual periods and quasi-periods of a lattice, and conditional on two named hypotheses, Chudnovsky's theorem and the CM upper bound, neither of which is proved (Section~\ref{sec:cm}). \textbf{Retracted:} an earlier claim about Legendre quadruples (Section~\ref{sec:retraction}).
 \end{scopebox}
 
 \begin{abstract}
-We describe a Lean~4/Mathlib package, certified at a fixed commit by Lean's kernel with only the standard axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The package contains a complete proof, with no hypotheses, of Lindemann's theorem \lean{transcendental_pi}: $\pi$ is transcendental over $\mathbb{Q}$. The transcendence of $\pi$ is exactly the content of the Grothendieck period conjecture for the Tate motive $\mathbb{Q}(-1)$ of $H^2(\mathbb{P}^1)$, a classical fact; the Lean theorem \lean{grothendieck_period_projective_line} is this statement. The package also proves the cohomological conjecture in an abstract model for $H^2(\mathbb{P}^1)$, for $H^0(\operatorname{Spec}\Qbar)$, and for direct sums. Finally it contains a \emph{conditional} deduction of the period conjecture for CM elliptic curves from André's torsor bound and Chudnovsky's lower bound; both are fields of a structure, and Chudnovsky's theorem is stated faithfully as the proposition \lean{ChudnovskyTheorem} but is not formalized. We state every theorem exactly as in Lean, explain what each does and does not say, and retract an earlier claim that every quadruple satisfying Legendre's relation has transcendence degree at least $2$: it is false, and we give a counterexample.
+We describe a Lean~4/Mathlib package, certified at a fixed commit by Lean's kernel with only the standard axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The package contains a complete proof, with no hypotheses, of Lindemann's theorem \lean{transcendental_pi}: $\pi$ is transcendental over $\mathbb{Q}$. From it the package deduces \lean{grothendieck_period_projective_line}: the period $\oint_{|z|=1}dz/z$ of the Tate motive $\mathbb{Q}(-1)$, computed in Lean to be $2\pi i$, is algebraically independent over $\mathbb{Q}$, which is the period conjecture for $\mathbb{Q}(-1)$ once the motive is identified with this period (a classical identification that is built into the definition, not formalized). The package also proves the cohomological conjecture in non-degenerate models for $H^2(\mathbb{P}^1)$ and $H^0(\operatorname{Spec}\Qbar)$, whose algebraic subspaces are proper, and for direct sums. Finally it proves the period conjecture for CM elliptic curves with algebraic invariants \emph{conditionally} on two named hypotheses, Chudnovsky's theorem \lean{ChudnovskyTheorem} and the upper bound \lean{CMPeriodUpperBound}; neither is formalized. We state every theorem exactly as in Lean, explain what each does and does not say, and retract an earlier claim that every quadruple satisfying Legendre's relation has transcendence degree at least $2$: it is false, and we give a counterexample.
 \end{abstract}
 \begin{mscblock}
 \textit{2020 Mathematics Subject Classification.} 11J81, 14F42, 68V20; 11J91, 14K22.\par
@@ -62,11 +62,11 @@ For a motive $M$ over $\Qbar\subset\mathbb{C}$, Grothendieck's period conjecture
 \paragraph{Results.} The Lean package \texttt{grothendieck-period-conjectures}~\cite{FrohmanRepo}, at the merge commit recorded in Section~\ref{sec:repro}, proves the following. Lean names are relative to the root namespace \lean{GrothendieckPeriod} unless written in full.
 \begin{itemize}
 \item \textbf{Lindemann's theorem}~\cite{Lindemann1882}: \lean{GrothendieckPeriod.PiTranscendence.transcendental_pi} $:$ \lean{Transcendental} $\mathbb{Q}$ \lean{Real.pi}, with no hypothesis (Theorem~\ref{thm:lindemann}). Mathlib at the pinned revision has only the analytic half of Lindemann--Weierstrass; the algebraic half is proved in the package.
-\item \lean{grothendieck_period_projective_line}: the period conjecture for the Tate motive $\mathbb{Q}(-1)$ of $H^2(\mathbb{P}^1)$, which is the transcendence of $\pi$ (Corollary~\ref{cor:p1}), proved outright.
-\item \lean{GPC_P1_H2}, \lean{GPC_SpecQBar_H0} and \lean{GPC.directSum}: the cohomological conjecture in the models of Section~\ref{sec:model}, proved outright. These are structural statements about the model, and they are easy.
+\item \lean{grothendieck_period_projective_line}: the period $\oint dz/z=2\pi i$ of the Tate motive $\mathbb{Q}(-1)$ of $H^2(\mathbb{P}^1)$ is algebraically independent over $\mathbb{Q}$ (Corollary~\ref{cor:p1}), proved outright from Lindemann's theorem.
+\item \lean{GPC_P1_H2}, \lean{GPC_SpecQBar_H0} and \lean{GPC.directSum}: the cohomological conjecture in the non-degenerate models of Section~\ref{sec:model}, proved outright. These are structural statements about the models, and they are elementary.
 \end{itemize}
 
-\paragraph{The one conditional result.} \lean{GPC_CM_elliptic_curve} is a deduction for CM elliptic curves from three input fields of a structure, namely André's torsor bound, the dimension $2$ of the motivic Galois group, and Chudnovsky's lower bound (Theorem~\ref{thm:cm}). Chudnovsky's theorem itself is stated faithfully as \lean{ChudnovskyTheorem} and is \emph{not} formalized: no theorem in the package proves it, and no theorem in the package depends on it.
+\paragraph{The one conditional result.} \lean{GPC_CM_elliptic_curve} states, for every lattice with algebraic invariants $g_2,g_3$ and complex multiplication, that its four periods and quasi-periods have transcendence degree exactly $2$ (Theorem~\ref{thm:cm}). It is conditional on two named hypotheses passed as explicit arguments: \lean{ChudnovskyTheorem} (the lower bound) and \lean{CMPeriodUpperBound} (the upper bound). Neither is formalized.
 
 \paragraph{Contents.} Section~\ref{sec:background} recalls the classical background, which is cited and not formalized. Section~\ref{sec:model} gives the Lean model and the structural theorems. Section~\ref{sec:lindemann} states and discusses Lindemann's theorem. Section~\ref{sec:cm} treats the conditional CM result. Section~\ref{sec:retraction} is the retraction and the list of corrections to earlier releases. Section~\ref{sec:meaning} says what kernel certification does and does not mean, and Section~\ref{sec:repro} records how to reproduce and what was verified.
 
@@ -79,11 +79,11 @@ Let $M$ be a motive over $\Qbar$ with de Rham and Betti realizations $H_{\mathrm
 The periods of $\mathbb{Q}(-1)$, equivalently of $H^2(\mathbb{P}^1)$, are generated by $2\pi i$, and $\Gmot(\mathbb{Q}(-1))=\mathbb{G}_m$ has dimension $1$. Since $\trdeg_{\mathbb{Q}}\mathbb{Q}(2\pi i)\le 1$ trivially, the conjecture for $\mathbb{Q}(-1)$ says exactly that $\pi$ is transcendental over $\mathbb{Q}$, which is Lindemann's theorem~\cite{Lindemann1882}.
 
 \subsection{CM elliptic curves}
-Let $E$ be an elliptic curve over $\Qbar$ with complex multiplication by an imaginary quadratic field $K$. The motivic Galois group of the motive of $H^1(E)$ is the torus $\mathrm{Res}_{K/\mathbb{Q}}\mathbb{G}_m$ of dimension $2$. Let $(\omega_1,\omega_2)$ be a basis of the period lattice, $\eta_1,\eta_2$ the quasi-periods of the Weierstrass $\zeta$-function, and $g_2,g_3\in\Qbar$ the invariants. Chudnovsky's theorem~\cite{Chudnovsky1980,Chudnovsky1984} gives $\trdeg_{\mathbb{Q}}\mathbb{Q}(\omega_1,\omega_2,\eta_1,\eta_2)\ge 2$ (in the form recorded as Corollary~5 of~\cite{Waldschmidt2014}, where it is deduced from Chudnovsky's 1976 theorem). Together with the torsor bound this gives equality in the CM case. The Lean deduction of Section~\ref{sec:cm} formalizes only the last step, the arithmetic that combines the two bounds.
+Let $E$ be an elliptic curve over $\Qbar$ with complex multiplication by an imaginary quadratic field $K$. The motivic Galois group of the motive of $H^1(E)$ is the torus $\mathrm{Res}_{K/\mathbb{Q}}\mathbb{G}_m$ of dimension $2$. Let $(\omega_1,\omega_2)$ be a basis of the period lattice, $\eta_1,\eta_2$ the quasi-periods of the Weierstrass $\zeta$-function, and $g_2,g_3\in\Qbar$ the invariants. Chudnovsky's theorem~\cite{Chudnovsky1980,Chudnovsky1984} gives $\trdeg_{\mathbb{Q}}\mathbb{Q}(\omega_1,\omega_2,\eta_1,\eta_2)\ge 2$ (in the form recorded as Corollary~5 of~\cite{Waldschmidt2014}, where it is deduced from Chudnovsky's 1976 theorem). Together with the torsor bound this gives equality in the CM case. In Section~\ref{sec:cm} both bounds are named hypotheses about the actual periods; the Lean theorem combines them, and Legendre's relation for these periods is proved.
 
 \section{The Lean model and the structural theorems}\label{sec:model}
 
-The package builds on Lean~4~\cite{LeanCADE} and Mathlib~\cite{Mathlib2020}. All declarations are in the namespace \lean{GrothendieckPeriod}. The six modules that are built are \lean{GPC} (the model, Section~\ref{sec:model}), \lean{PiTranscendental} (Section~\ref{sec:lindemann}), \lean{TateMotive}, \lean{DirectSum}, \lean{ClassicalBounds} (Section~\ref{sec:cm}) and the root \lean{GrothendieckPeriod}; \lean{AxiomCheck} is run by CI. The modules \lean{TensorProduct}, \lean{PeriodTorsor} and \lean{Tannakian} are named in older commit messages and in the README module table but were never committed; they are not part of this note.
+The package builds on Lean~4~\cite{LeanCADE} and Mathlib~\cite{Mathlib2020}. All declarations are in the namespace \lean{GrothendieckPeriod}. The modules that are built are \lean{GPC} (the model, Section~\ref{sec:model}), \lean{PiTranscendental} (Section~\ref{sec:lindemann}), \lean{TateMotive}, \lean{DirectSum}, \lean{ClassicalBounds} (Section~\ref{sec:cm}), the stage-1 modules \lean{EllipticZeta}, \lean{EllipticQuasiPeriod} and \lean{EllipticLegendre} (the Weierstrass $\zeta$-function, quasi-periodicity and Legendre's relation), \lean{Semantics} (the Truth Gate lock) and the root \lean{GrothendieckPeriod}; \lean{AxiomCheck} is run by CI. The modules \lean{TensorProduct}, \lean{PeriodTorsor} and \lean{Tannakian} are named in older commit messages and in the README module table but were never committed; they are not part of this note.
 
 \subsection{The abstract cohomological model}
 The model is the following structure. It is a record of data, not a construction from algebraic geometry: a user supplies the two cohomology groups, the period pairing, and the subspace of algebraic classes.
@@ -113,7 +113,7 @@ def GPC {k : ℕ} (X : VarietyCohomology k) : Prop :=
 Thus \lean{GPC} $X$ says that every class with rational normalized periods lies in the given subspace \lean{algebraicCycleSubspace}. The field \lean{cycle_periods_rational} says the converse. The subspace is an \emph{input} of the structure: nothing in Lean says that it is the space of cycle classes of any variety.
 
 \subsection{Concrete models and the three structural theorems}
-For $H^2(\mathbb{P}^1)$ the package defines a concrete instance on $\mathbb{Q}\times\mathbb{Q}$ with pairing $(\gamma,\alpha)\mapsto\gamma\alpha\cdot 2\pi i$ and \lean{algebraicCycleSubspace} equal to the whole space $\top$ (every class is a rational multiple of the hyperplane class). The instance is \lean{P1_H2 : VarietyCohomology 1} in \lean{TateMotive}, and the pairing is \lean{tatePeriodPairing}.
+For $H^2(\mathbb{P}^1)$ the package defines a non-degenerate instance: the de Rham space is $\mathbb{C}$ (complex coefficients, the class $1$ being the hyperplane class normalized to have period $2\pi i$), the Betti space is $\mathbb{Q}$, the pairing is $(\gamma,\alpha)\mapsto\gamma\alpha\cdot 2\pi i$, and \lean{algebraicCycleSubspace} is the $\mathbb{Q}$-span of the hyperplane class $1$, a proper subspace (\lean{P1_H2_algebraicCycleSubspace_ne_top}: $i$ is not in it). The instance is \lean{P1_H2 : VarietyCohomology 1} in \lean{TateMotive}, and the pairing is \lean{tatePeriodPairing}.
 \begin{theorem}[\lean{GPC_P1_H2}]\label{thm:gpcp1}
 In Lean:
 \begin{leanblock}
@@ -121,7 +121,7 @@ theorem GPC_P1_H2 : GPC P1_H2
 \end{leanblock}
 \end{theorem}
 \begin{theorem}[\lean{GPC_SpecQBar_H0}]\label{thm:gpcpt}
-For the instance \lean{SpecQBar_H0 : VarietyCohomology 0} modelling $H^0(\operatorname{Spec}\Qbar)$ (pairing $(\gamma,\alpha)\mapsto\gamma\alpha$, again with $\top$ as the subspace of algebraic classes), in Lean:
+For the instance \lean{SpecQBar_H0 : VarietyCohomology 0} modelling $H^0(\operatorname{Spec}\Qbar)$ (de Rham space $\mathbb{C}$, Betti space $\mathbb{Q}$, pairing $(\gamma,\alpha)\mapsto\gamma\alpha$, and the $\mathbb{Q}$-span of the fundamental class $1$ as the proper subspace of algebraic classes), in Lean:
 \begin{leanblock}
 theorem GPC_SpecQBar_H0 : GPC SpecQBar_H0
 \end{leanblock}
@@ -134,7 +134,7 @@ theorem GPC.directSum {k : ℕ} {X Y : VarietyCohomology k}
 \end{leanblock}
 \end{theorem}
 \begin{remark}\label{rem:trivial}
-These three theorems are proved by unfolding definitions; the first two hold because the algebraic subspace was chosen to be $\top$, and the third is componentwise. They are correct statements about the models and no more. They do not use the transcendence of $\pi$ and they are not deep. The additional theorems \lean{cycle_iff_rational_periods}, \lean{P1_H2_cycle_iff_rational_periods} and \lean{HasRationalPeriods.pullback} (functoriality under a \lean{CohomologyHom}) are of the same kind.
+In the first two theorems a class whose periods are rational (multiples of $(2\pi i)^k$) is shown to be a rational multiple of the generator, by cancelling the nonzero number $(2\pi i)^k$, and the third is componentwise. They are correct statements about the models and no more. They do not use the transcendence of $\pi$ and they are not deep: the Bost--Charles conjecture for $\mathbb{P}^1$ and for a point is elementary. In an earlier version the algebraic subspace of both models was the whole space $\top$, which made the first two theorems true for a trivial reason; that degenerate model has been replaced. The additional theorems \lean{cycle_iff_rational_periods}, \lean{P1_H2_cycle_iff_rational_periods} and \lean{HasRationalPeriods.pullback} (functoriality under a \lean{CohomologyHom}) are of the same kind.
 \end{remark}
 
 \section{Lindemann's theorem and the Tate motive}\label{sec:lindemann}
@@ -153,19 +153,65 @@ This is a complete proof with no hypothesis; the kernel certificate lists exactl
 Then $\pi$ algebraic would make $\alpha=\pi i$ algebraic with $1+e^{\pi i}=0$. The analytic estimate is taken from Mathlib. The Mathlib revision pinned by the package (Section~\ref{sec:repro}) contains the file for the analytic part (\texttt{Mathlib/NumberTheory/Transcendental/Lindemann/AnalyticalPart.lean}) and no theorem stating that $\pi$ is transcendental (the file \texttt{Lindemann/Basic.lean} is absent at that revision, and a search of the revision's \texttt{Mathlib} tree for \texttt{transcendental\_pi} finds nothing). Mathlib's later development branch has since added the full Lindemann--Weierstrass theorem, including \texttt{Real.transcendental\_pi} (Mathlib pull request \#28013); the proof in this package is independent of it and uses only the pinned revision.
 
 \begin{corollary}[\lean{grothendieck_period_projective_line}]\label{cor:p1}
-The period conjecture for the Tate motive $\mathbb{Q}(-1)$ of $H^2(\mathbb{P}^1)$ holds. In Lean the statement is exactly the following, proved by \lean{lindemannPiTranscendental}, which is \lean{transcendental_pi} unfolded:
+The period conjecture for the Tate motive $\mathbb{Q}(-1)$ of $H^2(\mathbb{P}^1)$ holds: the period $\oint_{|z|=1}dz/z$ of $\mathbb{Q}(-1)$ is algebraically independent over $\mathbb{Q}$. In Lean:
 \begin{leanblock}
-theorem grothendieck_period_projective_line : Transcendental ℚ Real.pi
+theorem grothendieck_period_projective_line : TateMotivePeriodConjecture
+\end{leanblock}
+where
+\begin{leanblock}
+noncomputable def tatePeriod : ℂ := circleIntegral (fun z : ℂ => z⁻¹) 0 1
+\end{leanblock}
+\begin{leanblock}
+def TateMotivePeriodConjecture : Prop :=
+  AlgebraicIndependent ℚ (fun _ : Fin 1 => tatePeriod)
 \end{leanblock}
 \end{corollary}
 \begin{remark}
-The Lean statement is the transcendence of $\pi$. Its identification with the period conjecture for $\mathbb{Q}(-1)$ is the argument of Section~\ref{sec:background}, which is classical and is not formalized: Lean does not contain the motive $\mathbb{Q}(-1)$ or its Galois group. Since the proposition \lean{LindemannPiTranscendental} is defined as \lean{Transcendental} $\mathbb{Q}$ \lean{Real.pi}, the Lean theorems \lean{lindemannPiTranscendental}, \lean{grothendieck_period_projective_line} and \lean{transcendental_pi} are one statement under three names.
+The Lean statement is that the period $\oint_{|z|=1}dz/z$ is transcendental over $\mathbb{Q}$, written as the algebraic independence of the one-element family. The proof computes the period, \lean{tatePeriod_eq} $:$ \lean{tatePeriod = 2 * Real.pi * Complex.I}, and deduces the transcendence of $2\pi i$ from Theorem~\ref{thm:lindemann} (if $2\pi i$ were algebraic, so would be $\pi=2\pi i\cdot i\cdot(-1/2)$). It is therefore a different statement from \lean{transcendental_pi}, and it uses it. What is not formalized is the identification of the motive $\mathbb{Q}(-1)$ with this period and of its motivic Galois group with $\mathbb{G}_m$, of dimension $1$ (Section~\ref{sec:background}): Lean does not contain motives, and these identifications are the definition of \lean{TateMotivePeriodConjecture}, not a hypothesis of any theorem. In an earlier version the corollary was stated as \lean{Transcendental} $\mathbb{Q}$ \lean{Real.pi}, that is, Lindemann's theorem under another name.
 \end{remark}
 
-\section{The conditional CM elliptic curve deduction}\label{sec:cm}
+\section{The conditional CM elliptic curve theorem}\label{sec:cm}
 
-\subsection{The structures}
-The torsor bound and the Galois group data enter through the following structure. Its three fields are inputs; the structure is a reconstruction that records only what the deduction uses (a \lean{Tannakian} module that once held such an interface was never committed).
+\subsection{The statement}
+The package works with Mathlib's \lean{PeriodPair}: a pair $(\omega_1,\omega_2)$ of $\mathbb{R}$-linearly independent complex numbers, its lattice, and its invariants \lean{PeriodPair.g₂} $=60\,G_4$ and \lean{PeriodPair.g₃} $=140\,G_6$. The quasi-periods and the four-tuple of periods \lean{periodTuple} are defined in Section~\ref{sec:chud} below. Complex multiplication is a definition, not a hypothesis:
+\begin{leanblock}
+def HasComplexMultiplication (L : PeriodPair) : Prop :=
+  ∃ a b c : ℤ, a ≠ 0 ∧ (a : ℂ) * (L.ω₂ / L.ω₁) ^ 2 + (b : ℂ) * (L.ω₂ / L.ω₁) + (c : ℂ) = 0
+\end{leanblock}
+The period conjecture for $H^1$ of the elliptic curve, with motivic Galois group of dimension $d$, is written as follows (for a finite family, the largest size of an algebraically independent subfamily is the transcendence degree):
+\begin{leanblock}
+def EllipticPeriodConjecture (L : PeriodPair) (d : ℕ) : Prop :=
+  HasAlgebraicallyIndependentSubset (periodTuple L) d ∧
+    ¬ HasAlgebraicallyIndependentSubset (periodTuple L) (d + 1)
+\end{leanblock}
+The upper bound is a named hypothesis:
+\begin{hyp}[\lean{CMPeriodUpperBound}; named, not formalized]\label{hyp:upper}
+In Lean:
+\begin{leanblock}
+def CMPeriodUpperBound : Prop :=
+  ∀ L : PeriodPair, IsAlgebraic ℚ L.g₂ → IsAlgebraic ℚ L.g₃ → HasComplexMultiplication L →
+    ¬ HasAlgebraicallyIndependentSubset (periodTuple L) 3
+\end{leanblock}
+\end{hyp}
+\begin{theorem}[\lean{GPC_CM_elliptic_curve}; conditional]\label{thm:cm}
+In Lean:
+\begin{leanblock}
+theorem GPC_CM_elliptic_curve (L : PeriodPair) (hg₂ : IsAlgebraic ℚ L.g₂)
+    (hg₃ : IsAlgebraic ℚ L.g₃) (hCM : HasComplexMultiplication L)
+    (hChud : ChudnovskyTheorem) (hUpper : CMPeriodUpperBound) :
+    EllipticPeriodConjecture L 2
+\end{leanblock}
+\end{theorem}
+\begin{remark}[Exactly what this is conditional on]\label{rem:cmcond}
+For every lattice with algebraic $g_2,g_3$ and complex multiplication, the theorem concludes that some two of $\omega_1,\omega_2,\eta_1,\eta_2$ are algebraically independent over $\mathbb{Q}$ and no three are. It takes two named hypotheses as explicit arguments:
+\begin{enumerate}[label=(H\arabic*)]
+\item \lean{ChudnovskyTheorem} (Hypothesis~\ref{hyp:chud}): for every lattice with algebraic invariants, two of the four periods are algebraically independent. This is Chudnovsky's theorem; it is not proved in the package.
+\item \lean{CMPeriodUpperBound} (Hypothesis~\ref{hyp:upper}): for every lattice with algebraic invariants and complex multiplication, no three of the four periods are algebraically independent. This is the torsor bound for the CM torus of dimension $2$; it is not proved in the package.
+\end{enumerate}
+The Lean proof only combines (H1) and (H2). The theorem is therefore \emph{not} a proof of the CM case of the period conjecture; it is that case, reduced to two named statements of the literature, about the actual periods of the lattice. What is proved about these periods is Legendre's relation, \lean{periodTuple_legendre}: $\eta_1\omega_2-\eta_2\omega_1=2\pi i$ when $\operatorname{Im}(\omega_2/\omega_1)>0$, so $2\pi i$ lies in the field they generate.
+\end{remark}
+
+\paragraph{The earlier deduction in $\mathbb{N}$.} An earlier version stated \lean{GPC_CM_elliptic_curve} for an element of a structure \lean{CMEllipticMotiveData} whose fields were natural numbers \lean{trdegOverQ} and \lean{galoisDim} with three inputs, tied to no periods. That arithmetic step (from $a\le b$, $b=2$ and $2\le a$ conclude $a=b$) is kept, under the name \lean{CMEllipticMotiveData.trdeg_eq_galoisDim}, and is not a statement about elliptic curves.
 \begin{leanblock}
 structure MotivicPeriodData where
   trdegOverQ : ℕ
@@ -173,33 +219,12 @@ structure MotivicPeriodData where
   trdeg_le_galoisDim : trdegOverQ ≤ galoisDim
 \end{leanblock}
 \begin{leanblock}
-def GrothendieckPeriodConjecture (M : MotivicPeriodData) : Prop :=
-  M.trdegOverQ = M.galoisDim
-\end{leanblock}
-The CM data adds two more inputs.
-\begin{leanblock}
 structure CMEllipticMotiveData extends MotivicPeriodData where
   cm_galois_dim : galoisDim = 2
   chudnovsky_lower_bound : 2 ≤ trdegOverQ
 \end{leanblock}
-\begin{theorem}[\lean{GPC_CM_elliptic_curve}; conditional]\label{thm:cm}
-In Lean:
-\begin{leanblock}
-theorem GPC_CM_elliptic_curve (E : CMEllipticMotiveData) :
-    GrothendieckPeriodConjecture E.toMotivicPeriodData
-\end{leanblock}
-\end{theorem}
-\begin{remark}[Exactly what this is conditional on]\label{rem:cmcond}
-The theorem takes an element \lean{E} of \lean{CMEllipticMotiveData}. Its three hypotheses are the three fields:
-\begin{enumerate}[label=(H\arabic*)]
-\item \lean{MotivicPeriodData.trdeg_le_galoisDim}: $\texttt{trdegOverQ}\le\texttt{galoisDim}$. This is André's torsor bound; it is an input.
-\item \lean{CMEllipticMotiveData.cm_galois_dim}: $\texttt{galoisDim}=2$. This is the dimension of the motivic Galois group of a CM elliptic curve; it is an input.
-\item \lean{CMEllipticMotiveData.chudnovsky_lower_bound}: $2\le\texttt{trdegOverQ}$. This is Chudnovsky's lower bound; it is an input.
-\end{enumerate}
-The Lean proof is arithmetic in $\mathbb{N}$: from $a\le b$, $b=2$ and $2\le a$ it concludes $a=b$. The numbers \lean{trdegOverQ} and \lean{galoisDim} are plain natural numbers; nothing in Lean connects them to the periods of any elliptic curve, to \lean{periodTuple}, or to a motive. In particular no theorem in the package derives (H3) from \lean{ChudnovskyTheorem}, and none derives (H1). The CI audit reports that \lean{GPC_CM_elliptic_curve} depends on no axioms at all, which reflects that it is pure arithmetic on its hypotheses.
-\end{remark}
 
-\subsection{Chudnovsky's theorem is stated, not proved}
+\subsection{Chudnovsky's theorem is stated, not proved}\label{sec:chud}
 The package states Chudnovsky's theorem for lattices with algebraic invariants, using Mathlib's \lean{PeriodPair}, its lattice and its invariants \lean{PeriodPair.g₂} $=60\,G_4$ and \lean{PeriodPair.g₃} $=140\,G_6$. The Weierstrass $\zeta$-function and quasi-periods are defined in the package:
 \begin{leanblock}
 noncomputable def weierstrassZeta (L : PeriodPair) (z : ℂ) : ℂ :=
@@ -228,7 +253,7 @@ def ChudnovskyTheorem : Prop :=
     HasAlgebraicallyIndependentSubset (periodTuple L) 2
 \end{leanblock}
 \end{hyp}
-This is a definition of a proposition. It is the statement of a theorem of the literature~\cite{Chudnovsky1980,Chudnovsky1984,Waldschmidt2014}; the package does not prove it, and no theorem in the package assumes it. A proof needs the Weierstrass $\zeta$- and $\sigma$-functions with their quasi-periodicity, Legendre's relation, and a Schneider--Lang-type auxiliary-function argument with multiplicity estimates; none of this is in Mathlib at the pinned revision. Two further caveats concern definitions, not the statement. First, \lean{weierstrassZeta} is defined with the Lean sum \texttt{tsum}, which returns $0$ when the family is not summable; summability of the series, and the quasi-periodicity $\zeta(z+\omega_i)=\zeta(z)+\eta_i$, are classical but are not proved in the package. Second, the faithfulness of \lean{ChudnovskyTheorem} to the literature was checked by reading, not by machine.
+This is a definition of a proposition. It is the statement of a theorem of the literature~\cite{Chudnovsky1980,Chudnovsky1984,Waldschmidt2014}; the package does not prove it, and the only theorem that uses it is \lean{GPC_CM_elliptic_curve}, which takes it as an explicit hypothesis. The stage-1 modules prove the convergence of the $\zeta$-series, its quasi-periodicity $\zeta(z+\omega_i)=\zeta(z)+\eta_i$ and Legendre's relation; \lean{quasiPeriod₁_eq_eta₁} and \lean{quasiPeriod₂_eq_eta₂} identify the quasi-periods above with those of stage 1. A proof of \lean{ChudnovskyTheorem} would further need the $\sigma$-function and a Schneider--Lang-type auxiliary-function argument with multiplicity estimates, which are not in the package or in Mathlib at the pinned revision. The faithfulness of \lean{ChudnovskyTheorem} to the literature was checked by reading, not by machine.
 
 The older hypothesis on one abstract quadruple is also in the package:
 \begin{leanblock}
@@ -270,14 +295,15 @@ The current package replaces the false statement by two correct ones: the hypoth
 
 \subsection{Other corrections}
 \begin{itemize}
-\item \textbf{CM deduction.} Earlier docstrings and the README module table described the CM deduction as proved without hypotheses. That description is withdrawn. The theorem is conditional on (H1)--(H3) of Remark~\ref{rem:cmcond}.
+\item \textbf{CM deduction.} Earlier docstrings and the README module table described the CM deduction as proved without hypotheses. That description is withdrawn. The theorem is now stated for the actual periods of a lattice and is conditional on (H1) and (H2) of Remark~\ref{rem:cmcond}.
+\item \textbf{Review fixes (pull request \#7).} The corollary for $\mathbb{Q}(-1)$ was \lean{transcendental_pi} under another name and is now the transcendence of the period $\oint dz/z$; the models for $H^2(\mathbb{P}^1)$ and $H^0(\operatorname{Spec}\Qbar)$ had algebraic subspace $\top$ and are now non-degenerate; the CM theorem was arithmetic in $\mathbb{N}$ and is now about periods, with named hypotheses.
 \item \textbf{\texttt{sorry}.} Before the commit that removed them, \lean{grothendieck_period_projective_line} and \lean{chudnovsky_elliptic_periods} were proved by \texttt{sorry}. The first is now proved in full. The second was replaced as described above.
 \item \textbf{Missing modules.} The Zenodo record of the earlier package (DOI \doi{10.5281/zenodo.24575822}, dated 27 November 2026) describes tensor products, period torsors and a Tannakian formulation. The modules \lean{TensorProduct}, \lean{PeriodTorsor} and \lean{Tannakian} are not in the repository at the commit of this note. Their content is not part of what is claimed here.
 \item \textbf{\lean{MotivicPeriodData}.} It is a reconstruction of the interface that the missing \lean{Tannakian} module was meant to provide, restricted to what the deduction uses. Its fields are inputs and are not proved claims.
 \end{itemize}
 
 \section{What kernel certification does and does not mean}\label{sec:meaning}
-Lean's kernel has accepted every proof in the package, an external checker has replayed every module, and the axiom audit shows only the three standard axioms. That settles that each theorem follows from its Lean statement. It does not settle that a Lean statement says what its informal name says. For \lean{transcendental_pi} there is no gap: the statement is \lean{Transcendental} $\mathbb{Q}$ \lean{Real.pi}. For the models, the gap is the identification of the model with the geometry (Remark~\ref{rem:trivial}). For the CM deduction, the gap is complete: nothing but arithmetic is proved (Remark~\ref{rem:cmcond}). Readers should therefore read the Lean statements printed in this note, not their informal names.
+Lean's kernel has accepted every proof in the package, an external checker has replayed every module, and the axiom audit shows only the three standard axioms. That settles that each theorem follows from its Lean statement. It does not settle that a Lean statement says what its informal name says. For \lean{transcendental_pi} there is no gap: the statement is \lean{Transcendental} $\mathbb{Q}$ \lean{Real.pi}. For \lean{grothendieck_period_projective_line}, the gap is the identification of $\mathbb{Q}(-1)$ with its period $\oint dz/z$. For the models, the gap is the identification of the model with the geometry (Remark~\ref{rem:trivial}). For the CM theorem, the statement is about actual periods, but its two hypotheses are not proved (Remark~\ref{rem:cmcond}). Readers should therefore read the Lean statements printed in this note, not their informal names.
 
 \section{Reproducibility and verification record}\label{sec:repro}
 
@@ -302,11 +328,13 @@ lake exe cache get && lake build
 \end{Verbatim}
 \noindent The CI certificate also scans every tracked \texttt{.lean} file and the build log for \texttt{sorry}, \texttt{admit}, \texttt{native\_decide} and \texttt{axiom} declarations, prints the axioms of every declaration, and replays each module with Lean's external checker.
 
+\noindent\textbf{Note.} The table and the figures below refer to merge commit \texttt{4cb10f2}. The statements of Corollary~\ref{cor:p1}, Theorems~\ref{thm:gpcp1}, \ref{thm:gpcpt} and~\ref{thm:cm} were revised afterwards (review fixes, pull request \#7) and the Lean blocks of this note are generated from the revised source; the record will be refreshed with the certificate of the revised merge.
+
 \paragraph{Figures, and how each was confirmed.} Each figure below was read from the certificate artifact of run 48276236809 (downloaded with \texttt{gh run download}) and the run logs, and, where noted, recounted from the source.
 \begin{itemize}
 \item \textbf{37 audited theorems in 5 modules.} The line \texttt{AUDIT PASS: 37 theorems in 5 modules depend only on propext, Classical.choice, Quot.sound (or on no axioms)} appears in the log and in \texttt{axioms.txt}. Of the 37 audited declarations, 14 are written \texttt{theorem} in the source (recounted from the source). The other 23 are declarations that Lean generates for the structures and definitions, namely field projections, constructor injectivity and \texttt{sizeOf} lemmas and equation lemmas. The audited set contains all the named theorems of this note.
 \item \textbf{0 \texttt{sorry}.} The scan reports \texttt{Scanned 7 tracked .lean files \dots RESULT: 0 hits}, and the build log has no sorry warnings.
-\item \textbf{Axioms.} Every audited declaration depends on a subset of \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}; \lean{GPC_CM_elliptic_curve} depends on none.
+\item \textbf{Axioms.} Every audited declaration depends on a subset of \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound} (at \texttt{4cb10f2}, the earlier \lean{GPC_CM_elliptic_curve} depended on none).
 \item \textbf{Replay.} \texttt{RESULT: 6 of 6 modules replayed through the kernel, 0 failures} (the checker shipped with Lean 4.36.0).
 \item \textbf{Build.} \texttt{Build completed successfully (18262 jobs)} in both runs.
 \end{itemize}

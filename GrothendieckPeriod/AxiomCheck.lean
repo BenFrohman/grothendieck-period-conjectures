@@ -24,3 +24,9 @@ propext, Classical.choice, Quot.sound) without sorryAx.
 #print axioms GrothendieckPeriod.GPC_CM_elliptic_curve
 #print axioms GrothendieckPeriod.PiTranscendence.transcendental_pi
 #print axioms GrothendieckPeriod.lindemannPiTranscendental
+#print axioms GrothendieckPeriod.tatePeriod_eq
+#print axioms GrothendieckPeriod.transcendental_tatePeriod
+#print axioms GrothendieckPeriod.P1_H2_algebraicCycleSubspace_ne_top
+#print axioms GrothendieckPeriod.SpecQBar_H0_algebraicCycleSubspace_ne_top
+#print axioms GrothendieckPeriod.CMEllipticMotiveData.trdeg_eq_galoisDim
+#print axioms GrothendieckPeriod.periodTuple_legendre
