@@ -9,6 +9,7 @@ import GrothendieckPeriod.TateMotive
 import GrothendieckPeriod.DirectSum
 import GrothendieckPeriod.ClassicalBounds
 import GrothendieckPeriod.EllipticZeta
+import GrothendieckPeriod.EllipticQuasiPeriod
 
 /-!
 # GrothendieckPeriod
