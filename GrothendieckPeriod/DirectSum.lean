@@ -6,6 +6,7 @@ Authors: Benjamin Stanley Frohman
 
 import GrothendieckPeriod.GPC
 import Mathlib.LinearAlgebra.Prod
+import Mathlib.Tactic.Ring
 
 /-!
 # Point Cohomology GPC⁰(Spec Q̄) and Direct Sums
@@ -24,7 +25,7 @@ This module provides:
 namespace GrothendieckPeriod
 
 /-- The trivial period pairing (γ, α) ↦ γ * α on ℚ × ℚ → ℂ for H⁰(Spec Q̄). -/
-noncomputable def pointPeriodPairing : ℚ →ₑ[ℚ] ℚ →ₑ[ℚ] ℂ where
+noncomputable def pointPeriodPairing : ℚ →ₗ[ℚ] ℚ →ₗ[ℚ] ℂ where
   toFun γ :=
     { toFun := fun α => (γ : ℂ) * (α : ℂ)
       map_add' := fun α₁ α₂ => by push_cast; ring

@@ -8,6 +8,7 @@ import Mathlib.Algebra.Module.LinearMap.Basic
 import Mathlib.Data.Complex.Basic
 import Mathlib.Data.Rat.Cast.Defs
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.RingTheory.Algebraic.Defs
 
 /-!
 # GrothendieckPeriod.GPC
@@ -30,7 +31,7 @@ structure VarietyCohomology (k : ℕ) where
   [addCommGroup_Betti : AddCommGroup H_Betti]
   [module_Betti : Module ℚ H_Betti]
   /-- The period pairing ∫_γ α ∈ ℂ -/
-  periodPairing : H_Betti →ₑ[ℚ] H_dR →ₑ[ℚ] ℂ
+  periodPairing : H_Betti →ₗ[ℚ] H_dR →ₗ[ℚ] ℂ
   /-- Rational algebraic cycle classes CH^k(X)_ℚ → H^{2k}_{dR}(X / \overline{Q}) -/
   algebraicCycleSubspace : Submodule ℚ H_dR
   /-- Every algebraic cycle has rational periods after dividing by (2πi)^k -/

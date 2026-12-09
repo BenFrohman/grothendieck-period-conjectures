@@ -6,6 +6,7 @@ Authors: Benjamin Stanley Frohman
 
 import GrothendieckPeriod.GPC
 import Mathlib.LinearAlgebra.Span.Basic
+import Mathlib.Tactic.Ring
 
 /-!
 # Unconditional Proof of GPC¹(ℙ¹) and Functoriality
@@ -24,7 +25,7 @@ namespace GrothendieckPeriod
 
 /-- The period pairing (γ, α) ↦ γ * α * (2πi) on ℚ × ℚ → ℂ,
 bilinear over ℚ. -/
-noncomputable def tatePeriodPairing : ℚ →ₓ[ℚ] ℚ →ₓ[ℚ] ℂ where
+noncomputable def tatePeriodPairing : ℚ →ₗ[ℚ] ℚ →ₗ[ℚ] ℂ where
   toFun γ :=
     { toFun := fun α => (γ : ℂ) * (α : ℂ) * (2 * Real.pi * Complex.I)
       map_add' := fun α₁ α₂ => by
@@ -76,8 +77,8 @@ theorem P1_H2_cycle_iff_rational_periods (α : P1_H2.H_dR) :
 /-- A morphism of cohomological realizations compatible with the period pairing
 (for instance, induced by a morphism of smooth projective varieties f : X → Y). -/
 structure CohomologyHom {k : ℕ} (X Y : VarietyCohomology k) where
-  pullback_dR : Y.H_dR →ₓ[ℚ] X.H_dR
-  pushforward_Betti : X.H_Betti →ₓ[ℚ] Y.H_Betti
+  pullback_dR : Y.H_dR →ₗ[ℚ] X.H_dR
+  pushforward_Betti : X.H_Betti →ₗ[ℚ] Y.H_Betti
   /-- Adjunction / projection formula: ∫_γ f*α = ∫_{f_* γ} α -/
   pairing_compat :
     ∀ (γ : X.H_Betti) (α : Y.H_dR),
