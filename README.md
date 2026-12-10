@@ -1,6 +1,6 @@
 # Grothendieck Period Conjectures in Lean 4
 
-[![Kernel certificate](https://github.com/BenFrohman/grothendieck-period-conjectures/actions/workflows/kernel-certificate.yml/badge.svg?branch=main)](https://github.com/BenFrohman/grothendieck-period-conjectures/actions/workflows/kernel-certificate.yml) [![Lean header](https://github.com/BenFrohman/grothendieck-period-conjectures/actions/workflows/lean-header.yml/badge.svg?branch=main)](https://github.com/BenFrohman/grothendieck-period-conjectures/actions/workflows/lean-header.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24575822.svg)](https://doi.org/10.5281/zenodo.24575822) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+[![Kernel certificate](https://github.com/BenFrohman/grothendieck-period-conjectures/actions/workflows/kernel-certificate.yml/badge.svg?branch=main)](https://github.com/BenFrohman/grothendieck-period-conjectures/actions/workflows/kernel-certificate.yml) [![Lean header](https://github.com/BenFrohman/grothendieck-period-conjectures/actions/workflows/lean-header.yml/badge.svg?branch=main)](https://github.com/BenFrohman/grothendieck-period-conjectures/actions/workflows/lean-header.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25024471.svg)](https://doi.org/10.5281/zenodo.25024471) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
 Formalization in **Lean 4** (v4.36.0) and **Mathlib** of a cohomological model of **Bost–Charles's $\mathrm{GPC}^k(X)$**, a complete proof of **Lindemann's theorem** and of the transcendence of the period `∮ dz/z = 2πi` of the Tate motive ℚ(−1), and a *conditional* statement of the period conjecture for CM elliptic curves (conditional on two named hypotheses that are **not proved**). The **Grothendieck period conjecture is not proved here**, in general or for any motive beyond what is listed below.
 
@@ -67,3 +67,9 @@ Accepted axioms: `propext`, `Classical.choice`, `Quot.sound` only.
 Lean code: Apache License 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). Papers: CC BY 4.0.
 
 Copyright (c) 2026 Benjamin Stanley Frohman ([ORCID 0009-0006-7068-3718](https://orcid.org/0009-0006-7068-3718)), Independent Researcher, Texas, United States.
+
+## Zenodo records: current versions
+
+Zenodo records cited above or linking to this repository, with their concept DOI and the current version on Zenodo. Version DOIs cited elsewhere in this README for a specific earlier version are left as they were.
+
+- Lindemann's Theorem and Classical Special Cases of the Grothendieck Period Conjecture in Lean 4: ℙ¹, the Tate Motive ℚ(−1), and a Conditional CM Elliptic Curve Theorem: concept DOI (all versions) [10.5281/zenodo.25019258](https://doi.org/10.5281/zenodo.25019258); current version (2026-12-09) [10.5281/zenodo.25019259](https://doi.org/10.5281/zenodo.25019259).

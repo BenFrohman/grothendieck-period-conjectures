@@ -11,3 +11,10 @@ authors:
 license: Apache-2.0
 repository-code: "https://github.com/BenFrohman/grothendieck-period-conjectures"
 url: "https://github.com/BenFrohman/grothendieck-period-conjectures"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25019258
+    description: "Zenodo concept DOI (all versions): Lindemann's Theorem and Classical Special Cases of the Grothendieck Period Conjecture in Lean 4: ℙ¹, the Tate Motive ℚ(−1), and a Conditional CM Elliptic Curve Theorem"
+  - type: doi
+    value: 10.5281/zenodo.25019259
+    description: "Zenodo current version (2026-12-09): Lindemann's Theorem and Classical Special Cases of the Grothendieck Period Conjecture in Lean 4: ℙ¹, the Tate Motive ℚ(−1), and a Conditional CM Elliptic Curve Theorem"
