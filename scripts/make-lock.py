@@ -74,10 +74,16 @@ lock = {
     "semantics": SEM_PATH,
     "generatedAtCommit": commit,
     "approval": {
-        "status": "PENDING AUTHOR APPROVAL",
+        "status": "APPROVED",
         "approver": "Benjamin Stanley Frohman (ORCID 0009-0006-7068-3718)",
-        "note": "Every paper_claim transcription awaits the author's sign-off (TRUTH_GATE.md). The kernel "
-                "certifies only that the Lean development inhabits the locked, independently transcribed statements.",
+        "approvedBy": "Benjamin Stanley Frohman",
+        "approvedAt": "2026-12-09 21:20 CT",
+        "quote": "approve both",
+        "scope": "All 11 lock entries (lindemann, p1, gpcp1, gpcpt, dsum, cm, tateperiod, legendre, natstep, p1top, pttop): the paper_claim transcriptions in GrothendieckPeriod/Semantics.lean",
+        "note": "Approved by Benjamin Stanley Frohman in chat on 2026-12-09 at 21:20 CT (\"approve both\"). "
+                "The approval covers the transcriptions only: the kernel certifies that the Lean development inhabits the "
+                "locked, independently transcribed statements; it cannot check that a transcription says what the author meant. "
+                "No statement, quote, paper_claim or hash changed when this approval was recorded.",
     },
     "standard_axioms": ["propext", "Classical.choice", "Quot.sound"],
     "paper": {"path": PAPER, "sha256": sha(open(PAPER, "rb").read()),
