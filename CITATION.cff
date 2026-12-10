@@ -21,3 +21,9 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.25062313
     description: "Zenodo previous version v1.0.1 (2026-12-10): Lindemann's Theorem and Classical Special Cases of the Grothendieck Period Conjecture in Lean 4: ℙ¹, the Tate Motive ℚ(−1), and a Conditional CM Elliptic Curve Theorem"
+  - type: doi
+    value: 10.5281/zenodo.25069767
+    description: "Zenodo current version v2.0.2 (2026-12-10): Lean 4 Formalization of Grothendieck Period Conjectures (Full Source Package)"
+  - type: doi
+    value: 10.5281/zenodo.24575821
+    description: "Zenodo concept DOI (all versions): Lean 4 Formalization of Grothendieck Period Conjectures (Full Source Package)"

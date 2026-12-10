@@ -1,6 +1,6 @@
 # Grothendieck Period Conjectures in Lean 4
 
-[![Kernel certificate](https://github.com/BenFrohman/grothendieck-period-conjectures/actions/workflows/kernel-certificate.yml/badge.svg?branch=main)](https://github.com/BenFrohman/grothendieck-period-conjectures/actions/workflows/kernel-certificate.yml) [![Lean header](https://github.com/BenFrohman/grothendieck-period-conjectures/actions/workflows/lean-header.yml/badge.svg?branch=main)](https://github.com/BenFrohman/grothendieck-period-conjectures/actions/workflows/lean-header.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25024471.svg)](https://doi.org/10.5281/zenodo.25024471) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+[![Kernel certificate](https://github.com/BenFrohman/grothendieck-period-conjectures/actions/workflows/kernel-certificate.yml/badge.svg?branch=main)](https://github.com/BenFrohman/grothendieck-period-conjectures/actions/workflows/kernel-certificate.yml) [![Lean header](https://github.com/BenFrohman/grothendieck-period-conjectures/actions/workflows/lean-header.yml/badge.svg?branch=main)](https://github.com/BenFrohman/grothendieck-period-conjectures/actions/workflows/lean-header.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24575821.svg)](https://doi.org/10.5281/zenodo.24575821) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
 Formalization in **Lean 4** (v4.36.0) and **Mathlib** of a cohomological model of **Bost–Charles's $\mathrm{GPC}^k(X)$**, a complete proof of **Lindemann's theorem** and of the transcendence of the period `∮ dz/z = 2πi` of the Tate motive ℚ(−1), and a *conditional* statement of the period conjecture for CM elliptic curves (conditional on two named hypotheses that are **not proved**). The **Grothendieck period conjecture is not proved here**, in general or for any motive beyond what is listed below.
 
@@ -18,7 +18,7 @@ Every numbered theorem, corollary, proposition or lemma of the paper `paper/gpc-
 
 ## Zenodo
 
-- *Lean 4 Formalization of Grothendieck Period Conjectures (Full Source Package)*: [10.5281/zenodo.24575822](https://doi.org/10.5281/zenodo.24575822)
+- *Lean 4 Formalization of Grothendieck Period Conjectures (Full Source Package)*, current version v2.0.2 (2026-12-10): [10.5281/zenodo.25069767](https://doi.org/10.5281/zenodo.25069767)
 - *Machine-Checkable Boundary Markers and Lean Formalizations of Period Conjectures*: [10.5281/zenodo.24575815](https://doi.org/10.5281/zenodo.24575815) (shared with [four-frontiers-boundary-markers](https://github.com/BenFrohman/four-frontiers-boundary-markers))
 
 ## Module Overview
@@ -73,3 +73,4 @@ Copyright (c) 2026 Benjamin Stanley Frohman ([ORCID 0009-0006-7068-3718](https:/
 Zenodo records cited above or linking to this repository, with their concept DOI and the current version on Zenodo. Version DOIs cited elsewhere in this README for a specific earlier version are left as they were.
 
 - Lindemann's Theorem and Classical Special Cases of the Grothendieck Period Conjecture in Lean 4: ℙ¹, the Tate Motive ℚ(−1), and a Conditional CM Elliptic Curve Theorem: concept DOI (all versions) [10.5281/zenodo.25019258](https://doi.org/10.5281/zenodo.25019258); current version: [10.5281/zenodo.25062742](https://doi.org/10.5281/zenodo.25062742) (reserved on the unpublished v1.0.2 draft; previous version v1.0.1, published 2026-12-10: [10.5281/zenodo.25062313](https://doi.org/10.5281/zenodo.25062313)).
+- Lean 4 Formalization of Grothendieck Period Conjectures (Full Source Package): concept DOI (all versions) [10.5281/zenodo.24575821](https://doi.org/10.5281/zenodo.24575821); current version v2.0.2 (2026-12-10) [10.5281/zenodo.25069767](https://doi.org/10.5281/zenodo.25069767).
