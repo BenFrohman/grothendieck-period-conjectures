@@ -72,4 +72,4 @@ Copyright (c) 2026 Benjamin Stanley Frohman ([ORCID 0009-0006-7068-3718](https:/
 
 Zenodo records cited above or linking to this repository, with their concept DOI and the current version on Zenodo. Version DOIs cited elsewhere in this README for a specific earlier version are left as they were.
 
-- Lindemann's Theorem and Classical Special Cases of the Grothendieck Period Conjecture in Lean 4: ℙ¹, the Tate Motive ℚ(−1), and a Conditional CM Elliptic Curve Theorem: concept DOI (all versions) [10.5281/zenodo.25019258](https://doi.org/10.5281/zenodo.25019258); current version (2026-12-09) [10.5281/zenodo.25019259](https://doi.org/10.5281/zenodo.25019259).
+- Lindemann's Theorem and Classical Special Cases of the Grothendieck Period Conjecture in Lean 4: ℙ¹, the Tate Motive ℚ(−1), and a Conditional CM Elliptic Curve Theorem: concept DOI (all versions) [10.5281/zenodo.25019258](https://doi.org/10.5281/zenodo.25019258); current version: [10.5281/zenodo.25062742](https://doi.org/10.5281/zenodo.25062742) (reserved on the unpublished v1.0.2 draft; previous version v1.0.1, published 2026-12-10: [10.5281/zenodo.25062313](https://doi.org/10.5281/zenodo.25062313)).

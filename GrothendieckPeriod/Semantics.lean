@@ -56,7 +56,7 @@ namespace GrothendieckPeriod.Semantics
 /-- Lindemann's theorem as the paper states it: π is transcendental over ℚ, i.e. no nonzero
 polynomial with rational coefficients vanishes at π.
 @paper: paper/gpc-lean-note.tex
-@sha256: 1e16789320798b37961c8ef84a026dbeaa37e8b6055e13fcaa352fa90da55ea9
+@sha256: beb19fcf08b8b1596f88b0f715779d6af3ad7c173081bb6e597d3f3b8106e3a0
 @quote: "$\pi$ is transcendental over $\mathbb{Q}$. In Lean, in the namespace"
 @quote: "This is a complete proof with no hypothesis" -/
 def paper_claim_lindemann : Prop :=
@@ -67,7 +67,7 @@ motive ℚ(−1) is transcendental over ℚ, i.e. no nonzero polynomial with rat
 at it. Its identification with the motive ℚ(−1) is classical and not formalized, so it is not part of
 this claim.
 @paper: paper/gpc-lean-note.tex
-@sha256: 1e16789320798b37961c8ef84a026dbeaa37e8b6055e13fcaa352fa90da55ea9
+@sha256: beb19fcf08b8b1596f88b0f715779d6af3ad7c173081bb6e597d3f3b8106e3a0
 @quote: "the period $\oint_{|z|=1}dz/z$ of $\mathbb{Q}(-1)$ is algebraically independent over $\mathbb{Q}$. In Lean:"
 @quote: "The Lean statement is that the period $\oint_{|z|=1}dz/z$ is transcendental over $\mathbb{Q}$, written as the algebraic independence of the one-element family." -/
 def paper_claim_p1 : Prop :=
@@ -77,7 +77,7 @@ def paper_claim_p1 : Prop :=
 algebraic subspace the ℚ-span of the hyperplane class `1`, degree `k = 1`. The claim: every class
 `α ∈ ℂ` whose periods are rational multiples of `(2πi)¹` is a rational multiple of `1`.
 @paper: paper/gpc-lean-note.tex
-@sha256: 1e16789320798b37961c8ef84a026dbeaa37e8b6055e13fcaa352fa90da55ea9
+@sha256: beb19fcf08b8b1596f88b0f715779d6af3ad7c173081bb6e597d3f3b8106e3a0
 @quote: "Thus \lean{GPC} $X$ says that every class with rational normalized periods lies in the given subspace \lean{algebraicCycleSubspace}."
 @quote: "the pairing is $(\gamma,\alpha)\mapsto\gamma\alpha\cdot 2\pi i$, and \lean{algebraicCycleSubspace} is the $\mathbb{Q}$-span of the hyperplane class $1$, a proper subspace"
 @quote: "In the first two theorems a class whose periods are rational (multiples of $(2\pi i)^k$) is shown to be a rational multiple of the generator" -/
@@ -90,7 +90,7 @@ def paper_claim_gpcp1 : Prop :=
 algebraic subspace the ℚ-span of the fundamental class `1`, degree `k = 0`. Every class with rational
 periods is a rational multiple of `1`.
 @paper: paper/gpc-lean-note.tex
-@sha256: 1e16789320798b37961c8ef84a026dbeaa37e8b6055e13fcaa352fa90da55ea9
+@sha256: beb19fcf08b8b1596f88b0f715779d6af3ad7c173081bb6e597d3f3b8106e3a0
 @quote: "(de Rham space $\mathbb{C}$, Betti space $\mathbb{Q}$, pairing $(\gamma,\alpha)\mapsto\gamma\alpha$, and the $\mathbb{Q}$-span of the fundamental class $1$ as the proper subspace of algebraic classes)"
 @quote: "In the first two theorems a class whose periods are rational (multiples of $(2\pi i)^k$) is shown to be a rational multiple of the generator" -/
 def paper_claim_gpcpt : Prop :=
@@ -103,7 +103,7 @@ If in each model every class with rational normalized periods lies in `Sᵢ`, th
 (spaces `V₁ × V₂`, `B₁ × B₂`, pairing `P₁ γ₁ α₁ + P₂ γ₂ α₂`, subspace `S₁ × S₂`) every class with
 rational normalized periods lies in `S₁ × S₂`.
 @paper: paper/gpc-lean-note.tex
-@sha256: 1e16789320798b37961c8ef84a026dbeaa37e8b6055e13fcaa352fa90da55ea9
+@sha256: beb19fcf08b8b1596f88b0f715779d6af3ad7c173081bb6e597d3f3b8106e3a0
 @quote: "For the direct sum \lean{VarietyCohomology.directSum} of two models in the same degree, in Lean:"
 @quote: "and the third is componentwise" -/
 def paper_claim_dsum : Prop :=
@@ -142,7 +142,7 @@ are algebraically independent over ℚ, and
 periods are algebraically independent over ℚ,
 some two of the four periods of `L` are algebraically independent and no three are.
 @paper: paper/gpc-lean-note.tex
-@sha256: 1e16789320798b37961c8ef84a026dbeaa37e8b6055e13fcaa352fa90da55ea9
+@sha256: beb19fcf08b8b1596f88b0f715779d6af3ad7c173081bb6e597d3f3b8106e3a0
 @quote: "For every lattice with algebraic $g_2,g_3$ and complex multiplication, the theorem concludes that some two of $\omega_1,\omega_2,\eta_1,\eta_2$ are algebraically independent over $\mathbb{Q}$ and no three are."
 @quote: "It takes two named hypotheses as explicit arguments:"
 @quote: "The Lean proof only combines (H1) and (H2)." -/
@@ -167,7 +167,7 @@ def paper_claim_cm : Prop :=
 /-- The integral `∮_{|z|=1} dz/z` of the paper, written out as an integral over the parametrized
 circle `z = e^{iθ}`, `0 ≤ θ ≤ 2π` (`dz = i e^{iθ} dθ`): it equals `2πi`.
 @paper: paper/gpc-lean-note.tex
-@sha256: 1e16789320798b37961c8ef84a026dbeaa37e8b6055e13fcaa352fa90da55ea9
+@sha256: beb19fcf08b8b1596f88b0f715779d6af3ad7c173081bb6e597d3f3b8106e3a0
 @quote: "The integral $\oint_{|z|=1}dz/z$ equals $2\pi i$." -/
 def paper_claim_tateperiod : Prop :=
   ∫ θ : ℝ in (0 : ℝ)..(2 * Real.pi),
@@ -178,7 +178,7 @@ def paper_claim_tateperiod : Prop :=
 `Im(ω₂/ω₁) > 0`, and the Weierstrass ζ-function `ζ(z) = 1/z + ∑'_{l ≠ 0} (1/(z − l) + 1/l + z/l²)` of
 the lattice, the quasi-periods `ηᵢ = 2ζ(ωᵢ/2)` satisfy `η₁ω₂ − η₂ω₁ = 2πi`.
 @paper: paper/gpc-lean-note.tex
-@sha256: 1e16789320798b37961c8ef84a026dbeaa37e8b6055e13fcaa352fa90da55ea9
+@sha256: beb19fcf08b8b1596f88b0f715779d6af3ad7c173081bb6e597d3f3b8106e3a0
 @quote: "For every lattice with $\operatorname{Im}(\omega_2/\omega_1)>0$, $\eta_1\omega_2-\eta_2\omega_1=2\pi i$." -/
 def paper_claim_legendre : Prop :=
   ∀ L : PeriodPair, 0 < (L.ω₂ / L.ω₁).im → ∀ ζ : ℂ → ℂ,
@@ -188,7 +188,7 @@ def paper_claim_legendre : Prop :=
 
 /-- The arithmetic step: for natural numbers `a ≤ b` with `b = 2` and `2 ≤ a`, `a = b`.
 @paper: paper/gpc-lean-note.tex
-@sha256: 1e16789320798b37961c8ef84a026dbeaa37e8b6055e13fcaa352fa90da55ea9
+@sha256: beb19fcf08b8b1596f88b0f715779d6af3ad7c173081bb6e597d3f3b8106e3a0
 @quote: "For natural numbers $a\le b$ with $b=2$ and $2\le a$, we have $a=b$." -/
 def paper_claim_natstep : Prop :=
   ∀ a b : ℕ, a ≤ b → b = 2 → 2 ≤ a → a = b
@@ -196,7 +196,7 @@ def paper_claim_natstep : Prop :=
 /-- The model of `H²(ℙ¹)` is non-degenerate: the ℚ-span of `1` in `ℂ` is not the whole space, i.e.
 some complex number is not a rational number.
 @paper: paper/gpc-lean-note.tex
-@sha256: 1e16789320798b37961c8ef84a026dbeaa37e8b6055e13fcaa352fa90da55ea9
+@sha256: beb19fcf08b8b1596f88b0f715779d6af3ad7c173081bb6e597d3f3b8106e3a0
 @quote: "The $\mathbb{Q}$-span of $1$ in $\mathbb{C}$ is not the whole space, so the algebraic subspace of the model $H^2(\mathbb{P}^1)$ is proper." -/
 def paper_claim_p1top : Prop :=
   ∃ z : ℂ, ∀ q : ℚ, z ≠ (q : ℂ)
@@ -204,7 +204,7 @@ def paper_claim_p1top : Prop :=
 /-- The model of `H⁰(Spec ℚ̄)` is non-degenerate: the ℚ-span of `1` in `ℂ` is not the whole space, i.e.
 some complex number is not a rational number.
 @paper: paper/gpc-lean-note.tex
-@sha256: 1e16789320798b37961c8ef84a026dbeaa37e8b6055e13fcaa352fa90da55ea9
+@sha256: beb19fcf08b8b1596f88b0f715779d6af3ad7c173081bb6e597d3f3b8106e3a0
 @quote: "The $\mathbb{Q}$-span of $1$ in $\mathbb{C}$ is not the whole space, so the algebraic subspace of the model $H^0(\operatorname{Spec}\Qbar)$ is proper." -/
 def paper_claim_pttop : Prop :=
   ∃ z : ℂ, ∀ q : ℚ, z ≠ (q : ℂ)
