@@ -80,9 +80,11 @@ There are no skip lists and no swallowed failures (`scripts/check_no_skips.py` g
 
 ## Approval status
 
-Every `paper_claim` transcription is **PENDING AUTHOR APPROVAL** until the author signs off
-(`truth-gate.lock.json`, field `approval`). The kernel certifies only that the Lean development proves the
+Every `paper_claim` transcription is **APPROVED** by Benjamin Stanley Frohman, who signed off in chat on
+2026-12-09 at 21:20 CT with the words "approve both" (`truth-gate.lock.json`, field `approval`; scope: all 11
+lock entries). The kernel certifies only that the Lean development proves the
 locked, independently transcribed statements; it cannot check that a transcription says what the author meant.
+A change to a locked statement needs the author's explicit approval again and a new lock.
 
 ## Rule for new theorems
 
