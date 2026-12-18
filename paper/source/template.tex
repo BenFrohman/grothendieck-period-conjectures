@@ -16,18 +16,17 @@
 % ---- Front matter: author + ORCID + affiliation, no email ----
 \renewcommand{\shorttitle}{Special cases of the period conjecture in Lean~4}
 \renewcommand{\papersubtitle}{A formalization note: what is proved, what is conditional, and a retraction}
-\renewcommand{\paperdate}{9 December 2026}
-\renewcommand{\paperdoi}{10.5281/zenodo.25062742}% reserved on Zenodo (record 25062742, v1.0.2 draft)
+\renewcommand{\paperdate}{18 December 2026}
+\renewcommand{\paperdoi}{10.5281/zenodo.25373395}% v1.0.3
 \fancyhead[L]{\footnotesize\scshape B.\,S.~Frohman}
 \renewcommand{\frohmantitle}[1]{%
   \thispagestyle{plain}%
   \begin{center}
-  {\small\scshape\color{blue!50!black} Formalization note --- known classical results, kernel-checked; not a solution of the Grothendieck period conjecture\par}\vspace{10pt}
   {\LARGE\bfseries #1\par}\vspace{6pt}
   \ifx\papersubtitle\empty\else{\large\itshape\papersubtitle\par}\vspace{6pt}\fi
   \vspace{6pt}{\large\scshape Benjamin Stanley Frohman\par}\vspace{2pt}
   {\small ORCID \href{https://orcid.org/0009-0006-7068-3718}{0009-0006-7068-3718}\quad$\cdot$\quad Independent Researcher, Texas, United States\par}\vspace{2pt}
-  {\small\paperdate\par}\vspace{2pt}
+  {\small Version 1.0.3 $\cdot$ \paperdate\par}\vspace{2pt}
   {\small DOI \doi{\paperdoi}\par}
   \end{center}\vspace{4pt}}
 
@@ -41,9 +40,6 @@
 \hypersetup{pdftitle={Lindemann's Theorem and Classical Special Cases of the Grothendieck Period Conjecture in Lean 4},pdfauthor={Benjamin Stanley Frohman}}
 \frohmantitle{Lindemann's Theorem and Classical Special Cases of the Grothendieck Period Conjecture in Lean~4: $\mathbb{P}^1$, the Tate Motive $\mathbb{Q}(-1)$, and a Conditional CM Elliptic Curve Theorem}
 
-\begin{scopebox}
-\textbf{Scope.} This note reports on a Lean~4 package that is checked by Lean's kernel. It contains \emph{known classical results only}. It does \textbf{not} solve, and does not claim progress on, the Grothendieck period conjecture in general. What is proved is stated below, theorem by theorem, with the exact Lean statement and Lean name. \textbf{Proved outright:} Lindemann's theorem that $\pi$ is transcendental over $\mathbb{Q}$; the period conjecture for the Tate motive $\mathbb{Q}(-1)$ in the form that its period $\oint dz/z=2\pi i$ is transcendental (the identification of the motive $\mathbb{Q}(-1)$ with that period and of its Galois group with $\mathbb{G}_m$ is \textbf{not} formalized, Section~\ref{sec:lindemann}); Legendre's relation for the Weierstrass $\zeta$-function of a lattice; and three structural statements about the non-degenerate models of Section~\ref{sec:model}. \textbf{Conditional:} the period conjecture for CM elliptic curves, stated for the actual periods and quasi-periods of a lattice, and conditional on two named hypotheses, Chudnovsky's theorem and the CM upper bound, neither of which is proved (Section~\ref{sec:cm}). \textbf{Retracted:} an earlier claim about Legendre quadruples (Section~\ref{sec:retraction}). No claim is made that the Grothendieck period conjecture is proved in general, for any motive other than $\mathbb{Q}(-1)$ in the stated form, or for CM elliptic curves without the two named hypotheses.
-\end{scopebox}
 
 \begin{abstract}
 We describe a Lean~4/Mathlib package, certified at a fixed commit by Lean's kernel with only the standard axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The package contains a complete proof, with no hypotheses, of Lindemann's theorem \lean{transcendental_pi}: $\pi$ is transcendental over $\mathbb{Q}$. From it the package deduces \lean{grothendieck_period_projective_line}: the period $\oint_{|z|=1}dz/z$ of the Tate motive $\mathbb{Q}(-1)$, computed in Lean to be $2\pi i$, is algebraically independent over $\mathbb{Q}$, which is the period conjecture for $\mathbb{Q}(-1)$ once the motive is identified with this period (a classical identification that is built into the definition, not formalized). The package also proves the cohomological conjecture in non-degenerate models for $H^2(\mathbb{P}^1)$ and $H^0(\operatorname{Spec}\Qbar)$, whose algebraic subspaces are proper, and for direct sums. Finally it proves the period conjecture for CM elliptic curves with algebraic invariants \emph{conditionally} on two named hypotheses, Chudnovsky's theorem \lean{ChudnovskyTheorem} and the upper bound \lean{CMPeriodUpperBound}; neither is formalized. We state every theorem exactly as in Lean, explain what each does and does not say, and retract an earlier claim that every quadruple satisfying Legendre's relation has transcendence degree at least $2$: it is false, and we give a counterexample.
